@@ -1,0 +1,71 @@
+a,b,k,n_cities,a_wins,sign_p,wilcoxon_p,mean_diff_K
+maximum spread,random,2,9,5,1.0,0.91,-0.004
+land-cover strata,random,2,9,6,0.508,0.426,-0.019
+edge rule,random,2,9,6,0.508,0.426,-0.024
+map clusters,random,2,9,6,0.508,0.129,-0.061
+climate-zone strata,random,2,9,6,0.508,0.734,0.049
+learned value,random,2,9,4,1.0,0.91,-0.004
+1-night campaign,random,2,9,9,0.004,0.004,-0.124
+7-night campaign,random,2,9,9,0.004,0.004,-0.152
+30-night campaign,random,2,9,9,0.004,0.004,-0.165
+same-season history,random,2,7,7,0.016,0.016,-0.165
+7-night campaign,maximum spread,2,9,8,0.039,0.008,-0.148
+7-night campaign,1-night campaign,2,9,9,0.004,0.004,-0.028
+30-night campaign,7-night campaign,2,9,9,0.004,0.004,-0.014
+learned value,maximum spread,2,9,3,0.508,0.82,0.0
+maximum spread,random,4,9,4,1.0,0.91,0.015
+land-cover strata,random,4,9,5,1.0,0.57,-0.015
+edge rule,random,4,9,7,0.18,0.426,-0.013
+map clusters,random,4,9,9,0.004,0.004,-0.036
+climate-zone strata,random,4,9,5,1.0,1.0,0.068
+learned value,random,4,9,5,1.0,0.82,0.014
+1-night campaign,random,4,9,9,0.004,0.004,-0.084
+7-night campaign,random,4,9,9,0.004,0.004,-0.108
+30-night campaign,random,4,9,9,0.004,0.004,-0.116
+same-season history,random,4,7,7,0.016,0.016,-0.121
+7-night campaign,maximum spread,4,9,9,0.004,0.004,-0.123
+7-night campaign,1-night campaign,4,9,9,0.004,0.004,-0.025
+30-night campaign,7-night campaign,4,9,7,0.18,0.039,-0.008
+learned value,maximum spread,4,9,6,0.508,0.734,-0.001
+maximum spread,random,8,9,5,1.0,0.57,0.008
+land-cover strata,random,8,9,7,0.18,0.074,-0.033
+edge rule,random,8,9,7,0.18,0.164,-0.005
+map clusters,random,8,9,4,1.0,1.0,-0.007
+climate-zone strata,random,8,9,4,1.0,0.652,0.088
+learned value,random,8,9,4,1.0,0.82,-0.004
+1-night campaign,random,8,9,9,0.004,0.004,-0.063
+7-night campaign,random,8,9,9,0.004,0.004,-0.081
+30-night campaign,random,8,9,9,0.004,0.004,-0.088
+same-season history,random,8,7,7,0.016,0.016,-0.09
+7-night campaign,maximum spread,8,9,9,0.004,0.004,-0.09
+7-night campaign,1-night campaign,8,9,9,0.004,0.004,-0.019
+30-night campaign,7-night campaign,8,9,9,0.004,0.004,-0.006
+learned value,maximum spread,8,9,5,1.0,1.0,-0.013
+maximum spread,random,16,9,5,1.0,0.57,-0.007
+land-cover strata,random,16,9,5,1.0,0.91,-0.003
+edge rule,random,16,9,3,0.508,0.496,0.009
+map clusters,random,16,9,3,0.508,0.57,0.005
+climate-zone strata,random,16,9,4,1.0,0.57,0.018
+learned value,random,16,9,4,1.0,0.82,-0.001
+1-night campaign,random,16,9,9,0.004,0.004,-0.049
+7-night campaign,random,16,9,9,0.004,0.004,-0.065
+30-night campaign,random,16,9,9,0.004,0.004,-0.068
+same-season history,random,16,7,7,0.016,0.016,-0.064
+7-night campaign,maximum spread,16,9,9,0.004,0.004,-0.058
+7-night campaign,1-night campaign,16,9,9,0.004,0.004,-0.016
+30-night campaign,7-night campaign,16,9,7,0.18,0.164,-0.003
+learned value,maximum spread,16,9,4,1.0,0.82,0.006
+maximum spread,random,32,6,2,0.688,0.562,0.013
+land-cover strata,random,32,6,3,1.0,0.688,-0.007
+edge rule,random,32,6,2,0.688,0.156,0.01
+map clusters,random,32,6,2,0.688,1.0,-0.004
+climate-zone strata,random,32,6,1,0.219,0.062,0.007
+learned value,random,32,6,6,0.031,0.031,-0.017
+1-night campaign,random,32,6,6,0.031,0.031,-0.052
+7-night campaign,random,32,6,6,0.031,0.031,-0.066
+30-night campaign,random,32,6,6,0.031,0.031,-0.07
+same-season history,random,32,5,5,0.062,,-0.056
+7-night campaign,maximum spread,32,6,6,0.031,0.031,-0.079
+7-night campaign,1-night campaign,32,6,5,0.219,0.062,-0.014
+30-night campaign,7-night campaign,32,6,6,0.031,0.031,-0.004
+learned value,maximum spread,32,6,5,0.219,0.219,-0.03

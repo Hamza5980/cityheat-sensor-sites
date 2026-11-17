@@ -1,0 +1,24 @@
+{
+ "fixed_on": "2026-11-12",
+ "status": "fixed before any held-out run; change only with a dated new version and a stated reason",
+ "data": {
+  "source": "FAIRUrbTemp QC/ files (doi:10.48620/93247); shipped Hourly/ files not used because they include flagged values",
+  "flag_rule": "drop any value whose SEF row Meta contains 'qc='",
+  "hourly_rule": "mean of unflagged values per UTC hour (label = hour start); hour valid if >= 50% of expected samples present",
+  "timezone_for_night": "city local time"
+ },
+ "eligibility": {"min_stations": 20, "min_valid_night_share": 0.80, "min_window_days": 60},
+ "night_window_local": "22:00-05:00 (hour-start labels 22,23,0,1,2,3,4)",
+ "k_values": [2, 4, 8, 16, 32],
+ "random_draws": 200,
+ "warm_night_threshold": "city's own 90th percentile of nightly mean temperature",
+ "sensors_needed_tolerance": 0.20,
+ "measures": ["night MAE", "night RMSE", "gap vs scenario C greedy at same k", "sensors needed", "warm-site overlap", "tail error (95th pct abs error on warm nights)"],
+ "city_roles": {
+  "test": ["Zurich", "Basel", "Turku", "Bern", "Freiburg", "Biel", "NoviSad", "Amsterdam", "Birmingham", "Rennes"],
+  "training_only": ["Berlin", "Ghent"],
+  "rennes_note": "Rennes: RQ1 only, on its 2018-07-25 to 2018-12-06 window (20 stations). Excluded from the June-August cross-city comparison (only 15 stations pass). Cross-city summer tests therefore have 9 cities.",
+  "freiburg_note": "40 stations: FRBRUH, FRCHEM, FRDIET have no QC file; FRHIFW dropped (104 valid hours)."
+ },
+ "seed": 20261112
+}

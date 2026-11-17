@@ -1,0 +1,100 @@
+{
+ "edit_note": "17 Nov 2026: approval notes reworded (name shortened, quotations removed) before the code repository was created; no definition changed",
+ "fixed_on": "2026-11-13",
+ "status": "fixed before any held-out run; change only with a dated new version and a stated reason",
+ "data": {
+  "source": "FAIRUrbTemp QC/ files (doi:10.48620/93247); shipped Hourly/ files not used because they include flagged values",
+  "flag_rule": "drop any value whose SEF row Meta contains 'qc='",
+  "hourly_rule": "mean of unflagged values per UTC hour (label = hour start); hour valid if >= 50% of expected samples present",
+  "timezone_for_night": "city local time",
+  "coordinates": "station metadata files (full precision), joined on file key; SEF header coordinates are rounded to 3 decimals and are not used",
+  "colocated_rule": "stations within 30 m of another are one site; the one with fewer valid hours is dropped (Basel 12, Zurich 9, Amsterdam 1, Biel 1)",
+  "coordinate_precision_warning": "Amsterdam coordinates have 2 decimals (about 1 km) and Turku 3 or fewer (about 100 m); map features at 100 m are not valid there"
+ },
+ "eligibility": {
+  "min_stations": 20,
+  "min_valid_night_share": 0.8,
+  "min_window_days": 60
+ },
+ "night_window_local": "22:00-05:00 (hour-start labels 22,23,0,1,2,3,4)",
+ "k_values": [
+  2,
+  4,
+  8,
+  16,
+  32
+ ],
+ "random_draws": 200,
+ "warm_night_threshold": "city's own 90th percentile of nightly mean temperature",
+ "sensors_needed_tolerance": 0.2,
+ "measures": [
+  "night MAE",
+  "night RMSE",
+  "gap vs scenario C greedy at same k",
+  "sensors needed",
+  "warm-site overlap",
+  "tail error (95th pct abs error on warm nights)"
+ ],
+ "city_roles": {
+  "test": [
+   "Zurich",
+   "Basel",
+   "Turku",
+   "Bern",
+   "Freiburg",
+   "Biel",
+   "NoviSad",
+   "Amsterdam",
+   "Birmingham",
+   "Rennes"
+  ],
+  "training_only": [
+   "Berlin",
+   "Ghent"
+  ],
+  "rennes_note": "Rennes: RQ1 only, on its 2018-07-25 to 2018-12-06 window (20 stations). Excluded from the June-August cross-city comparison (only 15 stations pass). Cross-city summer tests therefore have 9 cities.",
+  "freiburg_note": "40 stations: FRBRUH, FRCHEM, FRDIET have no QC file; FRHIFW dropped (104 valid hours)."
+ },
+ "seed": 20261112,
+ "version": "v4",
+ "supersedes": "settings_v3_2026-11-12.json",
+ "amendments_to_proposal": [
+  {
+   "date": "2026-11-12",
+   "what": "Error is scored at ALL candidate stations, each predicted from the retained stations other than itself (fixed target set for every k; k = N is leave-one-out). The proposal scored unselected stations only.",
+   "why": "Freiburg run: with unselected-only scoring, greedy selection removes hard stations from the target set (RMSE 0.56 K at k=35 vs 0.94 K for the full network).",
+   "approved_by": "H. Chaudhary, 12 Nov 2026"
+  },
+  {
+   "date": "2026-11-12",
+   "what": "Two co-primary reconstructions: (1) inverse-distance weighting, power 2; (2) a locally calibrated reconstruction where local data exist (scenarios B and C). The proposal had IDW primary and a trained method secondary.",
+   "why": "Freiburg run: IDW alone saturates at about 8 stations and carries 0.94 K error vs 0.64 K for a trained reconstruction.",
+   "approved_by": "H. Chaudhary, 12 Nov 2026"
+  },
+  {
+   "date": "2026-11-12",
+   "what": "Gaps are measured against a ceiling: greedy selection on the test period itself (leaks by design, used only as the reference). Scenario C (full record) is redefined as same-season history before the test period.",
+   "why": "Basel pilot: sites chosen from the full prior record were worse in summer than sites from a 30-night spring campaign or from prior summers, so gaps against it came out negative.",
+   "approved_by": "H. Chaudhary, 12 Nov 2026"
+  },
+  {
+   "date": "2026-11-13",
+   "what": "One time design for every city: test period 1 July-31 August of the test year (62 nights); campaigns of 1, 7 or 30 nights inside 15 May-30 June of the same year (8 replicates each); candidates need >= 80% valid night hours in both windows; test year = the year with most candidates (ties: latest). The proposal compared cities on June-August.",
+   "why": "Bern and Biel only have data from mid-May to mid-September, so campaigns before June are impossible there.",
+   "approved_by": "H. Chaudhary, 13 Nov 2026"
+  }
+ ],
+ "reconstructions": [
+  "IDW power 2",
+  "IDW + per-station offset (mean residual on the local data available in the scenario)"
+ ],
+ "map_rules": {
+  "features": "500 m-scale only, so Turku (coordinates to about 100 m) can be treated like the others: built_share_500m, tree_share_500m, water_share_500m, dist_water_m, dist_urban_edge_m, elevation_rel_city_m, elevation_rel_500m_m",
+  "land_cover_strata": "sort candidates by built_share_500m, k equal-count groups, middle site of each",
+  "edge_rule": "smallest |dist_urban_edge_m| with minimum spacing 0.5*sqrt(bbox area/k), halved until k sites fit",
+  "map_clusters": "k-means (10 starts, fixed seed) on standardised features, site nearest each centre",
+  "learned_value": "usefulness of a site = mean rise in IDW error when it is removed from random networks of 8 (fewer in tiny cities) in its own city, converted to a within-city percentile; HistGradientBoostingRegressor(max_depth=3, max_iter=200, learning_rate=0.05, min_samples_leaf=10) trained on all other cities with valid coordinates, no tuning; top k with the edge-rule spacing",
+  "excluded": "Amsterdam (coordinates rounded to about 1 km) is excluded from map rules and from learned-rule training until exact coordinates arrive"
+ },
+ "campaign_selection": "greedy on the campaign data minimising IDW error; offsets learned from the same campaign"
+}

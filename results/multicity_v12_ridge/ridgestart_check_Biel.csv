@@ -1,0 +1,10 @@
+city,selection,rep,obj_new_2,obj_old_2,same_first_two,same_first_16
+Biel,ridge greedy reference,0,0.539505810022777,0.539505810022777,True,False
+Biel,"7-night campaign, ridge-matched",0,0.2551773300092015,0.27353477740273235,False,False
+Biel,"7-night campaign, ridge-matched",1,0.42517408158199743,0.44025197849572695,False,False
+Biel,"7-night campaign, ridge-matched",2,0.6066706361735135,0.6066706361735135,True,False
+Biel,"7-night campaign, ridge-matched",3,0.6004371568011687,0.6004371568011687,True,True
+Biel,"7-night campaign, ridge-matched",4,0.5960021983267105,0.5960021983267105,True,False
+Biel,"7-night campaign, ridge-matched",5,0.6427164383294572,0.6427164383294572,True,False
+Biel,"7-night campaign, ridge-matched",6,0.542915132894748,0.5437381867363582,False,False
+Biel,"7-night campaign, ridge-matched",7,0.5870936835057055,0.6081354534834483,False,False

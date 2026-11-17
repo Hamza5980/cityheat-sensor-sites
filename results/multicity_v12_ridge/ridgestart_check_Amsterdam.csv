@@ -1,0 +1,10 @@
+city,selection,rep,obj_new_2,obj_old_2,same_first_two,same_first_16
+Amsterdam,ridge greedy reference,0,0.4516211792459918,0.47093752873705064,False,False
+Amsterdam,"7-night campaign, ridge-matched",0,0.3425267170227146,0.3425267170227146,True,True
+Amsterdam,"7-night campaign, ridge-matched",1,0.32129190510088074,0.32671859604769365,False,False
+Amsterdam,"7-night campaign, ridge-matched",2,0.28309094731711787,0.2913827200438203,False,False
+Amsterdam,"7-night campaign, ridge-matched",3,0.33721033395055,0.34145455019774007,False,False
+Amsterdam,"7-night campaign, ridge-matched",4,0.35290930448914204,0.3556782195199283,False,False
+Amsterdam,"7-night campaign, ridge-matched",5,0.28469267502693313,0.29589720844473094,False,False
+Amsterdam,"7-night campaign, ridge-matched",6,0.36900319224805644,0.38258542681457564,False,False
+Amsterdam,"7-night campaign, ridge-matched",7,0.32624301759975033,0.3368945435137226,False,False

@@ -1,0 +1,10 @@
+{
+ "edit_note": "17 Nov 2026: approval notes reworded (name shortened, quotations removed) before the code repository was created; no definition changed",
+ "extends": "settings v6 to v10 (unchanged except as stated here)",
+ "purpose": "adopt the best-pair start for every inverse-distance-weighting greedy selection and rerun the pipeline; fixed on 16 Nov 2026 before running; approved by H. Chaudhary",
+ "greedy_start": "every greedy selection that minimises the inverse-distance-weighting error (greedy reference on the test period, campaigns of 1, 7 and 30 nights, same-season history, season-of-campaign runs, matched campaign ends, partial campaigns, secondary measures, sensors needed) now starts from the pair of sites with the lowest error, found by exhaustive search over all pairs of candidates with data, every station scored (each member of the pair is predicted from the other). Sites are then added one at a time as before. Ties: the first pair in index order.",
+ "reason": "with one chosen site that site cannot be scored, so the former first step ignored one station; the check under settings v10 showed the best-pair start lowers error by 0.02 to 0.03 K at 2 and 4 sensors",
+ "not_changed": "the ridge greedy reference and the ridge-matched campaign selection (settings v10) keep the single-site start, because an exhaustive pair search under cross-validated ridge error was not run (computing time); the selections cached under settings v10 are reused unchanged. Random draws, map-based rules, the learned rule, the temperature-medoid rule, scoring, time design, tolerances and statistics are unchanged.",
+ "code": "cityheat.greedy with CITYHEAT_START=pair (default). CITYHEAT_START=single reproduces settings v2 to v10. Finished selections may be cached with CITYHEAT_CACHE; selections are deterministic, the cache only saves time.",
+ "outputs": "results/multicity_v11/ (results under the former start stay in results/multicity/)"
+}

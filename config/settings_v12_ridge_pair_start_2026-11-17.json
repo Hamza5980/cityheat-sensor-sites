@@ -1,0 +1,11 @@
+{
+ "edit_note": "17 Nov 2026: approval notes reworded (name shortened, quotations removed) before the code repository was created; no definition changed",
+ "extends": "settings v6 to v11 (unchanged except as stated here)",
+ "purpose": "start the two ridge greedy selections of settings v10 from the best pair, as settings v11 did for every inverse-distance-weighting selection; fixed on 17 Nov 2026 before running; approved by H. Chaudhary",
+ "greedy_start": "the ridge greedy reference (chosen on the test period, ridge trained on the last 7-night campaign) and the ridge-matched campaign selection (each of the eight 7-night campaigns, leave-one-night-out cross-validated ridge error at all candidates) now start from the pair of candidates with the lowest value of the same objective, found by exhaustive search over all pairs of candidates with campaign data (each member of the pair is predicted from the other). Sites are then added one at a time, up to 16, as before. Ties: the first pair in index order.",
+ "reason": "removes the last difference in start between the greedy selections of the paper; under settings v11 the ridge reference kept the single-site start, so at 2 sensors it was not the lowest row of the ridge table",
+ "not_changed": "ridge definition (penalty 1, intercept not penalised, deviations from the mean of the chosen sites, a chosen site predicted from the other chosen sites), sizes 2, 4, 8, 16 (32 not run), scoring (each campaign selection scored with the ridge trained on its own campaign; the reference scored as the mean over the eight campaign-trained ridges), random draws, the inverse-distance-weighting selections and every other analysis of settings v11",
+ "check": "for every selection, the objective of the pair-start network at 2 sites must not exceed that of the first two sites of the settings v10 single-start selection",
+ "code": "code/17_ridge_selection.py with CITYHEAT_RIDGE_START=pair (default); CITYHEAT_RIDGE_START=single reproduces settings v10 and v11. Long runs can be split with CITYHEAT_DEADLINE (epoch seconds); an interrupted selection resumes from its saved state.",
+ "outputs": "results/multicity_v12_ridge/ (ridge selections, ridgesel_<City>.csv, ridge tables); every other result of record stays in results/multicity_v11/"
+}

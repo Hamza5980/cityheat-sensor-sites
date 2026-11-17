@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite the article below and the FAIRUrbTemp data (see README.md)."
+type: software
+title: "Siting urban air-temperature sensors without local data: code, settings and results"
+abstract: >-
+  Code, pre-specified settings and results for a study that emulates the design of street-level
+  air-temperature networks in nine European cities of the FAIRUrbTemp dataset. Site-selection rules that use
+  no local data, a temporary measurement campaign of 1, 7 or 30 nights, or earlier summers choose 2 to 32 of
+  the existing stations, and night-time temperature at every candidate site is reconstructed for July and August.
+authors:
+  - family-names: Chaudhary
+    given-names: Hamza
+    affiliation: "University of Management and Technology, Lahore, Pakistan"
+  - family-names: Ghouri
+    given-names: Mohsin Ghaffar
+license: MIT
+keywords:
+  - urban climate
+  - air temperature
+  - sensor placement
+  - monitoring network design
+  - measurement campaign
+  - FAIRUrbTemp
+preferred-citation:
+  type: article
+  title: "Siting Urban Air-Temperature Sensors Without Local Data: Map-Based Rules Versus Short Measurement Campaigns in Nine European Cities"
+  authors:
+    - family-names: Chaudhary
+      given-names: Hamza
+      affiliation: "University of Management and Technology, Lahore, Pakistan"
+    - family-names: Ghouri
+      given-names: Mohsin Ghaffar
+  year: 2026
+  status: in-preparation

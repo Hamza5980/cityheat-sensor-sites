@@ -1,0 +1,12 @@
+{
+ "extends": "settings_v6_2026-11-14.json (unchanged: cities, candidates, time design, rules, reconstruction, primary measures)",
+ "purpose": "definitions of the proposal's secondary measures, fixed on 15 Nov 2026 before they were computed",
+ "mae": "mean over candidate stations of the mean absolute residual on test nights (K)",
+ "warm_nights": "test nights whose city-mean night temperature is above the 90th percentile of the 62 test nights (7 nights); a station counts on a night with at least 4 of its 7 night hours valid; the definition uses test-period temperatures to define an evaluation subset only and never enters site choice",
+ "warm_site_overlap": "per warm night, share of the observed warmest quarter of stations (ceil(n/4)) that the reconstruction also places in its warmest quarter; station night means over hours where observation and reconstruction both exist; at least 8 stations required; mean over warm nights; chance level 0.25",
+ "tail_error": "95th percentile of absolute residual over all station-hours on warm nights (K)",
+ "reconstructions": "plain inverse-distance weighting, and the same with station offsets from 7-night campaigns (the rule's own campaign for 7-night campaign sites; mean over the eight 7-night campaigns for every other rule, including 1- and 30-night campaign sites)",
+ "random": "same 200 permutations as 07_multicity.py (seed 20261112)",
+ "added_test": "paired comparison of same-season history against the 7-night and 30-night campaigns in the cities that have history (sign test, Wilcoxon)",
+ "deviation_from_proposal": "proposal says warm nights are those above the city's own 90th percentile of nightly mean temperature without naming the period; the test period is used so that every city is treated alike"
+}

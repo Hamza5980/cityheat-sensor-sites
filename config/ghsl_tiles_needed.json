@@ -1,0 +1,39 @@
+{
+ "Amsterdam": [
+  "R3_C19"
+ ],
+ "Basel": [
+  "R4_C19"
+ ],
+ "Berlin": [
+  "R3_C19",
+  "R3_C20"
+ ],
+ "Bern": [
+  "R4_C19"
+ ],
+ "Biel": [
+  "R4_C19"
+ ],
+ "Birmingham": [
+  "R3_C18"
+ ],
+ "Freiburg": [
+  "R4_C19"
+ ],
+ "Ghent": [
+  "R4_C19"
+ ],
+ "NoviSad": [
+  "R4_C20"
+ ],
+ "Rennes": [
+  "R4_C18"
+ ],
+ "Turku": [
+  "R3_C20"
+ ],
+ "Zurich": [
+  "R4_C19"
+ ]
+}

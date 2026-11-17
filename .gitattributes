@@ -1,0 +1,8 @@
+# Text files are stored and checked out with LF line endings, so SHA256SUMS.txt matches on every system
+* text=auto eol=lf
+*.png binary
+*.pdf binary
+*.xlsx binary
+*.parquet binary
+*.tif binary
+*.zip binary

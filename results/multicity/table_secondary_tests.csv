@@ -1,0 +1,166 @@
+measure,a,b,k,n_cities,a_wins,sign_p,wilcoxon_p,mean_diff
+mae,maximum spread,random,2,9,7,0.18,0.496,-0.023
+mae,land-cover strata,random,2,9,7,0.18,0.039,-0.078
+mae,edge rule,random,2,9,8,0.039,0.012,-0.076
+mae,map clusters,random,2,9,5,1.0,0.652,0.01
+mae,climate-zone strata,random,2,9,7,0.18,0.57,0.005
+mae,learned value,random,2,9,5,1.0,1.0,0.01
+mae,1-night campaign,random,2,9,9,0.004,0.004,-0.125
+mae,7-night campaign,random,2,9,9,0.004,0.004,-0.167
+mae,30-night campaign,random,2,9,9,0.004,0.004,-0.182
+mae,same-season history,random,2,7,7,0.016,0.016,-0.158
+overlap,maximum spread,random,2,9,5,1.0,0.57,0.045
+overlap,land-cover strata,random,2,9,3,0.508,0.496,-0.067
+overlap,edge rule,random,2,9,5,1.0,0.82,-0.013
+overlap,map clusters,random,2,9,5,1.0,0.496,0.046
+overlap,climate-zone strata,random,2,9,7,0.18,0.074,0.097
+overlap,learned value,random,2,9,4,1.0,0.359,-0.068
+overlap,1-night campaign,random,2,9,3,0.508,0.82,0.01
+overlap,7-night campaign,random,2,9,5,1.0,0.91,0.008
+overlap,30-night campaign,random,2,9,5,1.0,1.0,0.003
+overlap,same-season history,random,2,7,4,1.0,0.219,0.069
+tail95,maximum spread,random,2,9,2,0.18,0.164,0.174
+tail95,land-cover strata,random,2,9,6,0.508,0.25,-0.165
+tail95,edge rule,random,2,9,5,1.0,0.652,0.043
+tail95,map clusters,random,2,9,6,0.508,0.652,-0.058
+tail95,climate-zone strata,random,2,9,5,1.0,0.82,-0.009
+tail95,learned value,random,2,9,6,0.508,0.203,-0.209
+tail95,1-night campaign,random,2,9,7,0.18,0.02,-0.275
+tail95,7-night campaign,random,2,9,9,0.004,0.004,-0.438
+tail95,30-night campaign,random,2,9,9,0.004,0.004,-0.509
+tail95,same-season history,random,2,7,6,0.125,0.047,-0.42
+rmse,same-season history,7-night campaign,2,7,3,1.0,0.688,0.018
+rmse,same-season history,30-night campaign,2,7,1,0.125,0.109,0.04
+rmse,same-season history,1-night campaign,2,7,5,0.453,0.156,-0.041
+mae,maximum spread,random,4,9,6,0.508,0.301,-0.022
+mae,land-cover strata,random,4,9,6,0.508,0.098,-0.032
+mae,edge rule,random,4,9,6,0.508,0.652,-0.008
+mae,map clusters,random,4,9,5,1.0,0.82,-0.001
+mae,climate-zone strata,random,4,9,6,0.508,0.652,0.066
+mae,learned value,random,4,9,4,1.0,0.91,-0.003
+mae,1-night campaign,random,4,9,8,0.039,0.012,-0.071
+mae,7-night campaign,random,4,9,9,0.004,0.004,-0.114
+mae,30-night campaign,random,4,9,9,0.004,0.004,-0.125
+mae,same-season history,random,4,7,7,0.016,0.016,-0.109
+overlap,maximum spread,random,4,9,6,0.508,0.82,0.012
+overlap,land-cover strata,random,4,9,7,0.18,0.301,0.042
+overlap,edge rule,random,4,9,2,0.18,0.098,-0.097
+overlap,map clusters,random,4,9,6,0.508,0.652,-0.009
+overlap,climate-zone strata,random,4,9,5,1.0,0.734,-0.047
+overlap,learned value,random,4,9,3,0.508,0.25,-0.091
+overlap,1-night campaign,random,4,9,7,0.18,0.039,0.061
+overlap,7-night campaign,random,4,9,8,0.039,0.008,0.09
+overlap,30-night campaign,random,4,9,7,0.18,0.02,0.098
+overlap,same-season history,random,4,7,6,0.125,0.047,0.1
+tail95,maximum spread,random,4,9,5,1.0,0.301,-0.113
+tail95,land-cover strata,random,4,9,6,0.508,0.57,-0.037
+tail95,edge rule,random,4,9,6,0.508,0.734,0.007
+tail95,map clusters,random,4,9,4,1.0,0.82,0.049
+tail95,climate-zone strata,random,4,9,4,1.0,0.652,0.174
+tail95,learned value,random,4,9,5,1.0,0.359,-0.103
+tail95,1-night campaign,random,4,9,8,0.039,0.008,-0.221
+tail95,7-night campaign,random,4,9,9,0.004,0.004,-0.322
+tail95,30-night campaign,random,4,9,9,0.004,0.004,-0.376
+tail95,same-season history,random,4,7,5,0.453,0.078,-0.297
+rmse,same-season history,7-night campaign,4,7,4,1.0,1.0,0.006
+rmse,same-season history,30-night campaign,4,7,2,0.453,0.219,0.024
+rmse,same-season history,1-night campaign,4,7,5,0.453,0.078,-0.053
+mae,maximum spread,random,8,9,5,1.0,0.91,0.024
+mae,land-cover strata,random,8,9,7,0.18,0.301,-0.011
+mae,edge rule,random,8,9,6,0.508,0.098,-0.032
+mae,map clusters,random,8,9,6,0.508,0.57,-0.014
+mae,climate-zone strata,random,8,9,5,1.0,1.0,0.072
+mae,learned value,random,8,9,7,0.18,0.129,-0.025
+mae,1-night campaign,random,8,9,9,0.004,0.004,-0.073
+mae,7-night campaign,random,8,9,9,0.004,0.004,-0.104
+mae,30-night campaign,random,8,9,9,0.004,0.004,-0.119
+mae,same-season history,random,8,7,7,0.016,0.016,-0.093
+overlap,maximum spread,random,8,9,5,1.0,0.652,-0.057
+overlap,land-cover strata,random,8,9,5,1.0,0.164,0.048
+overlap,edge rule,random,8,9,5,1.0,0.652,-0.015
+overlap,map clusters,random,8,9,8,0.039,0.008,0.064
+overlap,climate-zone strata,random,8,9,5,1.0,1.0,-0.014
+overlap,learned value,random,8,9,5,1.0,0.91,-0.006
+overlap,1-night campaign,random,8,9,8,0.039,0.008,0.069
+overlap,7-night campaign,random,8,9,9,0.004,0.004,0.106
+overlap,30-night campaign,random,8,9,9,0.004,0.004,0.112
+overlap,same-season history,random,8,7,7,0.016,0.016,0.128
+tail95,maximum spread,random,8,9,7,0.18,0.164,-0.117
+tail95,land-cover strata,random,8,9,5,1.0,0.57,-0.009
+tail95,edge rule,random,8,9,8,0.039,0.074,-0.17
+tail95,map clusters,random,8,9,5,1.0,0.82,-0.026
+tail95,climate-zone strata,random,8,9,3,0.508,0.57,0.238
+tail95,learned value,random,8,9,6,0.508,0.074,-0.157
+tail95,1-night campaign,random,8,9,9,0.004,0.004,-0.247
+tail95,7-night campaign,random,8,9,9,0.004,0.004,-0.302
+tail95,30-night campaign,random,8,9,9,0.004,0.004,-0.311
+tail95,same-season history,random,8,7,5,0.453,0.156,-0.175
+rmse,same-season history,7-night campaign,8,7,3,1.0,0.578,0.018
+rmse,same-season history,30-night campaign,8,7,2,0.453,0.156,0.041
+rmse,same-season history,1-night campaign,8,7,6,0.125,0.219,-0.027
+mae,maximum spread,random,16,9,5,1.0,1.0,0.005
+mae,land-cover strata,random,16,9,4,1.0,0.734,0.007
+mae,edge rule,random,16,9,3,0.508,0.496,0.003
+mae,map clusters,random,16,9,4,1.0,0.91,-0.0
+mae,climate-zone strata,random,16,9,6,0.508,0.57,0.003
+mae,learned value,random,16,9,5,1.0,0.734,-0.002
+mae,1-night campaign,random,16,9,9,0.004,0.004,-0.067
+mae,7-night campaign,random,16,9,9,0.004,0.004,-0.087
+mae,30-night campaign,random,16,9,9,0.004,0.004,-0.095
+mae,same-season history,random,16,7,7,0.016,0.016,-0.076
+overlap,maximum spread,random,16,9,3,0.508,0.129,-0.046
+overlap,land-cover strata,random,16,9,8,0.039,0.055,0.037
+overlap,edge rule,random,16,9,3,0.508,0.359,-0.049
+overlap,map clusters,random,16,9,6,0.508,0.496,0.011
+overlap,climate-zone strata,random,16,9,5,1.0,0.82,-0.002
+overlap,learned value,random,16,9,1,0.039,0.074,-0.054
+overlap,1-night campaign,random,16,9,9,0.004,0.004,0.073
+overlap,7-night campaign,random,16,9,9,0.004,0.004,0.088
+overlap,30-night campaign,random,16,9,9,0.004,0.004,0.092
+overlap,same-season history,random,16,7,7,0.016,0.016,0.09
+tail95,maximum spread,random,16,9,8,0.039,0.039,-0.132
+tail95,land-cover strata,random,16,9,2,0.18,0.129,0.088
+tail95,edge rule,random,16,9,7,0.18,0.055,-0.087
+tail95,map clusters,random,16,9,4,1.0,0.91,-0.008
+tail95,climate-zone strata,random,16,9,4,1.0,0.496,0.041
+tail95,learned value,random,16,9,8,0.039,0.039,-0.106
+tail95,1-night campaign,random,16,9,9,0.004,0.004,-0.209
+tail95,7-night campaign,random,16,9,9,0.004,0.004,-0.265
+tail95,30-night campaign,random,16,9,9,0.004,0.004,-0.285
+tail95,same-season history,random,16,7,6,0.125,0.031,-0.237
+rmse,same-season history,7-night campaign,16,7,1,0.125,0.078,0.02
+rmse,same-season history,30-night campaign,16,7,1,0.125,0.047,0.031
+rmse,same-season history,1-night campaign,16,7,5,0.453,0.297,-0.009
+mae,maximum spread,random,32,6,4,0.688,0.312,-0.011
+mae,land-cover strata,random,32,6,2,0.688,0.844,0.005
+mae,edge rule,random,32,6,2,0.688,0.438,0.008
+mae,map clusters,random,32,6,5,0.219,0.156,-0.008
+mae,climate-zone strata,random,32,6,4,0.688,0.688,0.001
+mae,learned value,random,32,6,3,1.0,1.0,-0.002
+mae,1-night campaign,random,32,6,6,0.031,0.031,-0.054
+mae,7-night campaign,random,32,6,6,0.031,0.031,-0.068
+mae,30-night campaign,random,32,6,6,0.031,0.031,-0.072
+mae,same-season history,random,32,5,5,0.062,,-0.05
+overlap,maximum spread,random,32,6,2,0.688,0.438,-0.021
+overlap,land-cover strata,random,32,6,3,1.0,0.438,0.014
+overlap,edge rule,random,32,6,1,0.219,0.312,-0.038
+overlap,map clusters,random,32,6,4,0.688,0.562,0.004
+overlap,climate-zone strata,random,32,6,3,1.0,1.0,0.002
+overlap,learned value,random,32,6,1,0.219,0.438,-0.011
+overlap,1-night campaign,random,32,6,5,0.219,0.062,0.042
+overlap,7-night campaign,random,32,6,6,0.031,0.031,0.056
+overlap,30-night campaign,random,32,6,6,0.031,0.031,0.06
+overlap,same-season history,random,32,5,4,0.375,,0.046
+tail95,maximum spread,random,32,6,5,0.219,0.156,-0.066
+tail95,land-cover strata,random,32,6,2,0.688,0.844,0.029
+tail95,edge rule,random,32,6,4,0.688,0.312,-0.035
+tail95,map clusters,random,32,6,5,0.219,0.156,-0.078
+tail95,climate-zone strata,random,32,6,4,0.688,0.844,0.012
+tail95,learned value,random,32,6,4,0.688,0.156,-0.047
+tail95,1-night campaign,random,32,6,6,0.031,0.031,-0.153
+tail95,7-night campaign,random,32,6,6,0.031,0.031,-0.2
+tail95,30-night campaign,random,32,6,6,0.031,0.031,-0.215
+tail95,same-season history,random,32,5,5,0.062,,-0.172
+rmse,same-season history,7-night campaign,32,5,0,0.062,,0.03
+rmse,same-season history,30-night campaign,32,5,0,0.062,,0.037
+rmse,same-season history,1-night campaign,32,5,3,1.0,,0.009

@@ -1,0 +1,11 @@
+{
+ "edit_note": "17 Nov 2026: approval notes reworded (name shortened, quotations removed) before the code repository was created; no definition changed",
+ "extends": "settings_v6_2026-11-14.json and settings_v7_secondary_2026-11-15.json (unchanged)",
+ "purpose": "one added site-selection rule with local data, fixed on 15 Nov 2026 before it was run, so that the campaign scenario can be compared with the post hoc temperature-medoid placement test of Li and Wang (2026, doi:10.21203/rs.3.rs-11274330/v1)",
+ "approved_by": "H. Chaudhary, 15 Nov 2026, as an addition to the plan of record",
+ "rule_name": "temperature medoids",
+ "definition": "on the night hours of a campaign (1, 7 or 30 nights, the same eight campaigns per length as the main design), the dissimilarity of two candidate stations is the root-mean-square difference of their hourly temperatures over hours valid at both (at least 3 joint hours, otherwise undefined); sites are chosen by greedy k-medoid selection: the first site minimises the sum of dissimilarities to all other stations, each further site is the one that most reduces the sum over stations of the dissimilarity to their nearest chosen site; stations without campaign data cannot be chosen",
+ "not_a_reimplementation": "Li and Wang describe 'greedy temperature medoids based on the preceding 30 days of candidate observations'; their exact algorithm is in a supplement we could not read, they choose 1 or 3 sites in half of a network and score the other half over all hours. Here the rule is scored exactly like every other rule in this study (night RMSE at all candidates, k = 2 to 32).",
+ "comparisons_fixed_in_advance": ["temperature medoids vs random", "temperature medoids vs the error-minimising campaign choice of the same length"],
+ "measures": "night RMSE (primary), MAE, warm-site overlap, tail error, each also with 7-night offsets, as in settings v7"
+}

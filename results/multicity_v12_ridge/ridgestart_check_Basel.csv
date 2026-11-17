@@ -1,0 +1,10 @@
+city,selection,rep,obj_new_2,obj_old_2,same_first_two,same_first_16
+Basel,ridge greedy reference,0,0.5220168703383274,0.5220168703383274,True,True
+Basel,"7-night campaign, ridge-matched",0,0.5328125373143233,0.561788407346118,False,False
+Basel,"7-night campaign, ridge-matched",1,0.37913629217301625,0.38962440789804703,False,False
+Basel,"7-night campaign, ridge-matched",2,0.4286271036801565,0.43898706966732925,False,False
+Basel,"7-night campaign, ridge-matched",3,0.39584362419537245,0.40809683201474495,False,False
+Basel,"7-night campaign, ridge-matched",4,0.4213954416650484,0.4409269238977492,False,False
+Basel,"7-night campaign, ridge-matched",5,0.4707228860983179,0.4836683883360501,False,False
+Basel,"7-night campaign, ridge-matched",6,0.47571728608021585,0.5241006008794743,False,False
+Basel,"7-night campaign, ridge-matched",7,0.35515965496078555,0.3630801366015658,False,False

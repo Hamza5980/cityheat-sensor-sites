@@ -1,0 +1,33 @@
+a,b,k,n,a_wins,sign_p,mean_diff
+"7-night campaign, ridge-matched",random,2,9,9,0.004,-0.135
+"7-night campaign, ridge-matched",random,4,9,9,0.004,-0.058
+"7-night campaign, ridge-matched",random,8,9,9,0.004,-0.045
+"7-night campaign, ridge-matched",random,16,9,9,0.004,-0.021
+"7-night campaign, ridge-matched",7-night campaign,2,9,6,0.508,-0.031
+"7-night campaign, ridge-matched",7-night campaign,4,9,8,0.039,-0.022
+"7-night campaign, ridge-matched",7-night campaign,8,9,9,0.004,-0.032
+"7-night campaign, ridge-matched",7-night campaign,16,9,9,0.004,-0.02
+"7-night campaign, ridge-matched",maximum spread,2,9,8,0.039,-0.103
+"7-night campaign, ridge-matched",maximum spread,4,9,9,0.004,-0.066
+"7-night campaign, ridge-matched",maximum spread,8,9,9,0.004,-0.094
+"7-night campaign, ridge-matched",maximum spread,16,9,9,0.004,-0.049
+"7-night campaign, ridge-matched",land-cover strata,2,9,8,0.039,-0.125
+"7-night campaign, ridge-matched",land-cover strata,4,9,6,0.508,-0.022
+"7-night campaign, ridge-matched",land-cover strata,8,9,9,0.004,-0.034
+"7-night campaign, ridge-matched",land-cover strata,16,9,6,0.508,-0.009
+"7-night campaign, ridge-matched",edge rule,2,9,9,0.004,-0.134
+"7-night campaign, ridge-matched",edge rule,4,9,8,0.039,-0.091
+"7-night campaign, ridge-matched",edge rule,8,9,8,0.039,-0.039
+"7-night campaign, ridge-matched",edge rule,16,9,7,0.18,-0.017
+"7-night campaign, ridge-matched",map clusters,2,9,9,0.004,-0.113
+"7-night campaign, ridge-matched",map clusters,4,9,9,0.004,-0.027
+"7-night campaign, ridge-matched",map clusters,8,9,9,0.004,-0.081
+"7-night campaign, ridge-matched",map clusters,16,9,8,0.039,-0.022
+"7-night campaign, ridge-matched",climate-zone strata,2,9,8,0.039,-0.092
+"7-night campaign, ridge-matched",climate-zone strata,4,9,8,0.039,-0.126
+"7-night campaign, ridge-matched",climate-zone strata,8,9,9,0.004,-0.07
+"7-night campaign, ridge-matched",climate-zone strata,16,9,9,0.004,-0.046
+7-night campaign,random,2,9,8,0.039,-0.104
+7-night campaign,random,4,9,7,0.18,-0.037
+7-night campaign,random,8,9,7,0.18,-0.013
+7-night campaign,random,16,9,5,1.0,-0.001

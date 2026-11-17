@@ -1,0 +1,10 @@
+{
+ "edit_note": "17 Nov 2026: approval notes reworded (name shortened, quotations removed) before the code repository was created; no definition changed",
+ "extends": "settings v6 to v9 (unchanged)",
+ "purpose": "site selection matched to the ridge reconstruction, and a check of how greedy selection starts; fixed on 15 Nov 2026 before running; approved by H. Chaudhary after a second external review",
+ "ridge": "as in settings v9: ridge regression (penalty 1.0, intercept unpenalised) of the target's deviation from the hourly mean of the chosen sites on the chosen sites' deviations; a chosen site is predicted from the other chosen sites; not tuned",
+ "ridge_reference": "greedy forward selection of up to 16 sites that minimises the ridge night RMSE on the test period itself, with the ridge trained on the last 7-night campaign of the window (ending 30 June). It uses test data by design, is not a proven optimum, and serves only to show how much room site choice has under ridge. The chosen sets are then scored like every other rule (ridge trained on each of the eight 7-night campaigns, mean).",
+ "ridge_campaign_selection": "greedy forward selection of up to 16 sites on a 7-night campaign only (each of the eight campaigns), minimising the leave-one-night-out cross-validated ridge night RMSE at all candidates within the campaign; scored on the test period with the ridge trained on that whole campaign. No test-period reading enters the choice.",
+ "greedy_start": "in every greedy selection the first site is chosen by the error at all other stations, because a single chosen site cannot be reconstructed from another chosen site; from the second site on, every station is scored. Check: inverse-distance-weighting greedy selection restarted from the best pair of sites (exhaustive search over all pairs, all stations scored), on the test period and on each 7-night campaign, compared with the standard start.",
+ "sizes": "k = 2, 4, 8, 16 for the ridge selections (32 omitted for computing time)"
+}

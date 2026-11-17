@@ -1,0 +1,11 @@
+rule,2,4,8,16
+random,0.116,0.087,0.052,0.037
+maximum spread,0.084,0.095,0.102,0.065
+land-cover strata,0.106,0.051,0.042,0.025
+edge rule,0.115,0.12,0.046,0.033
+map clusters,0.094,0.056,0.089,0.038
+climate-zone strata,0.073,0.155,0.077,0.062
+7-night campaign,0.012,0.05,0.039,0.036
+"7-night campaign, ridge-matched",0.009,0.036,0.013,0.009
+greedy on test period,-0.001,0.05,0.013,0.024
+ridge greedy reference,0.0,0.0,0.0,0.0
