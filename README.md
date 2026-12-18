@@ -7,7 +7,7 @@
 This repository holds the code, the pre-specified settings and the results for the study
 
 > **Siting Urban Air-Temperature Sensors Without Local Data: Map-Based Rules Versus Short Measurement Campaigns in Nine European Cities**<br>
-> Hamza Chaudhary and Mohsin Ghaffar Ghouri. Manuscript in preparation, 2026.
+> Hamza Chaudhary, Mohsin Ghaffar Ghouri and Ali Abdullah. Manuscript in preparation, 2026.
 
 A city that sets up a street-level air-temperature network has to decide where to put the sensors and how many
 to install. It usually has to decide before it has any temperature records of its own. This study tests that
@@ -38,6 +38,7 @@ inverse-distance weighting, the same with per-site offsets, and ridge regression
 - [Pre-specified settings](#pre-specified-settings)
 - [Checking file integrity](#checking-file-integrity)
 - [Limitations](#limitations)
+- [Authors](#authors)
 - [Citation](#citation)
 - [Licence](#licence)
 - [Acknowledgements](#acknowledgements)
@@ -358,12 +359,18 @@ shasum -a 256 -c SHA256SUMS.txt      # macOS
 - **Statistical power.** With nine cities, a two-sided sign test needs eight wins. "No rule beat random choice
   reliably" therefore means that no consistent advantage was found, not that none exists.
 
+## Authors
+
+- **Hamza Chaudhary**, Department of Data Science, School of Artificial Intelligence, University of Management and Technology, Lahore, Pakistan
+- **Mohsin Ghaffar Ghouri**, Department of Artificial Intelligence, School of Artificial Intelligence, University of Management and Technology, Lahore, Pakistan
+- **Ali Abdullah**, Department of Artificial Intelligence and Data Science, FAST School of Computing, National University of Computer and Emerging Sciences (FAST-NUCES), Islamabad, Pakistan
+
 ## Citation
 
 If you use this code or these results, please cite the article and the data.
 
 - **The article:**
-  Chaudhary, H., and Ghouri, M. G. (2026). Siting Urban Air-Temperature Sensors Without Local Data: Map-Based
+  Chaudhary, H., Ghouri, M. G., and Abdullah, A. (2026). Siting Urban Air-Temperature Sensors Without Local Data: Map-Based
   Rules Versus Short Measurement Campaigns in Nine European Cities. Manuscript in preparation.
 - **The FAIRUrbTemp dataset and data paper:**
   - Amini, S., et al. (2025). FAIRUrbTemp dataset: Street-level urban air temperature measurements across

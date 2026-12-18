@@ -1,0 +1,192 @@
+{
+ "version": "v13",
+ "fixed_on": "2026-12-18",
+ "extends": "settings v6 to v12 (unchanged except as stated here)",
+ "purpose": "definitions for the revision after the Urban Climate desk rejection (16 Dec 2026), fixed before any new data were downloaded or opened; approved by H. Chaudhary on 18 Dec 2026",
+ "status": "fixed; change only with a dated new version and a stated reason. The European results of settings v6 to v12 were known when these definitions were written. The satellite, heat-map and North American data had not been downloaded or opened.",
+ "timestamp_rule": "this file is committed to the project repository and its SHA-256 recorded before any North American or satellite data are downloaded. Recommended in addition: an embargoed registration of this file on OSF, or e-mailing it to all co-authors, so the date can be shown to reviewers.",
+
+ "amendments_to_proposal": [
+  {
+   "date": "2026-12-18",
+   "what": "External test on networks outside FAIRUrbTemp (Madison and Twin Cities, USA; any further network only under the protocol in external_test).",
+   "why": "Answers the Europe-only limitation with rules frozen on the European cities.",
+   "approved_by": "H. Chaudhary, 18 Dec 2026; the professor's agreement to the data scope is recorded separately"
+  },
+  {
+   "date": "2026-12-18",
+   "what": "Map-based mapping returns as a tested reconstruction (the proposal's secondary reconstruction, 'mean plus map offset', which approved change 2 of 12 Nov replaced with campaign offsets). It is a test condition, not a claimed model.",
+   "why": "Map-based siting rules had only been scored under reconstructions that ignore maps.",
+   "approved_by": "H. Chaudhary, 18 Dec 2026"
+  },
+  {
+   "date": "2026-12-18",
+   "what": "Submission target moves from 10 January to 8 March 2027.",
+   "why": "The professor asked for quality over speed.",
+   "approved_by": "H. Chaudhary, 18 Dec 2026"
+  }
+ ],
+
+ "common": {
+  "cities_europe": ["Amsterdam", "Basel", "Bern", "Biel", "Birmingham", "Freiburg", "NoviSad", "Turku", "Zurich"],
+  "cities_training_only": ["Berlin", "Ghent", "Rennes"],
+  "time_design": "unchanged from settings v6: test 1 July to 31 August of the test year, campaign window 15 May to 30 June of the same year, night 22:00 to 05:00 local",
+  "k_values": [2, 4, 8, 16, 32],
+  "k_rule": "k up to the number of candidates minus 2; 32 only where at least 34 candidates exist",
+  "scoring": "unchanged: night RMSE at all candidate stations, each predicted from the chosen sites other than itself; secondary measures as settings v7",
+  "random_draws": "the 200 permutations of settings v6 (50 of them where a reconstruction needs a campaign, as settings v9)",
+  "seed": 20261112,
+  "seed_new_draws": 20261218,
+  "station_value_from_raster": "mean of valid pixels within 250 m of the station (Turku: 500 m, because its coordinates have 3 decimals); MODIS 1 km: value of the pixel containing the station. A station with fewer than half of its pixels valid takes the city median of that map, and the number of such stations is reported per city and map.",
+  "night_anomaly": "station temperature minus the mean over all candidates with data in the same hour (K)",
+  "static_pattern": "a station's mean night anomaly over a stated set of night hours"
+ },
+
+ "free_maps": {
+  "landsat_day": {
+   "product": "Landsat 8 and 9 Collection 2 Level-2 surface temperature (30 m)",
+   "composite": "median of clear-sky observations, June to August, 2013 to 2024; clouds, cloud shadows and saturated pixels removed with QA_PIXEL",
+   "role": "the map most city heat maps are built from (daytime, about 10:30 local)"
+  },
+  "modis_night": {
+   "product": "MODIS Aqua MYD11A1 version 6.1 night land surface temperature (1 km, about 01:30 local)",
+   "composite": "median, June to August, 2013 to 2024, mandatory QA = good quality only"
+  },
+  "ecostress_night": {
+   "product": "ECOSTRESS ECO_L2T_LSTE version 2 (70 m)",
+   "composite": "median of cloud-free, good-quality pixels from overpasses between 21:00 and 06:00 local time, June to August, 2018 to 2024",
+   "gate": "G1"
+  },
+  "urbclim": {
+   "product": "EEA raster 'Urban Heat Island (UHI) intensity modelling, Jan. 2020' (UrbClim, 100 m, 2008 to 2017 climatology); the statistic it holds (day, night or daily mean) is recorded at download",
+   "gate": "G2"
+  },
+  "us_modelled_map": {
+   "product": "U-HAT urban air temperature (1 km, about 01:30 local, 2013 to 2023), Zenodo record 20057651",
+   "status": "explore first (A7): used only if it covers the US test cities and a June to August night median can be built; otherwise the US tests have no modelled map"
+  },
+  "composite_sensitivity": "Landsat and MODIS composites rebuilt from years before each city's test year only (MODIS from 2003; Landsat from 2013 where at least two summers exist), to show that using later images does not drive the result",
+  "orientation": "every map is used so that a higher value means warmer"
+ },
+
+ "pattern_sources": {
+  "lc_regression": "ridge regression (penalty 1 on standardised features, intercept unpenalised, fixed, not tuned) of the static pattern over each training city's July-August test nights on the ten map features of settings v6; trained on all other FAIRUrbTemp cities with a summer design (leave-one-city-out); applied to the held-out city's candidates. For the external test it is trained on all twelve European cities.",
+  "free_regression": "as lc_regression with Landsat day and MODIS night added as features (ECOSTRESS and UrbClim are left out because they do not cover every training city)",
+  "landsat_day": "station value of the Landsat composite",
+  "modis_night": "station value of the MODIS composite",
+  "ecostress_night": "station value of the ECOSTRESS composite, in cities that pass G1",
+  "urbclim": "station value of the UrbClim raster, in cities that pass G2",
+  "fused": "mean of the within-city z-scores of every free source available for the city (lc_regression, landsat_day, modis_night, ecostress_night if G1 passes, urbclim if G2 passes), equal weights (A4, a baseline)",
+  "campaign_n": "static pattern over the night hours of a campaign of n = 1, 7 or 30 nights at all candidates (the eight campaigns of settings v6)",
+  "partial_campaign_m": "static pattern measured by a 7-night campaign at m = 10, 20 or 40 random sites (the subsets of settings v9), extended to every candidate by ridge regression (penalty 1, standardised features) on the ten map features fitted within the city at the m measured sites; measured sites keep their measured value"
+ },
+
+ "siting_rules_new": {
+  "pattern_strata": "sort candidates by the pattern, k equal-count groups, middle site of each (as land-cover strata)",
+  "pattern_spread": "for i = 0 to k-1, the unchosen candidate nearest to the i/(k-1) quantile of the pattern (both extremes included)",
+  "pattern_extremes": "ceil(k/2) warmest and floor(k/2) coolest candidates by the pattern, each end taken with the spacing rule of settings v6 (edge rule spacing, halved until the sites fit)",
+  "pattern_greedy_idw": "greedy selection (best-pair start, settings v11) minimising the inverse-distance-weighting error of the static pattern treated as a single field",
+  "core_rural_pair": "k = 2 only: the candidate with the highest and the one with the lowest built_share_500m (the classic urban-rural pair)",
+  "campaign_matched_pattern": "greedy selection (best-pair start) on the 7-night campaign minimising the error of the pattern-scaled reconstruction with the campaign pattern; one selection per campaign",
+  "qr_pivot": "B6, baseline: leading spatial modes of the 7-night campaign night anomalies (stations x hours; missing values set to the station's campaign mean anomaly), r = min(k, rank) modes, QR factorisation with column pivoting of the mode matrix, the first k pivots",
+  "applies_to": "A1 and A2: pattern_strata, pattern_spread and pattern_greedy_idw for each free source, scored under plain inverse-distance weighting, with 7-night campaign offsets, and under ridge (settings v9). A3: see map_based_mapping."
+ },
+
+ "map_based_mapping": {
+  "reconstruction": "T(x, h) = mean of the chosen sites at hour h + a_n * (P(x) - mean of P over the chosen sites), where P is a pattern source and a_n is one amplitude per night fitted by least squares (no intercept) from the chosen sites' deviations from their hourly mean against their deviations in P, pooled over the night's hours; a_n is set to 0 when it comes out negative or when fewer than 2 chosen sites with data are available; a chosen site is predicted from the other chosen sites only",
+  "sources_tested": ["lc_regression", "free_regression", "landsat_day", "modis_night", "ecostress_night", "urbclim", "fused", "campaign_1", "campaign_7", "campaign_30", "partial_campaign_10", "partial_campaign_20", "partial_campaign_40"],
+  "siting_tested": ["random", "pattern_spread", "pattern_extremes", "pattern_strata", "core_rural_pair", "campaign_matched_pattern", "campaign_greedy_idw (settings v11)"],
+  "leakage": "in the no-data scenario no reading from the held-out city enters any pattern, coefficient, amplitude prior or rule; amplitudes use only the chosen sites' test-period readings, which are the only test-period inputs allowed (proposal leakage rule)"
+ },
+
+ "logger_realism": {
+  "model": "each campaign logger gets a fixed bias b ~ N(0, sd_b^2) and every campaign hour an independent error e ~ N(0, sd_e^2); added to campaign data only; the test-period network keeps its real records. Site choice and offsets are recomputed from the noisy campaign.",
+  "sd_b_K": [0.0, 0.1, 0.2, 0.3, 0.5],
+  "sd_e_K": [0.0, 0.1, 0.3],
+  "reference_level": "sd_b = 0.2 K, sd_e = 0.1 K, chosen from the night-time biases of -0.12 to 0.23 K and RMSE of 0.19 to 0.34 K reported for the Bern low-cost devices (Gubler et al. 2021, Urban Climate 37, 100817; read as abstract only)",
+  "replicates": 20,
+  "reported": "error with and without calibration against sd_b; the sd_b at which calibrated error equals uncalibrated error (break-even), per city and k",
+  "noise_floor": "B2: night RMSD and mean difference between the station pairs within 30 m that settings v6 merged (Basel, Zurich, Biel; Amsterdam reported only as an aggregate), over each city's test window"
+ },
+
+ "coverage_check": {
+  "domain": "convex hull of the city's candidates buffered by 1 km, sampled on a 100 m grid",
+  "variables": ["landsat_day", "modis_night", "ecostress_night (G1 cities)", "built_share_500m", "tree_share_500m", "elevation_rel_city_m"],
+  "measures": "Wasserstein distance between the candidates' distribution and the domain's, each variable standardised by the domain SD; share of the domain's 5th to 95th percentile range spanned by the candidates",
+  "null": "the same measures for 500 random point sets of the same size drawn from the domain grid; reported as the percentile of the candidates within that null"
+ },
+
+ "leave_district_out": {
+  "blocks": "candidates split into 5 spatial blocks by k-means on coordinates (fixed seed)",
+  "procedure": "for each block, its candidates are removed from the campaign and from the candidate set; k sites are chosen from the rest; error is scored at the block's stations only (each predicted from all k chosen sites)",
+  "compared": "random, 7-night campaign greedy with offsets (no offset is available inside the block), and map-based mapping with each free source and with partial_campaign patterns",
+  "k_values": [2, 4, 8, 16]
+ },
+
+ "campaign_size": {
+  "loggers_m": [10, 20, 40, "all"],
+  "nights_n": [1, 3, 7, 14, 30],
+  "subsets": "10 random subsets of m candidates for each of the eight campaigns (seed 20261112 as settings v9)",
+  "reported": "site-choice error and calibrated error against logger-nights m x n, per city and k; comparisons at equal logger-nights"
+ },
+
+ "explanation": {
+  "pattern_stability": "C1: Spearman correlation, R-squared and RMSE (K) between the static pattern of the test nights and the static pattern of each campaign (1, 7, 30 nights, eight each) and of earlier summers (history cities)",
+  "variance_split": "C1: share of the test-period night anomaly variance carried by the static pattern, and by the first 1, 2 and 3 spatial modes (hours with at least 90% of stations; missing anomalies set to the station's mean anomaly)",
+  "map_agreement": "C2: Spearman, R-squared and Kendall tau-b between each free map's station values and the test-period static pattern, per city; descriptive, no city-level inference",
+  "weather": "C3: nightly spatial SD of the night anomaly against ERA5 wind speed at 10 m and total cloud cover (night mean, nearest grid point to the candidates' centroid, from the Open-Meteo historical archive); Spearman per city. Added comparison: a 7-night campaign placed in the 7-night block of the campaign window with the lowest mean of z(wind) + z(cloud), against the eight evenly spaced 7-night campaigns",
+  "value_of_measurement": "C4: per city and k, error of the free-map design minus error of the 7-night campaign design, read against the 10, 20 and 30% tolerances of settings v9. The free-map design is chosen leave-one-city-out: the combination of pattern source and siting rule with the lowest mean error over the other cities is applied to the held-out city",
+  "sensors_saved": "C5: sensors needed at 20% tolerance for random choice minus that for each design, and the skill against random of settings v11"
+ },
+
+ "explore_first": {
+  "A7": "U-HAT as the modelled map in the US tests: included only if it covers each US test city and a June to August night median can be built on Hamza's Mac",
+  "A8": "Twin Cities car traverses of 27 July 2024 (NOAA and CAPA heat mapping): included only if the data are public with time, position and temperature, the 06:00-07:00 traverse covers the network's domain, and the use is limited to comparing static patterns (each pattern source against the traverse pattern at places with no station). Ten years separate the traverses from the network, so no siting result is drawn from them",
+  "A9": "one more open network in another climate: included only if found and audited under G3 before phase 3 ends; analysed under external_test unchanged"
+ },
+
+ "hotspot_measures": "B7: warm-site overlap and tail error of settings v7 for every new rule and reconstruction",
+
+ "statistics": {
+  "unchanged": "per k, two-sided sign test over cities on per-city mean errors; Wilcoxon signed-rank as secondary; day-block bootstrap intervals within cities (settings v2)",
+  "multiplicity": "Holm adjustment within each family below, reported beside the raw p",
+  "families": {
+   "F1": "each free-map rule against random under plain inverse-distance weighting, k = 2 to 16",
+   "F2": "map-based mapping: each pattern source with pattern_spread siting against random siting with plain inverse-distance weighting, and against the 7-night campaign design, k = 2 to 16",
+   "F3": "leave-district-out comparisons, k = 2 to 16"
+  },
+  "primary_contrasts": [
+   "P1: map-based mapping with the leave-one-city-out best free source and pattern_spread siting, against random siting with plain inverse-distance weighting",
+   "P2: the same design against the 7-night campaign design (site choice plus offsets)",
+   "P3: calibrated against uncalibrated error at the reference logger level (sd_b 0.2 K, sd_e 0.1 K)",
+   "P4: leave-district-out: map-based mapping with free maps against the 7-night campaign design with offsets, at the held-out block"
+  ],
+  "descriptive_only": "logger grid, campaign-size grid, explanation measures, coverage check, external test"
+ },
+
+ "external_test": {
+  "cities": {
+   "Madison": "Wisconsin, USA; about 150 HOBO U23 Pro v2 sensors, 15-minute data, 2012 to 2021; EDI package knb-lter-ntl.324 (latest version at download)",
+   "TwinCities": "Minnesota, USA; 201 HOBO sensors, 1 Aug 2011 to 1 Aug 2014; University of Minnesota repository doi:10.13020/r4pc-4x10, licence CC BY-NC-ND 3.0 US (analysis and citation only; no altered data redistributed)",
+   "further": "any further network is added only if it passes G3; it is analysed under this protocol unchanged"
+  },
+  "frozen": "every rule, setting, threshold and model of settings v6 to v13 applies unchanged; models trained on cities are trained on all twelve European cities; nothing is tuned on a North American city",
+  "data_rules": "hourly mean of the provider's quality-controlled values per UTC hour, valid if at least 50% of expected samples are present; night 22:00 to 05:00 America/Chicago; time design, eligibility and co-location merging as settings v6",
+  "map_features": "the same ten features from the same global layers (ESA WorldCover 2021, Copernicus DEM GLO-30, GHS-BUILT-H R2023A, global LCZ map v3)",
+  "order": "Madison first; Twin Cities only after Madison's audit; the data of a city are opened only after its audit entry is written",
+  "replication_criterion": "a European headline replicates in a city if its direction (design better or worse than its comparator) holds at 3 or more of k = 2, 4, 8, 16. Reported per city; not pooled into the European sign tests"
+ },
+
+ "gates": {
+  "G1": "ECOSTRESS enters the main comparison in a city only with at least 10 usable night scenes; a scene is usable when at least 70% of the city's candidates have a valid value within 250 m. Other cities are compared on the other maps only, on matched subsets.",
+  "G2": "the UrbClim raster is a main result if at least 90% of candidates have a valid value in at least 6 of the 9 European cities; otherwise it is reported in the supplement",
+  "G3": "a city outside FAIRUrbTemp enters the external test only if its summer design yields at least 20 candidates (settings v6), its coordinates are given to at least 3 decimals (the precision accepted for Turku, with 500 m features only), and its licence allows analysis and publication of derived results",
+  "G4": "if at the reference logger level the calibration gain at k = 4 to 16 is less than half the noise-free gain in 5 or more of the 9 cities, the paper states the calibration result as conditional on loggers compared side by side before the campaign",
+  "G5": "map-based mapping is reported whatever the outcome; the title and the main thesis are chosen after this result",
+  "G6": "the external test is reported whatever the outcome; where a headline does not replicate, the claim is limited to the European cities and the difference is discussed",
+  "G7": "a literature search for a direct duplicate at the end of every phase and the day before submission; a duplicate triggers the proposal's stop-or-shrink rule"
+ },
+
+ "outputs": "results/v13/<analysis>/ (new folders only); code/21_ onward; every result of record of settings v11 and v12 stays where it is",
+ "not_changed": "cities, candidates, time design, night window, co-location rule, scoring, reconstructions and rules of settings v6 to v12, random draws, tolerances, the ridge definition and the greedy start"
+}

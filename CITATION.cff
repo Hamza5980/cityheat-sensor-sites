@@ -10,9 +10,13 @@ abstract: >-
 authors:
   - family-names: Chaudhary
     given-names: Hamza
-    affiliation: "University of Management and Technology, Lahore, Pakistan"
+    affiliation: "Department of Data Science, School of Artificial Intelligence, University of Management and Technology, Lahore, Pakistan"
   - family-names: Ghouri
     given-names: Mohsin Ghaffar
+    affiliation: "Department of Artificial Intelligence, School of Artificial Intelligence, University of Management and Technology, Lahore, Pakistan"
+  - family-names: Abdullah
+    given-names: Ali
+    affiliation: "Department of Artificial Intelligence and Data Science, FAST School of Computing, National University of Computer and Emerging Sciences (FAST-NUCES), Islamabad, Pakistan"
 license: MIT
 keywords:
   - urban climate
@@ -27,8 +31,12 @@ preferred-citation:
   authors:
     - family-names: Chaudhary
       given-names: Hamza
-      affiliation: "University of Management and Technology, Lahore, Pakistan"
+      affiliation: "Department of Data Science, School of Artificial Intelligence, University of Management and Technology, Lahore, Pakistan"
     - family-names: Ghouri
       given-names: Mohsin Ghaffar
+      affiliation: "Department of Artificial Intelligence, School of Artificial Intelligence, University of Management and Technology, Lahore, Pakistan"
+    - family-names: Abdullah
+      given-names: Ali
+      affiliation: "Department of Artificial Intelligence and Data Science, FAST School of Computing, National University of Computer and Emerging Sciences (FAST-NUCES), Islamabad, Pakistan"
   year: 2026
   status: in-preparation
