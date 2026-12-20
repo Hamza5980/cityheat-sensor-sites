@@ -1,7 +1,14 @@
-pandas==2.3.3
+# Versions used for the analyses (Python 3.10.12)
 numpy==2.2.6
-scikit-learn==1.7.2
+pandas==2.3.3
 scipy==1.15.3
+scikit-learn==1.7.2
 pyarrow==25.0.1
 rasterio==1.4.4
+netCDF4==1.7.4
 matplotlib==3.10.9
+openpyxl==3.1.5
+requests==2.34.2
+# Needed only for the Landsat download (code/21_download_landsat.py); run in a separate environment, versions not recorded
+pystac-client
+planetary-computer

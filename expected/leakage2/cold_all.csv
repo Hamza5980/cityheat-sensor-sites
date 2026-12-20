@@ -1,0 +1,28 @@
+test,city,max_change,leaky_control_change,choices,passed,control_detects
+(a) held-out city records perturbed: its free maps,Amsterdam,0.0,0.151210485793013,,True,True
+(b) nested selection: criterion and choices with H's records perturbed,Amsterdam,0.0,0.4983546117156576,"{2: 'landsat_day', 4: 'landsat_day', 8: 'fused', 16: 'fused'}",True,True
+"(c) all test records perturbed: campaign sites and patterns, free-map sites",Amsterdam,0.0,4.86810494773977,,True,True
+(a) held-out city records perturbed: its free maps,Basel,0.0,0.3064060076753404,,True,True
+(b) nested selection: criterion and choices with H's records perturbed,Basel,0.0,0.3016692917339834,"{2: 'landsat_day', 4: 'free_regression', 8: 'fused', 16: 'fused'}",True,True
+"(c) all test records perturbed: campaign sites and patterns, free-map sites",Basel,0.0,4.986115879628073,,True,True
+(a) held-out city records perturbed: its free maps,Bern,0.0,0.3831100177362492,,True,True
+(b) nested selection: criterion and choices with H's records perturbed,Bern,0.0,0.2916758258618392,"{2: 'ecostress_night', 4: 'ecostress_night', 8: 'fused', 16: 'fused'}",True,True
+"(c) all test records perturbed: campaign sites and patterns, free-map sites",Bern,0.0,4.518481314910547,,True,True
+(a) held-out city records perturbed: its free maps,Biel,0.0,0.1510784751628128,,True,True
+(b) nested selection: criterion and choices with H's records perturbed,Biel,0.0,0.3242860014447213,"{2: 'landsat_day', 4: 'fused', 8: 'fused', 16: 'fused'}",True,True
+"(c) all test records perturbed: campaign sites and patterns, free-map sites",Biel,0.0,4.476265666257829,,True,True
+(a) held-out city records perturbed: its free maps,Birmingham,0.0,0.1087284315038774,,True,True
+(b) nested selection: criterion and choices with H's records perturbed,Birmingham,0.0,0.4859804880642995,"{2: 'landsat_day', 4: 'free_regression', 8: 'fused', 16: 'fused'}",True,True
+"(c) all test records perturbed: campaign sites and patterns, free-map sites",Birmingham,0.0,3.706137169396137,,True,True
+(a) held-out city records perturbed: its free maps,Freiburg,0.0,0.9046392121742004,,True,True
+(b) nested selection: criterion and choices with H's records perturbed,Freiburg,0.0,0.3959945044753452,"{2: 'landsat_day', 4: 'free_regression', 8: 'fused', 16: 'free_regression'}",True,True
+"(c) all test records perturbed: campaign sites and patterns, free-map sites",Freiburg,0.0,4.8136599325724525,,True,True
+(a) held-out city records perturbed: its free maps,NoviSad,0.0,0.1997923702346742,,True,True
+(b) nested selection: criterion and choices with H's records perturbed,NoviSad,0.0,0.6073539486205823,"{2: 'landsat_day', 4: 'modis_night', 8: 'fused', 16: 'fused'}",True,True
+"(c) all test records perturbed: campaign sites and patterns, free-map sites",NoviSad,0.0,4.58023440154432,,True,True
+(a) held-out city records perturbed: its free maps,Turku,0.0,1.136363296707574,,True,True
+(b) nested selection: criterion and choices with H's records perturbed,Turku,0.0,0.3181978460236533,"{2: 'free_regression', 4: 'free_regression', 8: 'fused', 16: 'free_regression'}",True,True
+"(c) all test records perturbed: campaign sites and patterns, free-map sites",Turku,0.0,4.843029686205813,,True,True
+(a) held-out city records perturbed: its free maps,Zurich,0.0,0.96761689006116,,True,True
+(b) nested selection: criterion and choices with H's records perturbed,Zurich,0.0,0.4098497015032174,"{2: 'landsat_day', 4: 'fused', 8: 'free_regression', 16: 'free_regression'}",True,True
+"(c) all test records perturbed: campaign sites and patterns, free-map sites",Zurich,0.0,4.535478166117329,,True,True

@@ -1,0 +1,18 @@
+{
+ "version": "v13 addendum 5",
+ "fixed_on": "2026-12-19",
+ "status": "written after the European phase 2 results and before any design, pattern, rule or error was computed for Madison or the Twin Cities (only their G3 audits, map features, satellite station values and G1 counts exist); it fixes how settings v13 external_test is applied and which European headlines are checked for replication",
+ "design": "v13lib.us_summer_design: the settings v6 co-location rule and summer design copied from cityheat.py, on the provider-QC hourly data; asserted equal to the G3 audits (Madison 2018, 146 candidates; Twin Cities 2013, 135 candidates)",
+ "pattern_sources": "lc_regression and free_regression trained on all twelve European cities; landsat_day, modis_night, ecostress_night (both cities pass G1: Madison 49, Twin Cities 43 usable night scenes); fused = mean z of lc_regression, landsat_day, modis_night, ecostress_night. No UrbClim (Europe only). U-HAT only if A7 passes (not yet explored).",
+ "scripts": "code/34_patterns.py, 36_free_map_designs.py, 38_logger_realism.py, 39_leave_district_out.py, 40_campaign_size.py, 41_explanation.py, 42_coverage.py unchanged, run per US city; random streams as in Europe (logger city index 9 = Madison, 10 = Twin Cities)",
+ "free_design_for_US": "map-based mapping with pattern_spread siting and, per k, the free source with the lowest mean error over the nine European test cities (computed from results/v13/designs on 19 Dec): k = 2 landsat_day; k = 4, 8, 16, 32 fused. Nothing is chosen on a North American city.",
+ "replication_headlines": {
+  "H1": "from P2: the 7-night campaign design (greedy sites plus own offsets) has lower error than the free design above",
+  "H2": "from P3: calibrated error below uncalibrated error at sd_b 0.2 K, sd_e 0.1 K (mean over campaigns and replicates)",
+  "H3": "siting matched to mapping: within map-based mapping with the fused source, pattern_spread siting has lower error than random siting",
+  "H4": "from B5: all candidates measured for 7 nights give lower calibrated error than 20 loggers for 30 nights"
+ },
+ "criterion": "settings v13: a headline replicates in a city if its direction holds at 3 or more of k = 2, 4, 8, 16; reported per city, not pooled into the European tests",
+ "descriptive_only": "P1 and P4 directions (not significant in Europe), C1, C2, C3, B3, leave-district-out and campaign-size tables",
+ "licence_note": "Twin Cities results are statistics only; no altered Twin Cities data leave the project folder"
+}

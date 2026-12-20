@@ -1,0 +1,14 @@
+{
+ "version": "v13 addendum 1",
+ "fixed_on": "2026-12-19",
+ "status": "written before any ECOSTRESS scene was counted or any ECOSTRESS value was read at a station; it makes two phrases of settings v13 exact and changes nothing else",
+ "applies_to": ["free_maps.ecostress_night.composite ('cloud-free, good-quality pixels')", "gates.G1 ('a valid value within 250 m')"],
+ "scene": "one ECOSTRESS overpass = one timestamp in the AppEEARS file names (doyYYYYDDDHHMMSS, UTC) with its LST, QC and cloud layers; a file listed twice in a bundle is counted once; a timestamp without an LST file has no valid pixels",
+ "night_scene": "overpass local time (city time zone, with daylight saving) at or after 21:00 or before 06:00; 1 June to 31 August, 2018 to 2024",
+ "valid_pixel": "LST finite and above 0 K; QC bits 0-1 (mandatory QA) = 00 'pixel produced by TES'; QC bits 2-3 (data quality) = 00 'good quality L1B data'; cloud layer = 0 'clear'; QC and cloud not fill. Bits 0-1 = 01 ('conditions met that may degrade the LSTE accuracy') is excluded, matching 'good quality only' for MODIS",
+ "candidate_valid_in_scene": "at least half of the pixels whose centres lie within 250 m of the candidate are valid (the rule of common.station_value_from_raster); candidates are the city's test-year candidates of settings v6 (Europe) or of the G3 audit (Madison, Twin Cities)",
+ "usable_scene": "at least 70% of the city's candidates are valid in the scene",
+ "G1_pass": "at least 10 usable night scenes (settings v13)",
+ "reported_whatever_the_outcome": ["the same counts with QC bits 0-1 = 00 or 01 (sensitivity, not used for the gate)", "counts per year and per local hour", "Turku: not covered by the space station orbit, so G1 does not apply"],
+ "composite_for_passing_cities": "per-pixel median of valid pixels over all night scenes (not only usable ones), in kelvin converted to degrees C; station value as common.station_value_from_raster"
+}

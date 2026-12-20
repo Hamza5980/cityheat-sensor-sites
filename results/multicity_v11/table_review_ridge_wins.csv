@@ -1,7 +1,0 @@
-comparison,k2,k4,k8,k16,k32
-ridge: 7-night campaign vs random,8,7,7,5,2
-ridge: 7-night campaign vs maximum spread,7,9,7,8,4
-ridge: 7-night campaign vs land-cover strata,7,6,5,5,3
-ridge: 7-night campaign vs edge rule,8,7,7,6,2
-ridge: 7-night campaign vs map clusters,8,3,6,8,5
-ridge: 7-night campaign vs climate-zone strata,7,5,5,7,4

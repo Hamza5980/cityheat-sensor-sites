@@ -1,0 +1,34 @@
+{
+ "version": "v13 addendum 3",
+ "fixed_on": "2026-12-19",
+ "status": "written before any pattern source, new siting rule or map-based reconstruction was computed; it fixes details settings v13 leaves open and changes no definition",
+ "night_anomaly_and_pattern": "night anomaly and static pattern as settings v13 common, computed on the city's candidates (after the 30 m merge) over the stated night hours; a station with no data in the stated hours has no pattern value",
+ "lc_regression": {
+  "training_rows": "every test-year candidate of every other FAIRUrbTemp city with a summer design (Amsterdam, Basel, Berlin, Bern, Biel, Birmingham, Freiburg, Ghent, NoviSad, Rennes, Turku, Zurich minus the held-out city); target = the station's static pattern over its own city's July-August test nights",
+  "features": "the ten map features of settings v6 (cityheat.FEATS7), standardised with the mean and SD of the training rows; the same transform is applied to the held-out city",
+  "fit": "ridge, penalty 1 on the standardised features, intercept unpenalised (closed form)",
+  "external_test": "trained on all twelve European cities"
+ },
+ "free_regression": "as lc_regression with landsat_day and modis_night added, each entered as the station value minus the mean over the city's candidates (the target is a within-city anomaly, so the cities' absolute surface temperatures carry no information); then standardised with the other features",
+ "station_values": "free-map station values from code/33_free_map_station_values.py (settings v13 common rule, addenda 1 and 2)",
+ "fused": "within-city z-score over the candidates of each available source (lc_regression, landsat_day, modis_night, ecostress_night if G1 passed, urbclim if G2 passed), averaged with equal weights",
+ "campaign_n": "the eight campaigns of n = 1, 7, 30 nights of cityheat.campaign_masks; one pattern per campaign; results are averaged over the eight",
+ "partial_campaign_m": "the subsets of settings v9 reproduced exactly (numpy default_rng(20261112); loop over m = 10, 20, 40 skipping m > N - 2, then the eight 7-night campaigns, then 10 subsets each, rng.choice(N, m, replace=False) sorted); within-city ridge (penalty 1, features standardised over the city's candidates, intercept unpenalised) fitted at the m sites; measured sites keep their measured value; results are averaged over the 80 campaign-subset pairs",
+ "siting_rule_details": {
+  "pattern_spread": "target values = the 0, 1/(k-1), ..., 1 quantiles of the candidates' pattern values (numpy linear interpolation); for each in turn, the unchosen candidate with the smallest absolute difference, ties to the lower index",
+  "pattern_strata": "as cityheat.rule_strata with the pattern in place of built_share_500m",
+  "pattern_extremes": "warm end: candidates in descending pattern order through cityheat.spaced_top for ceil(k/2) sites; cool end: ascending order for floor(k/2) sites, excluding sites already chosen; spacing as the edge rule",
+  "pattern_greedy_idw": "cityheat.greedy with the pattern as a one-row matrix (best-pair start)",
+  "core_rural_pair": "argmax and argmin of built_share_500m (ties to the lower index)",
+  "candidates_without_pattern_value": "for a campaign pattern, a candidate with no campaign data has no pattern value and is not eligible for pattern rules"
+ },
+ "map_based_reconstruction": {
+  "hourly_mean": "mean over the chosen sites with data in that hour (excluding the target when the target is a chosen site)",
+  "amplitude": "a_n per night (night id of cityheat.night_id) = sum(dT*dP)/sum(dP^2) over the night's hours and the chosen sites with data (dT = site minus hourly mean, dP = pattern minus mean pattern of the same sites in that hour); set to 0 if negative, if fewer than 2 chosen sites have data, or if sum(dP^2) = 0",
+  "chosen_site_as_target": "recomputed without that site (mean, mean pattern and a_n from the other chosen sites)",
+  "pattern_at_targets": "a target without a pattern value is predicted by the hourly mean alone"
+ },
+ "best_free_design_loco": "for P1 and C4, per k: the pattern source (P1: siting fixed to pattern_spread; C4: source and siting rule) with the lowest mean night RMSE (K) over the other European test cities that have that source; ties to the source listed first in settings v13",
+ "random": "the 200 permutations of settings v6 (default_rng(20261112), permutation(N) per draw, as 07_multicity.py); the first 50 where a campaign or a pattern-scaled reconstruction is needed",
+ "cities_in_cross_city_tests": "the nine European test cities of settings v13 common; Rennes, Berlin and Ghent are training rows only"
+}

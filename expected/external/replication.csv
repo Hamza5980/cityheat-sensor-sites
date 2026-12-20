@@ -1,0 +1,9 @@
+city,headline,holds_at_k,n_k_holding,replicates,k2,k4,k8,k16
+Madison,H1 campaign beats free design,"[2, 4, 8, 16]",4,True,0.924 vs 1.599,0.780 vs 0.863,0.691 vs 0.726,0.627 vs 0.680
+Madison,H2 calibration pays at realistic logger error,"[2, 4, 8, 16]",4,True,0.955 vs 1.116,0.823 vs 0.935,0.729 vs 0.806,0.669 vs 0.726
+Madison,"H3 pattern_spread beats random siting (map-based, fused)","[2, 8, 16]",3,True,0.961 vs 1.872,0.863 vs 0.828,0.726 vs 0.738,0.680 vs 0.698
+Madison,H4 all sites x 7 nights beats 20 loggers x 30 nights,"[2, 4, 8, 16]",4,True,0.924 vs 1.111,0.780 vs 1.024,0.691 vs 0.904,0.627 vs 0.830
+TwinCities,H1 campaign beats free design,"[2, 4, 8, 16]",4,True,0.946 vs 1.350,0.813 vs 1.038,0.737 vs 0.901,0.679 vs 0.879
+TwinCities,H2 calibration pays at realistic logger error,"[2, 4, 8, 16]",4,True,0.962 vs 1.069,0.854 vs 0.954,0.780 vs 0.866,0.721 vs 0.795
+TwinCities,"H3 pattern_spread beats random siting (map-based, fused)","[2, 4, 8]",3,True,1.289 vs 6.671,1.038 vs 1.084,0.901 vs 0.935,0.879 vs 0.855
+TwinCities,H4 all sites x 7 nights beats 20 loggers x 30 nights,"[2, 4, 8, 16]",4,True,0.946 vs 1.047,0.813 vs 0.963,0.737 vs 0.904,0.679 vs 0.840

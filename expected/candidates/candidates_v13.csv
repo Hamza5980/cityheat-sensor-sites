@@ -1,0 +1,12 @@
+city,n_candidates,test_year,stations_with_data,dropped_colocated,coordinate_decimals_min,passes_G3
+Amsterdam,23,2016,,,,
+Basel,119,2022,,,,
+Bern,55,2020,,,,
+Biel,34,2023,,,,
+Birmingham,22,2020,,,,
+Freiburg,38,2023,,,,
+NoviSad,26,2015,,,,
+Turku,67,2021,,,,
+Zurich,204,2021,,,,
+Madison,146,2018,151.0,0.0,5.0,True
+TwinCities,135,2013,194.0,20.0,4.0,True

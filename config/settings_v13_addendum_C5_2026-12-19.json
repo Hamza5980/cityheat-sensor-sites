@@ -1,0 +1,8 @@
+{
+ "version": "v13 addendum 6",
+ "fixed_on": "2026-12-19",
+ "status": "written before C5 was computed; presentation measure only",
+ "C5_sensors_needed": "k* at 10, 20 and 30% tolerance as settings v9 (smallest k >= 2 with error <= (1 + tol) x the full-network plain-IDW error, k up to min(32, N - 1)), for: random (mean curve of the 200 draws, plain IDW), 7-night campaign (settings v11 curve, plain IDW, mean over the eight campaigns), 7-night campaign with own offsets (mean over the eight), and the free design. The free design for curves uses one source for every k: fused (the leave-one-city-out choice at k = 8 in every city and the all-Europe choice for k >= 4), with pattern_spread siting and the pattern-scaled reconstruction; Turku's fused has no ECOSTRESS (not covered). Sensors saved = k*(random) - k*(design); NaN where k* is not reached within the k range.",
+ "C5_skill": "settings v11 skill 100 (1 - E_design / E_random_IDW) at k = 2, 4, 8, 16 for the free design of P1 (leave-one-city-out source), the 7-night campaign design with offsets and the 7-night campaign under plain IDW; per city, then the mean over cities",
+ "cities": "nine European test cities and, reported separately, Madison and the Twin Cities (US free design as addendum 5)"
+}

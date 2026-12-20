@@ -1,0 +1,10 @@
+{
+ "version": "v13 addendum 2",
+ "fixed_on": "2026-12-19",
+ "status": "written after the MODIS night composites were first built and before any MODIS value was read at a station or compared with air temperature",
+ "changes": "free_maps.modis_night.composite: 'mandatory QA = good quality only' is replaced by 'LST produced (QC bits 0-1 = 00 or 01) with average LST error <= 2 K (QC bits 6-7 = 00 or 01)'",
+ "reason": "With good quality only (QC bits 0-1 = 00), urban cores have no value at all: every observation produced there carries QC bits 0-1 = 01 with the average emissivity error flag 'up to 0.02' (codes 17, 81, 145), which MYD11A1 C6.1 assigns by land cover. Over 2013-2024 this left 27-39% of the pixels without a value in Amsterdam, Berlin and Birmingham, mostly the built-up centre, and 1-17% elsewhere. Those stations would take the city median, so the strict rule removes the very signal the map is meant to carry and would bias the comparison against MODIS. LST error <= 2 K is a common quality threshold for MODIS LST and keeps codes 0, 17, 65 and 81 (drops 145, error up to 3 K).",
+ "effect_on_coverage_2013_2024": "pixels without a value: Berlin 499 -> 24 of 1,296; Birmingham 549 -> 44 of 1,518; Amsterdam 234 -> 83 of 861; Basel 117 -> 33 of 980; Twin Cities 1,029 -> 0 of 8,174 (remaining gaps are mainly water)",
+ "reported_whatever_the_outcome": ["MODIS with good quality only (the original rule) as a sensitivity", "MODIS with every produced pixel (QC bits 0-1 = 00 or 01, any error) as a sensitivity"],
+ "applies_to": "main and prior composites, all fourteen cities"
+}

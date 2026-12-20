@@ -1,0 +1,13 @@
+city,stations_qc_files,raw_files,pct_values_flagged,pct_night_hours_valid,eligible_test_city
+Zurich,276,276,0.32,71.3,True
+Basel,215,217,0.4,54.1,True
+Turku,67,67,0.04,99.9,True
+Bern,55,55,0.12,40.0,True
+Freiburg,41,44,0.18,87.9,True
+Biel,39,40,0.29,94.3,True
+NoviSad,26,26,6.69,73.3,True
+Amsterdam,23,23,0.88,70.0,True
+Birmingham,23,23,0.04,81.8,True
+Rennes,23,23,0.02,78.0,True
+Berlin,11,11,0.11,77.6,False
+Ghent,6,6,15.33,76.8,False

@@ -1,0 +1,7 @@
+method,cities,configurations,targets,max_change_own_K,all_passed,min_control_change_K,controls_detect
+IDW,11,104,2174,3.552713678800501e-15,True,0.0186538065350916,True
+IDW + offsets,11,104,2174,7.105427357601002e-15,True,0.0186538065350916,True
+"map-based, 7-night campaign pattern",11,104,2174,3.552713678800501e-15,True,0.1946667037793954,True
+"map-based, combined free map",11,104,2174,1.4210854715202004e-14,True,0.4119650887026616,True
+"modal (r = min(k, 4), lambda = 0.04)",11,104,2174,7.105427357601002e-15,True,0.0649303102132883,True
+ridge (Appendix A),11,104,2174,3.552713678800501e-15,True,0.0201718086682056,True

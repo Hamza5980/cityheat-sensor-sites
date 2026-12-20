@@ -1,0 +1,25 @@
+variant,k,placement,lambda_max_share,rank_max_share,rank_median
+wide,2,QR (native POD),0.0,0.9090909090909091,2.0
+wide,2,campaign greedy,0.011363636363636364,0.7613636363636364,2.0
+wide,2,random,0.0,0.6745454545454546,2.0
+wide,4,QR (native POD),0.0,0.7159090909090909,4.0
+wide,4,campaign greedy,0.0,0.6022727272727273,4.0
+wide,4,random,0.0,0.6327272727272727,4.0
+wide,8,QR (native POD),0.0,0.5568181818181818,8.0
+wide,8,campaign greedy,0.0,0.6363636363636364,8.0
+wide,8,random,0.0,0.5672727272727273,8.0
+wide,16,QR (native POD),0.0,0.2727272727272727,13.0
+wide,16,campaign greedy,0.0,0.5568181818181818,16.0
+wide,16,random,0.0,0.4581818181818182,15.0
+wide_rank_k_minus_1,2,QR (native POD),0.0,1.0,1.0
+wide_rank_k_minus_1,2,campaign greedy,0.011363636363636364,1.0,1.0
+wide_rank_k_minus_1,2,random,0.0,1.0,1.0
+wide_rank_k_minus_1,4,QR (native POD),0.0,0.8295454545454546,3.0
+wide_rank_k_minus_1,4,campaign greedy,0.0,0.7954545454545454,3.0
+wide_rank_k_minus_1,4,random,0.0,0.7327272727272728,3.0
+wide_rank_k_minus_1,8,QR (native POD),0.0,0.48863636363636365,6.0
+wide_rank_k_minus_1,8,campaign greedy,0.0,0.6363636363636364,7.0
+wide_rank_k_minus_1,8,random,0.0,0.6381818181818182,7.0
+wide_rank_k_minus_1,16,QR (native POD),0.0,0.3522727272727273,12.0
+wide_rank_k_minus_1,16,campaign greedy,0.0,0.5,14.5
+wide_rank_k_minus_1,16,random,0.0,0.48727272727272725,14.0

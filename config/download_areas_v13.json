@@ -1,0 +1,137 @@
+{
+ "purpose": "download areas for settings v13 free maps and weather; from the public FAIRUrbTemp station coordinates (data/interim/stations_<City>.csv), never from data/private; extent of all stations + 3 km, rounded outward to 0.01 degree; centre = mean of public station coordinates, rounded to 0.001 degree",
+ "made": "2026-12-18",
+ "areas": {
+  "Amsterdam": {
+   "west": 4.73,
+   "south": 52.26,
+   "east": 5.06,
+   "north": 52.43,
+   "centre_lat": 52.362,
+   "centre_lon": 4.908,
+   "n_stations": 23,
+   "area_km2": 424.5
+  },
+  "Basel": {
+   "west": 7.48,
+   "south": 47.43,
+   "east": 7.76,
+   "north": 47.65,
+   "centre_lat": 47.551,
+   "centre_lon": 7.604,
+   "n_stations": 215,
+   "area_km2": 515.2
+  },
+  "Berlin": {
+   "west": 13.01,
+   "south": 52.38,
+   "east": 13.45,
+   "north": 52.57,
+   "centre_lat": 52.489,
+   "centre_lon": 13.283,
+   "n_stations": 11,
+   "area_km2": 630.8
+  },
+  "Bern": {
+   "west": 7.32,
+   "south": 46.87,
+   "east": 7.56,
+   "north": 47.02,
+   "centre_lat": 46.948,
+   "centre_lon": 7.443,
+   "n_stations": 55,
+   "area_km2": 304.5
+  },
+  "Biel": {
+   "west": 7.18,
+   "south": 47.09,
+   "east": 7.46,
+   "north": 47.21,
+   "centre_lat": 47.139,
+   "centre_lon": 7.26,
+   "n_stations": 39,
+   "area_km2": 283.2
+  },
+  "Birmingham": {
+   "west": -2.11,
+   "south": 52.34,
+   "east": -1.74,
+   "north": 52.6,
+   "centre_lat": 52.467,
+   "centre_lon": -1.9,
+   "n_stations": 23,
+   "area_km2": 726.3
+  },
+  "Freiburg": {
+   "west": 7.68,
+   "south": 47.91,
+   "east": 7.97,
+   "north": 48.09,
+   "centre_lat": 47.996,
+   "centre_lon": 7.836,
+   "n_stations": 41,
+   "area_km2": 432.9
+  },
+  "Ghent": {
+   "west": 3.66,
+   "south": 50.95,
+   "east": 3.86,
+   "north": 51.12,
+   "centre_lat": 51.049,
+   "centre_lon": 3.742,
+   "n_stations": 6,
+   "area_km2": 264.9
+  },
+  "NoviSad": {
+   "west": 19.72,
+   "south": 45.19,
+   "east": 19.93,
+   "north": 45.42,
+   "centre_lat": 45.262,
+   "centre_lon": 19.825,
+   "n_stations": 26,
+   "area_km2": 421.3
+  },
+  "Rennes": {
+   "west": -1.8,
+   "south": 48.04,
+   "east": -1.5,
+   "north": 48.24,
+   "centre_lat": 48.123,
+   "centre_lon": -1.66,
+   "n_stations": 23,
+   "area_km2": 496.3
+  },
+  "Turku": {
+   "west": 22.04,
+   "south": 60.31,
+   "east": 22.54,
+   "north": 60.58,
+   "centre_lat": 60.428,
+   "centre_lon": 22.272,
+   "n_stations": 67,
+   "area_km2": 825.6
+  },
+  "Zurich": {
+   "west": 8.43,
+   "south": 47.3,
+   "east": 8.77,
+   "north": 47.53,
+   "centre_lat": 47.386,
+   "centre_lon": 8.534,
+   "n_stations": 276,
+   "area_km2": 656.1
+  },
+  "Madison": {
+   "west": -89.7,
+   "south": 42.9,
+   "east": -89.13,
+   "north": 43.3,
+   "centre_lat": 43.079,
+   "centre_lon": -89.388,
+   "n_stations": 151,
+   "area_km2": 2063.7
+  }
+ },
+ "external_note": "Madison added 2026-12-18 by code/29_external_areas.py with the same rule, from the provider's station coordinates (CC BY 4.0). The Twin Cities box is not distributed (licence CC BY-NC-ND 3.0 US); code/29_external_areas.py adds it locally from the provider's Sensor_Info.xlsx."
+}

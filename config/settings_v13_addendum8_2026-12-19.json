@@ -1,0 +1,54 @@
+{
+ "version": "v13 addendum 8",
+ "written_utc": "2026-12-19T16:37:35",
+ "status": "written after the main results, the nested-selection correction (addendum 7) and an external reviewer's second audit; written BEFORE any analysis below was run. Every analysis here is retrospective relative to the main results and is reported as such. Results are reported in full whatever their direction; none is dropped for being unfavourable.",
+ "checks_done_before_writing": "data availability only (no temperatures compared with anything): candidates with >= 80% valid night hours in earlier-year campaign windows (lag 1: Amsterdam 23, Basel 90, Bern 54, Freiburg 27, Turku 67, Zurich 171, Madison 133, Twin Cities 59; lag 2: Basel 73, Turku 67, Madison 141; Madison lags 3-6: 143, 136, 133, 128; none in Biel, Birmingham or Novi Sad); usable ECOSTRESS night scenes before each test year from results/v13/g1 (Basel 10, Biel 10, Freiburg 15; all other cities fewer than 10)",
+ "L1_leakage_tests": {
+  "purpose": "show by perturbation that no target's own test-period record enters its own prediction, for every reconstruction method, city and sensor budget; and that cold-start site selection uses no held-out-city temperature",
+  "target_test": "for each city (9 European, 2 US), each k in {2, 4, 8, 16, 32} with k <= N - 2, two site sets (the first random order of the settings v6 permutations, and the greedy sites of the first 7-night campaign), and targets = every chosen site plus 10 unchosen sites drawn with seed 20261219: add +25 K to the target's test-period record (non-missing hours) and recompute its predicted series; pass if max |change| <= 1e-9 K",
+  "methods": "plain IDW (Eq. 1); IDW plus offsets from the first 7-night campaign (Eq. 3); map-based (Eq. 5) with the fused free map and with the first 7-night campaign pattern; ridge trained on the first 7-night campaign (Appendix A); native modal reconstruction (Q1) with rank and penalty fixed at r = min(k, 4), lambda = 0.04 for the test",
+  "positive_control": "for each method and set, adding +25 K to one other chosen site's test record must change an unchosen target's prediction (shows the test can detect dependence)",
+  "cold_start_tests": "(a) for each European test city V, refitting the free regressions after adding +5 K to V's training target leaves V's free maps unchanged (V is excluded from training); (b) for each European held-out city H and one validation city V, the nested refit (training without H and V) is unchanged by +5 K on H's target; (c) adding +25 K to every test-period record leaves the campaign greedy sites and the free-map spread sites unchanged",
+  "outputs": "results/v13/leakage/leakage_<City>.csv, leakage_summary.csv; supplement table"
+ },
+ "Q1_qr_modal": {
+  "question": "is QR-pivot placement disadvantaged by being scored with IDW rather than with its native modal reconstruction?",
+  "placements": "random (the first 50 of the 200 settings v6 random orders; order i is paired with 7-night campaign i mod 8), native POD-QR (below), and campaign greedy error-minimising sites (best-pair start, plain IDW objective; existing rule), each on each of the eight 7-night campaigns",
+  "native_POD_QR": "campaign matrix C (hours x candidates) of one 7-night campaign; site means mu_j over the campaign hours; anomalies A = C - mu with missing entries set to 0; SVD A = U S V'; QR with column pivoting of V[:, :k]' and the first k pivots (k <= rank; otherwise filled by largest anomaly variance). This replaces nothing: the existing QR rule of addendum 3 (modes of spatial anomalies) keeps its reported results",
+  "reconstructions": "plain IDW (Eq. 1); native modal: x_hat(t) = mu + Psi_r z(t), Psi = V S / sqrt(n_hours), z(t) = argmin ||y_M(t) - mu_M - Psi_{M,r} z||^2 + lambda ||z||^2 over the chosen sites M reporting in hour t (a chosen target excluded); reference: IDW plus campaign offsets",
+  "hyperparameters": "rank r in {1, ..., min(k, rank of A)} and lambda in {0, 0.01, 0.04, 0.25} K^2 chosen for each site set and campaign by leave-one-night-out cross-validation within the 7-night campaign (modes and means refitted without the held-out night; criterion = mean station RMSE on the held-out night at all candidates, chosen sites predicted from the others; ties to smaller r, then larger lambda); then refitted on all 7 nights and applied to the test period. No test-period data enter any choice",
+  "k": "2, 4, 8, 16",
+  "scoring": "E (Eq. 2) at all candidates; cities: 9 European and 2 US",
+  "comparisons": "descriptive: per placement x reconstruction, mean E over cities and cities in which each placement beats random under the same reconstruction; sign tests reported unadjusted as supporting results",
+  "outputs": "results/v13/qr_modal/qrm_<City>.csv"
+ },
+ "M1_historical_maps": {
+  "question": "does the free-map design change when every satellite input is restricted to observations available before the city's test year?",
+  "sources": "lc_regression (unchanged; no satellite input); free_regression_hist (as free_regression with landsat_day_prior and modis_night_prior deviations, each training city using its own pre-test-year composites); landsat_day_prior; modis_night_prior; ecostress_night_prior where the G1 rule holds with scenes before the test year (Basel, Biel, Freiburg); fused_hist = mean of within-city z-scores of lc_regression and the available historical satellite maps",
+  "composites": "existing prior composites for Landsat (>= 2 summers, 2013 to test year - 1) and MODIS (2003 to test year - 1); ECOSTRESS prior = addendum 1 composite restricted to night scenes before the test year; station values by the settings v13 station-value rule (code 33)",
+  "design": "free-map design exactly as in the manuscript: map-based mapping with pattern_spread, source chosen by nested leave-one-city-out selection (addendum 7) among the historical sources; US: Landsat prior at k = 2 (unavailable for the Twin Cities: not computed) and fused_hist at k >= 4",
+  "contrasts": "P1 and P2 at k = 2, 4, 8, 16 (counts, means, median ratios, sign and Wilcoxon p, unadjusted), P4 in the left-out block (blocks and k as settings v13; k = 16 on the six cities with all five blocks feasible), US H1; and the per-city change in the free-map design's error against the main design",
+  "limitations_to_report": "the land-cover, elevation, building-height and LCZ layers are single recent epochs (ESA WorldCover 2021 v200, Copernicus DEM GLO-30, GHSL building height E2018 R2023A, global LCZ map v3), so they cannot be made historical; the regressions are trained on other cities' test-year patterns, some later than the held-out city's test year; ECOSTRESS starts in mid-2018",
+  "outputs": "results/v13/historical/"
+ },
+ "E1_equal_budget": {
+  "question": "at exactly equal logger-nights, do more loggers beat more nights, and through placement or calibration, at measured or unmeasured sites?",
+  "budgets": "140 logger-nights: 10 loggers x 14 nights vs 20 loggers x 7 nights, k = 2, 4, 8 (k <= m - 2); 280 logger-nights: 20 x 14 vs 40 x 7, k = 2, 4, 8, 16; a budget is used in a city only if every arm is feasible (m <= N - 2): 140 in all 11 cities, 280 in Basel, Bern, Turku, Zurich, Madison and the Twin Cities",
+  "subsets_and_campaigns": "the settings v9 logger subsets (m, rep, s) with the rep-th campaign of each length, as in the campaign-size experiment (code 40): 8 campaigns x 10 subsets",
+  "arms": "within each (budget arm, campaign, subset, k): random k of the measured sites with plain IDW (20 draws, seed 20261219); random k with offsets at measured sites; greedy k of the measured sites (code 40 rule) with plain IDW; greedy with offsets",
+  "decomposition": "placement benefit = random IDW - greedy IDW; calibration benefit = greedy IDW - greedy with offsets; each reported at all candidates, at measured candidates and at unmeasured candidates (offsets exist only at measured sites, so calibration cannot help unmeasured sites by construction)",
+  "reporting": "equal logger-nights are not equal costs: hardware, installation visits and maintenance scale differently with loggers and nights; stated in the text",
+  "outputs": "results/v13/equal_budget/eb_<City>.csv"
+ },
+ "C1_calibration_durability": {
+  "question": "how much of the calibration benefit remains when offsets come from a campaign one or more years before the test year?",
+  "design": "for each city and lag L with an earlier campaign window (>= 47 nights) and >= 20 test-year candidates with >= 80% valid night hours in that window: universe U = those candidates (fixed station locations and evaluation targets); for each of the eight 7-night campaigns (same relative positions as code 40), permanent sites S = greedy (best-pair start, IDW) on the year (Y - L) campaign within U; test-year error with plain IDW E_none, with offsets from the year (Y - L) campaign E_transfer, and with offsets from the same-position campaign of the test year E_same, all with the same S and targets",
+  "measures": "absolute gains G_same = E_none - E_same and G_transfer = E_none - E_transfer (K), retained share = mean G_transfer / mean G_same per city; k = 2, 4, 8, 16 (k <= |U| - 2); Madison also on a fixed universe of candidates eligible at every lag 1-6",
+  "lags": "1 in Amsterdam, Basel, Bern, Freiburg, Turku, Zurich, Madison, Twin Cities; 2 in Basel, Turku, Madison; 3-6 in Madison",
+  "caveat": "network stations, not campaign loggers: sensor replacement between years is not known and is part of what transfer tests",
+  "outputs": "results/v13/durability/dur_<City>.csv"
+ },
+ "R1_reproduction_package": "README for independent reproduction by Ali Abdullah: data acquisition (FAIRUrbTemp BORIS; Madison EDI; Twin Cities DRUM; Landsat via Planetary Computer; MODIS and ECOSTRESS via AppEEARS; ERA5 via Open-Meteo), frozen settings with checksums, ordered run script, leakage tests, primary contrasts, external test and figures; restrictions: Amsterdam exact coordinates (private, from the operator), Twin Cities derived data (CC BY-NC-ND 3.0 US), UrbClim unavailable",
+ "U1_urbclim": "unchanged gate G2; EEA service still unavailable on 19 Dec 2026; claims narrowed to the map families tested (satellite surface temperature and statistical land-cover regressions)",
+ "X1_exploratory_wording": "the 0.6 agreement level of addendum 7 H01 is exploratory, retrospective, uses the test-period pattern and is not a deployment criterion; text to say that the chance of positive skill rose with agreement, not that maps helped only above it"
+}

@@ -1,0 +1,28 @@
+{
+ "version": "v13 addendum 9",
+ "written_utc": "2026-12-19T17:27:53",
+ "status": "written after the addendum 8 results and before any analysis below was run. Final sensitivity checks requested by the authors; reported in full whatever their direction. Nothing here changes the primary analyses.",
+ "Q2_qr_modal_sensitivity": {
+  "reason": "in addendum 8 (Q1) the largest penalty of the grid {0, 0.01, 0.04, 0.25} K^2 was chosen in 33-85% of fits",
+  "variants": {
+   "wide": "lambda in {0, 0.01, 0.04, 0.25, 1, 4, 16, 64} K^2 and rank r in {1, ..., min(k, rank)}",
+   "wide_rank_k_minus_1": "the same lambda grid and r in {1, ..., max(1, k - 1)}, so that every chosen target, predicted from the other k - 1 chosen sites, faces a determined or overdetermined fit"
+  },
+  "unchanged_from_Q1": "placements (first 50 settings v6 random orders paired with campaign i mod 8; native POD-QR; campaign greedy), leave-one-night-out cross-validation inside each 7-night campaign (modes and means refitted without the held-out night; ties to smaller r, then larger lambda), refit on all 7 nights, scoring E at all candidates in the test period, k = 2, 4, 8, 16, 11 cities; no test-period data enter any choice",
+  "reporting": "per variant: mean error, cities in which QR and campaign greedy beat random under the same reconstruction, sign test (unadjusted), share of fits at the largest lambda and at the largest rank",
+  "outputs": "results/v13/qr_modal2/"
+ },
+ "L2_leakage_tests_extended": {
+  "reason": "a uniform +25 K shift of all test records cancels in anomaly-based patterns and so cannot reveal leakage through them; site-specific, time-varying perturbations cannot cancel",
+  "perturbation": "delta_j(t) = u_j + v_j * s(t) + e_j(t) with u_j ~ U(-5, 5) K, v_j ~ U(-3, 3), s(t) a standardised random walk over the hours, e_j(t) ~ N(0, 1) K; seed 20261220 (+ city index); applied to the records named in each test",
+  "target_tests": "every reconstruction method of L1 (IDW, IDW + offsets, map-based with the fused and the campaign pattern, ridge, modal) in all 11 cities, k in {2, 4, 8, 16} (k <= N - 2), the greedy sites of the first campaign, targets = chosen sites + 10 unchosen (seed 20261219): perturb only the target's test-period record with its delta_j(t); pass if its prediction changes by <= 1e-9 K",
+  "cold_start_tests": "(a) held-out city V: rebuild V's training rows from perturbed records (test-period pattern recomputed) and refit; V's free maps must be unchanged; (b) nested selection for each European held-out city H: rebuild H's training rows from perturbed records, recompute the nested errors at every V != H (regressions refitted without H and V; A3 spread map-based) and H's chosen source at k = 2, 4, 8, 16; the choices must be unchanged; (c) perturb every test-period record: campaign greedy sites, campaign patterns and free-map spread sites must be unchanged",
+  "injected_leak_controls": "each test is repeated on a deliberately leaky variant that must FAIL: (i) map-based reconstruction with the amplitude fitted on all chosen sites including the target; (ii) IDW with a non-zero self-weight; (iii) regressions trained with the held-out city included; (iv) nested selection with the held-out city's own error added to the selection criterion; (v) campaign pattern computed over campaign and test hours. A test that passes on its leaky variant is reported as insensitive",
+  "outputs": "results/v13/leakage2/"
+ },
+ "C2_durability_variability": {
+  "measures": "from the existing addendum 8 C1 runs (no new runs): per city, lag and k, the range and SD over the eight campaigns of the transferred and same-year gains and of the per-campaign retained share; a 95% interval of the retained share (ratio of mean gains) from 2000 bootstrap resamples of the eight campaigns (seed 20261220); the European lag-1 evidence and the Madison lags 1-6 evidence are reported separately",
+  "outputs": "results/v13/durability/dur_variability.csv"
+ },
+ "reporting_rules": "unmeasured-block (P4) results described as promising but not statistically conclusive; free-map source-selection sensitivity (14 of 36 choices changed by the nested correction, 14 of 36 by the historical restriction) reported as sensitivity of source selection; offsets to be rechecked after sensor replacement or substantial site change, not on an experimentally established schedule; UrbClim gate G2 retained"
+}

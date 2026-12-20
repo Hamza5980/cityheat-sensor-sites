@@ -1,0 +1,170 @@
+{
+ "Madison": {
+  "P1_free_vs_random_idw": {
+   "2": [
+    1.599,
+    1.338
+   ],
+   "4": [
+    0.863,
+    1.155
+   ],
+   "8": [
+    0.726,
+    0.992
+   ],
+   "16": [
+    0.68,
+    0.884
+   ]
+  },
+  "P4_block_free_vs_campaign": {
+   "2": [
+    1.957,
+    1.51
+   ],
+   "4": [
+    0.935,
+    1.27
+   ],
+   "8": [
+    0.927,
+    1.227
+   ],
+   "16": [
+    0.786,
+    1.171
+   ]
+  },
+  "C2_spearman": {
+   "lc_regression": 0.86,
+   "free_regression": 0.91,
+   "landsat_day": 0.66,
+   "modis_night": 0.79,
+   "ecostress_night": 0.88,
+   "fused": 0.93
+  },
+  "C1_pattern_stability": {
+   "campaign_1": 0.787,
+   "campaign_30": 0.958,
+   "campaign_7": 0.904,
+   "earlier_summer": 0.988,
+   "earlier_summers_pooled": 0.993
+  },
+  "C1_static_share": 0.63,
+  "C3": {
+   "rho_wind": -0.56,
+   "rho_cloud": -0.71,
+   "calm_beats_even": {
+    "2": 2,
+    "4": 0,
+    "8": 0,
+    "16": 0
+   }
+  },
+  "B3_candidates_minus_domain_sd": {
+   "landsat_day": 0.92,
+   "modis_night": 0.77,
+   "ecostress_night": 0.43,
+   "built_share_500m": 1.01,
+   "tree_share_500m": 0.43,
+   "elevation_rel_city_m": -0.23
+  },
+  "campaign_design": {
+   "2": 0.924,
+   "4": 0.78,
+   "8": 0.691,
+   "16": 0.627
+  },
+  "random_idw": {
+   "2": 1.338,
+   "4": 1.155,
+   "8": 0.992,
+   "16": 0.884
+  }
+ },
+ "TwinCities": {
+  "P1_free_vs_random_idw": {
+   "2": [
+    1.35,
+    1.226
+   ],
+   "4": [
+    1.038,
+    1.085
+   ],
+   "8": [
+    0.901,
+    0.975
+   ],
+   "16": [
+    0.879,
+    0.889
+   ]
+  },
+  "P4_block_free_vs_campaign": {
+   "2": [
+    1.498,
+    1.285
+   ],
+   "4": [
+    1.051,
+    1.143
+   ],
+   "8": [
+    0.975,
+    1.085
+   ],
+   "16": [
+    0.953,
+    1.049
+   ]
+  },
+  "C2_spearman": {
+   "lc_regression": 0.58,
+   "free_regression": 0.72,
+   "landsat_day": 0.59,
+   "modis_night": 0.69,
+   "ecostress_night": 0.69,
+   "fused": 0.83
+  },
+  "C1_pattern_stability": {
+   "campaign_1": 0.638,
+   "campaign_30": 0.933,
+   "campaign_7": 0.863,
+   "earlier_summer": 0.945,
+   "earlier_summers_pooled": 0.983
+  },
+  "C1_static_share": 0.51,
+  "C3": {
+   "rho_wind": -0.5,
+   "rho_cloud": -0.62,
+   "calm_beats_even": {
+    "2": 7,
+    "4": 6,
+    "8": 4,
+    "16": 5
+   }
+  },
+  "B3_candidates_minus_domain_sd": {
+   "landsat_day": 0.3,
+   "modis_night": 0.41,
+   "ecostress_night": 0.02,
+   "built_share_500m": 0.12,
+   "tree_share_500m": 0.52,
+   "elevation_rel_city_m": 0.02
+  },
+  "campaign_design": {
+   "2": 0.946,
+   "4": 0.813,
+   "8": 0.737,
+   "16": 0.679
+  },
+  "random_idw": {
+   "2": 1.226,
+   "4": 1.085,
+   "8": 0.975,
+   "16": 0.889
+  }
+ }
+}

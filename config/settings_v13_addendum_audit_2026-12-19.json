@@ -1,0 +1,25 @@
+{
+ "version": "v13 addendum 7",
+ "written_utc": "2026-12-19T15:46:25",
+ "status": "written after the main results and before any analysis below was run; responds to the internal pre-submission audit of 19 Dec 2026",
+ "A02_nested_selection": {
+  "problem": "P1/P2/P4 choose the free source, and C4 the free source x rule x mapping combination, by the mean error over the other European cities; those cities' regression patterns (lc_regression, free_regression, and fused through lc_regression) were trained on 11 cities that include the held-out city, so the held-out city's test-period pattern entered the selector indirectly",
+  "fix": "for each held-out city H and each other European test city V: refit lc_regression and free_regression on the FAIRUrbTemp cities excluding both H and V (Berlin, Ghent, Rennes stay training-only), recompute V's fused map with the refitted lc_regression, and recompute V's errors for the designs that use these sources; satellite-only sources keep their existing V errors; the selector for H then averages over V != H exactly as before (same candidate sets, same criterion, same tie-breaking); H's own design and error are unchanged (its patterns already exclude H)",
+  "designs_recomputed_at_V": "A3 map-based with pattern_spread, pattern_extremes, pattern_strata; A1 plain IDW with pattern_strata, pattern_spread, pattern_greedy_idw; k = 2, 4, 8, 16",
+  "outputs": "results/v13/nested/: P1_choices_nested.csv, P1_P2_nested.csv, P4_nested.csv, C4_nested.csv, nested_V_errors.csv",
+  "reporting": "the nested results replace the original ones in the manuscript; if any choice changes, the bootstrap intervals of P1, P2 and P4 are recomputed for the affected cities and the original results are kept as a superseded record",
+  "US": "unchanged: the US free design was fixed on European means and no US reading enters any European pattern"
+ },
+ "exploratory_analyses": {
+  "label": "exploratory, defined after the main results; reported as such",
+  "H01_map_agreement_vs_design_value": "per European city, free source and k: x = Spearman of the source with the test-period pattern (C2); y = skill of map-based pattern_spread with that source against random sites with plain IDW, 100(1 - E/E_rand); plus, at the chosen sites S, the recovered contrast range(T_S)/range(T_all) of the test pattern T and the mean normalised rank displacement |rank_P - rank_T|/(N - 1); descriptive only: Spearman across cities per k, no tests",
+  "H02_pattern_information": "I(S) = sum over S of (z_i - mean z_S)^2 with z the within-city z-score of the siting pattern; for map-based mapping with the fused map and with each 7-night campaign pattern at k = 2 and 4: I for pattern_spread and for the 200 random draws (the settings v6 permutations), the within-city Spearman between I and error across the random draws, and the share of test nights with amplitude 0; descriptive",
+  "H08_site_stability": "greedy campaign sites (best-pair start, plain IDW) of the eight 7-night campaigns: mean pairwise Jaccard similarity of the k-site sets at k = 2, 4, 8, 16, against the mean Jaccard of 10,000 random pairs of k-site sets from the same candidates (seed 20261218); and the coefficient of variation across the eight campaigns of the campaign design's error; descriptive"
+ },
+ "additional_reporting": {
+  "A09_geometric_baseline": "report the settings v6 'maximum spread' rule (earlier runs, results/multicity_v11/table_tests.csv) against random sites with plain IDW",
+  "A09_QR_mapbased": "report B6 QR pivot with the map-based reconstruction (campaign pattern) beside QR with IDW",
+  "A05_availability": "share of test-period target hours with a prediction, per design family and k, for the designs in Table 4",
+  "A06_feasibility": "table of feasible k per city and experiment (k <= N - 2; partial campaigns of m loggers only where m <= N - 2 and k <= m - 2; left-out block k <= remaining - 2)"
+ }
+}

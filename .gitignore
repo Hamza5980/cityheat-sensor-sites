@@ -18,3 +18,6 @@ venv/
 # Operating system
 .DS_Store
 Thumbs.db
+data/external/
+data/weather/
+results/

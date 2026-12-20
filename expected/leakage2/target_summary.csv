@@ -1,0 +1,9 @@
+method,leaky_control,cities,configurations,max_change,max_change_unchosen,flagged_share,controls_detect
+IDW,False,11,44,1.7763568394002505e-15,3.552713678800501e-15,0.0,True
+IDW + offsets,False,11,44,7.105427357601002e-15,7.105427357601002e-15,0.0,True
+LEAKY control: IDW with self-weight,True,11,44,12.782201090218123,3.552713678800501e-15,1.0,True
+"LEAKY control: map-based, target in its own amplitude",True,11,44,9.311116513174888,3.552713678800501e-15,1.0,True
+"map-based, 7-night campaign pattern",False,11,44,1.7763568394002505e-15,1.7763568394002505e-15,0.0,True
+"map-based, combined free map",False,11,44,1.7763568394002505e-15,3.552713678800501e-15,0.0,True
+"modal (r = min(k, 4), lambda = 0.04)",False,11,44,1.7763568394002505e-15,1.4210854715202004e-14,0.0,True
+ridge (Appendix A),False,11,44,1.7763568394002505e-15,3.552713678800501e-15,0.0,True

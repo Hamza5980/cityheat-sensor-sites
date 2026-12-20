@@ -1,0 +1,28 @@
+test,city,max_change,passed
+"(a) held-out city target +5 K, free maps unchanged",Amsterdam,0.0,True
+"(b) nested refit for H = Basel: H target +5 K, V maps unchanged",Amsterdam,0.0,True
+"(c) all test records +25 K: campaign greedy sites, campaign patterns and free-map sites unchanged",Amsterdam,0.0,True
+"(a) held-out city target +5 K, free maps unchanged",Basel,0.0,True
+"(b) nested refit for H = Bern: H target +5 K, V maps unchanged",Basel,0.0,True
+"(c) all test records +25 K: campaign greedy sites, campaign patterns and free-map sites unchanged",Basel,0.0,True
+"(a) held-out city target +5 K, free maps unchanged",Bern,0.0,True
+"(b) nested refit for H = Biel: H target +5 K, V maps unchanged",Bern,0.0,True
+"(c) all test records +25 K: campaign greedy sites, campaign patterns and free-map sites unchanged",Bern,0.0,True
+"(a) held-out city target +5 K, free maps unchanged",Biel,0.0,True
+"(b) nested refit for H = Birmingham: H target +5 K, V maps unchanged",Biel,0.0,True
+"(c) all test records +25 K: campaign greedy sites, campaign patterns and free-map sites unchanged",Biel,0.0,True
+"(a) held-out city target +5 K, free maps unchanged",Birmingham,0.0,True
+"(b) nested refit for H = Freiburg: H target +5 K, V maps unchanged",Birmingham,0.0,True
+"(c) all test records +25 K: campaign greedy sites, campaign patterns and free-map sites unchanged",Birmingham,0.0,True
+"(a) held-out city target +5 K, free maps unchanged",Freiburg,0.0,True
+"(b) nested refit for H = NoviSad: H target +5 K, V maps unchanged",Freiburg,0.0,True
+"(c) all test records +25 K: campaign greedy sites, campaign patterns and free-map sites unchanged",Freiburg,0.0,True
+"(a) held-out city target +5 K, free maps unchanged",NoviSad,0.0,True
+"(b) nested refit for H = Turku: H target +5 K, V maps unchanged",NoviSad,0.0,True
+"(c) all test records +25 K: campaign greedy sites, campaign patterns and free-map sites unchanged",NoviSad,0.0,True
+"(a) held-out city target +5 K, free maps unchanged",Turku,0.0,True
+"(b) nested refit for H = Zurich: H target +5 K, V maps unchanged",Turku,0.0,True
+"(c) all test records +25 K: campaign greedy sites, campaign patterns and free-map sites unchanged",Turku,0.0,True
+"(a) held-out city target +5 K, free maps unchanged",Zurich,0.0,True
+"(b) nested refit for H = Amsterdam: H target +5 K, V maps unchanged",Zurich,0.0,True
+"(c) all test records +25 K: campaign greedy sites, campaign patterns and free-map sites unchanged",Zurich,0.0,True

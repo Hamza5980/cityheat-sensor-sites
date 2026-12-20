@@ -1,0 +1,573 @@
+== cities: n, full-network idw error, test-night pattern SD
+Amsterdam 23 0.554 0.5
+Basel 119 0.747 0.95
+Bern 55 0.813 0.9
+Biel 34 0.591 0.73
+Birmingham 22 0.659 0.53
+Freiburg 38 0.938 0.99
+NoviSad 26 0.9 1.07
+Turku 67 0.639 0.63
+Zurich 204 0.741 0.89
+Madison 146 0.699 
+TwinCities 135 0.742 
+== EU mean rmse / mae / warm_overlap / tail_error by k
+random IDW                 k= 2 n=9 rmse=1.122 mae=nan warm=nan tail=nan 
+random IDW                 k= 4 n=9 rmse=0.977 mae=nan warm=nan tail=nan 
+random IDW                 k= 8 n=9 rmse=0.877 mae=nan warm=nan tail=nan 
+random IDW                 k=16 n=9 rmse=0.805 mae=nan warm=nan tail=nan 
+random +offsets7           k= 2 n=9 rmse=0.838 mae=0.670 warm=0.728 tail=2.054 
+random +offsets7           k= 4 n=9 rmse=0.741 mae=0.591 warm=0.733 tail=1.877 
+random +offsets7           k= 8 n=9 rmse=0.675 mae=0.538 warm=0.745 tail=1.753 
+random +offsets7           k=16 n=9 rmse=0.621 mae=0.495 warm=0.760 tail=1.654 
+random ridge7              k= 2 n=9 rmse=0.783 mae=0.616 warm=0.737 tail=1.997 
+random ridge7              k= 4 n=9 rmse=0.647 mae=0.499 warm=0.749 tail=1.751 
+random ridge7              k= 8 n=9 rmse=0.559 mae=0.426 warm=0.769 tail=1.572 
+random ridge7              k=16 n=9 rmse=0.496 mae=0.375 warm=0.788 tail=1.426 
+camp7 greedy IDW           k= 2 n=9 rmse=0.911 mae=0.733 warm=0.444 tail=2.480 
+camp7 greedy IDW           k= 4 n=9 rmse=0.819 mae=0.661 warm=0.513 tail=2.270 
+camp7 greedy IDW           k= 8 n=9 rmse=0.754 mae=0.607 warm=0.584 tail=2.175 
+camp7 greedy IDW           k=16 n=9 rmse=0.706 mae=0.566 warm=0.625 tail=2.108 
+camp7 greedy +offsets      k= 2 n=9 rmse=0.709 mae=0.552 warm=0.731 tail=1.703 
+camp7 greedy +offsets      k= 4 n=9 rmse=0.652 mae=0.514 warm=0.748 tail=1.715 
+camp7 greedy +offsets      k= 8 n=9 rmse=0.605 mae=0.477 warm=0.758 tail=1.606 
+camp7 greedy +offsets      k=16 n=9 rmse=0.569 mae=0.448 warm=0.774 tail=1.541 
+QR pivot IDW               k= 2 n=9 rmse=1.641 mae=1.340 warm=0.245 tail=3.760 
+QR pivot IDW               k= 4 n=9 rmse=1.343 mae=1.096 warm=0.266 tail=3.196 
+QR pivot IDW               k= 8 n=9 rmse=1.098 mae=0.899 warm=0.347 tail=2.784 
+QR pivot IDW               k=16 n=9 rmse=0.895 mae=0.729 warm=0.437 tail=2.423 
+QR pivot +offsets          k= 2 n=9 rmse=1.331 mae=1.088 warm=0.698 tail=2.782 
+QR pivot +offsets          k= 4 n=9 rmse=1.032 mae=0.837 warm=0.687 tail=2.315 
+QR pivot +offsets          k= 8 n=9 rmse=0.838 mae=0.675 warm=0.707 tail=1.980 
+QR pivot +offsets          k=16 n=9 rmse=0.689 mae=0.550 warm=0.737 tail=1.720 
+QR pivot map-based         k= 2 n=9 rmse=2.150 mae=1.597 warm=0.649 tail=5.048 
+QR pivot map-based         k= 4 n=9 rmse=1.303 mae=0.981 warm=0.689 tail=2.896 
+QR pivot map-based         k= 8 n=9 rmse=0.796 mae=0.619 warm=0.725 tail=1.893 
+QR pivot map-based         k=16 n=9 rmse=0.641 mae=0.494 warm=0.729 tail=1.559 
+camp7 pattern spread mb    k= 2 n=9 rmse=0.941 mae=0.733 warm=0.665 tail=2.877 
+camp7 pattern spread mb    k= 4 n=9 rmse=0.695 mae=0.535 warm=0.733 tail=1.709 
+camp7 pattern spread mb    k= 8 n=9 rmse=0.632 mae=0.484 warm=0.733 tail=1.579 
+camp7 pattern spread mb    k=16 n=9 rmse=0.590 mae=0.451 warm=0.732 tail=1.483 
+camp7 matched mb           k= 2 n=9 rmse=0.739 mae=0.567 warm=0.690 tail=1.934 
+camp7 matched mb           k= 4 n=9 rmse=0.632 mae=0.483 warm=0.734 tail=1.654 
+camp7 matched mb           k= 8 n=9 rmse=0.600 mae=0.458 warm=0.732 tail=1.573 
+camp7 matched mb           k=16 n=9 rmse=0.580 mae=0.443 warm=0.727 tail=1.510 
+camp7 random mb            k= 2 n=9 rmse=1.829 mae=1.304 warm=0.650 tail=5.589 
+camp7 random mb            k= 4 n=9 rmse=0.774 mae=0.591 warm=0.709 tail=1.996 
+camp7 random mb            k= 8 n=9 rmse=0.651 mae=0.498 warm=0.725 tail=1.644 
+camp7 random mb            k=16 n=9 rmse=0.606 mae=0.464 warm=0.729 tail=1.535 
+camp30 spread mb           k= 2 n=9 rmse=0.851 mae=0.657 warm=0.690 tail=2.870 
+camp30 spread mb           k= 4 n=9 rmse=0.626 mae=0.476 warm=0.758 tail=1.538 
+camp30 spread mb           k= 8 n=9 rmse=0.581 mae=0.441 warm=0.764 tail=1.415 
+camp30 spread mb           k=16 n=9 rmse=0.554 mae=0.421 warm=0.767 tail=1.355 
+camp1 spread mb            k= 2 n=9 rmse=0.977 mae=0.774 warm=0.594 tail=2.917 
+camp1 spread mb            k= 4 n=9 rmse=0.767 mae=0.595 warm=0.652 tail=1.935 
+camp1 spread mb            k= 8 n=9 rmse=0.718 mae=0.557 warm=0.653 tail=1.803 
+camp1 spread mb            k=16 n=9 rmse=0.673 mae=0.522 warm=0.653 tail=1.707 
+partial20 spread mb        k= 2 n=9 rmse=1.079 mae=0.874 warm=0.519 tail=3.251 
+partial20 spread mb        k= 4 n=9 rmse=0.869 mae=0.696 warm=0.576 tail=2.266 
+partial20 spread mb        k= 8 n=9 rmse=0.788 mae=0.630 warm=0.578 tail=2.100 
+partial20 spread mb        k=16 n=9 rmse=0.749 mae=0.598 warm=0.581 tail=2.004 
+fused spread mb            k= 2 n=9 rmse=1.210 mae=0.956 warm=0.441 tail=3.244 
+fused spread mb            k= 4 n=9 rmse=0.957 mae=0.757 warm=0.493 tail=2.316 
+fused spread mb            k= 8 n=9 rmse=0.834 mae=0.666 warm=0.472 tail=2.109 
+fused spread mb            k=16 n=9 rmse=0.795 mae=0.638 warm=0.489 tail=2.045 
+fused random mb            k= 2 n=9 rmse=3.035 mae=2.055 warm=0.425 tail=9.640 
+fused random mb            k= 4 n=9 rmse=0.998 mae=0.798 warm=0.447 tail=2.621 
+fused random mb            k= 8 n=9 rmse=0.847 mae=0.680 warm=0.467 tail=2.181 
+fused random mb            k=16 n=9 rmse=0.792 mae=0.635 warm=0.476 tail=2.039 
+fused strata IDW           k= 2 n=9 rmse=0.949 mae=0.777 warm=0.362 tail=2.589 
+fused strata IDW           k= 4 n=9 rmse=0.973 mae=0.803 warm=0.383 tail=2.575 
+fused strata IDW           k= 8 n=9 rmse=0.901 mae=0.735 warm=0.467 tail=2.649 
+fused strata IDW           k=16 n=9 rmse=0.799 mae=0.651 warm=0.584 tail=2.421 
+lcreg strata IDW           k= 2 n=9 rmse=1.034 mae=0.849 warm=0.241 tail=2.604 
+lcreg strata IDW           k= 4 n=9 rmse=0.917 mae=0.749 warm=0.413 tail=2.663 
+lcreg strata IDW           k= 8 n=9 rmse=0.887 mae=0.723 warm=0.443 tail=2.542 
+lcreg strata IDW           k=16 n=9 rmse=0.805 mae=0.656 warm=0.522 tail=2.490 
+landsat strata IDW         k= 2 n=9 rmse=1.099 mae=0.899 warm=0.411 tail=2.892 
+landsat strata IDW         k= 4 n=9 rmse=0.956 mae=0.787 warm=0.359 tail=2.593 
+landsat strata IDW         k= 8 n=9 rmse=0.854 mae=0.696 warm=0.479 tail=2.484 
+landsat strata IDW         k=16 n=9 rmse=0.816 mae=0.667 warm=0.524 tail=2.424 
+modis strata IDW           k= 2 n=9 rmse=1.043 mae=0.862 warm=0.288 tail=2.859 
+modis strata IDW           k= 4 n=9 rmse=0.986 mae=0.798 warm=0.333 tail=2.709 
+modis strata IDW           k= 8 n=9 rmse=0.834 mae=0.681 warm=0.482 tail=2.431 
+modis strata IDW           k=16 n=9 rmse=0.784 mae=0.641 warm=0.559 tail=2.362 
+random IDW (warm50)        k= 2 warm=0.332 tail=2.914
+random IDW (warm50)        k= 4 warm=0.390 tail=2.673
+random IDW (warm50)        k= 8 warm=0.481 tail=2.506
+random IDW (warm50)        k=16 warm=0.538 tail=2.393
+== US rmse / mae / warm_overlap / tail_error by k
+random IDW                 k= 2 n=2 rmse=1.282 mae=nan warm=nan tail=nan 1.338 1.226
+random IDW                 k= 4 n=2 rmse=1.120 mae=nan warm=nan tail=nan 1.155 1.085
+random IDW                 k= 8 n=2 rmse=0.984 mae=nan warm=nan tail=nan 0.992 0.975
+random IDW                 k=16 n=2 rmse=0.886 mae=nan warm=nan tail=nan 0.884 0.889
+random +offsets7           k= 2 n=2 rmse=1.018 mae=0.806 warm=0.618 tail=1.815 1.036 1.000
+random +offsets7           k= 4 n=2 rmse=0.879 mae=0.694 warm=0.636 tail=1.620 0.878 0.881
+random +offsets7           k= 8 n=2 rmse=0.793 mae=0.623 warm=0.659 tail=1.472 0.783 0.803
+random +offsets7           k=16 n=2 rmse=0.728 mae=0.571 warm=0.680 tail=1.368 0.715 0.741
+random ridge7              k= 2 n=2 rmse=0.988 mae=0.778 warm=0.603 tail=1.833 0.981 0.995
+random ridge7              k= 4 n=2 rmse=0.827 mae=0.643 warm=0.617 tail=1.617 0.777 0.877
+random ridge7              k= 8 n=2 rmse=0.730 mae=0.561 warm=0.652 tail=1.436 0.673 0.788
+random ridge7              k=16 n=2 rmse=0.662 mae=0.503 warm=0.691 tail=1.293 0.605 0.719
+camp7 greedy IDW           k= 2 n=2 rmse=1.096 mae=0.878 warm=0.516 tail=2.065 1.111 1.081
+camp7 greedy IDW           k= 4 n=2 rmse=0.932 mae=0.742 warm=0.582 tail=1.755 0.931 0.932
+camp7 greedy IDW           k= 8 n=2 rmse=0.830 mae=0.656 warm=0.633 tail=1.524 0.806 0.854
+camp7 greedy IDW           k=16 n=2 rmse=0.753 mae=0.592 warm=0.657 tail=1.399 0.722 0.784
+camp7 greedy +offsets      k= 2 n=2 rmse=0.935 mae=0.733 warm=0.620 tail=1.740 0.924 0.946
+camp7 greedy +offsets      k= 4 n=2 rmse=0.797 mae=0.624 warm=0.637 tail=1.484 0.780 0.813
+camp7 greedy +offsets      k= 8 n=2 rmse=0.714 mae=0.558 warm=0.661 tail=1.310 0.691 0.737
+camp7 greedy +offsets      k=16 n=2 rmse=0.653 mae=0.508 warm=0.679 tail=1.216 0.627 0.679
+QR pivot IDW               k= 2 n=2 rmse=1.915 mae=1.592 warm=0.221 tail=3.106 1.954 1.876
+QR pivot IDW               k= 4 n=2 rmse=1.523 mae=1.248 warm=0.270 tail=2.645 1.648 1.397
+QR pivot IDW               k= 8 n=2 rmse=1.312 mae=1.062 warm=0.375 tail=2.294 1.409 1.214
+QR pivot IDW               k=16 n=2 rmse=1.039 mae=0.829 warm=0.521 tail=1.818 1.023 1.056
+QR pivot +offsets          k= 2 n=2 rmse=1.401 mae=1.130 warm=0.590 tail=2.290 1.467 1.336
+QR pivot +offsets          k= 4 n=2 rmse=1.156 mae=0.918 warm=0.604 tail=1.993 1.226 1.086
+QR pivot +offsets          k= 8 n=2 rmse=1.043 mae=0.817 warm=0.621 tail=1.800 1.070 1.017
+QR pivot +offsets          k=16 n=2 rmse=0.868 mae=0.676 warm=0.634 tail=1.538 0.834 0.902
+QR pivot map-based         k= 2 n=2 rmse=2.326 mae=1.651 warm=0.487 tail=3.252 1.513 3.139
+QR pivot map-based         k= 4 n=2 rmse=1.200 mae=0.947 warm=0.559 tail=2.003 1.233 1.166
+QR pivot map-based         k= 8 n=2 rmse=0.994 mae=0.790 warm=0.576 tail=1.738 1.024 0.963
+QR pivot map-based         k=16 n=2 rmse=0.877 mae=0.693 warm=0.600 tail=1.547 0.833 0.922
+camp7 pattern spread mb    k= 2 n=2 rmse=1.000 mae=0.789 warm=0.586 tail=1.765 0.877 1.124
+camp7 pattern spread mb    k= 4 n=2 rmse=0.837 mae=0.657 warm=0.605 tail=1.530 0.758 0.915
+camp7 pattern spread mb    k= 8 n=2 rmse=0.780 mae=0.613 warm=0.610 tail=1.462 0.717 0.844
+camp7 pattern spread mb    k=16 n=2 rmse=0.748 mae=0.587 warm=0.609 tail=1.411 0.690 0.805
+camp7 matched mb           k= 2 n=2 rmse=0.944 mae=0.739 warm=0.560 tail=1.886 0.887 1.000
+camp7 matched mb           k= 4 n=2 rmse=0.831 mae=0.649 warm=0.586 tail=1.673 0.780 0.881
+camp7 matched mb           k= 8 n=2 rmse=0.779 mae=0.609 warm=0.592 tail=1.555 0.728 0.829
+camp7 matched mb           k=16 n=2 rmse=0.752 mae=0.589 warm=0.602 tail=1.465 0.702 0.801
+camp7 random mb            k= 2 n=2 rmse=3.853 mae=2.417 warm=0.510 tail=7.778 2.773 4.933
+camp7 random mb            k= 4 n=2 rmse=0.942 mae=0.738 warm=0.567 tail=1.768 0.863 1.021
+camp7 random mb            k= 8 n=2 rmse=0.812 mae=0.639 warm=0.585 tail=1.522 0.752 0.872
+camp7 random mb            k=16 n=2 rmse=0.762 mae=0.598 warm=0.600 tail=1.432 0.707 0.816
+camp30 spread mb           k= 2 n=2 rmse=0.932 mae=0.731 warm=0.597 tail=1.687 0.838 1.027
+camp30 spread mb           k= 4 n=2 rmse=0.788 mae=0.614 warm=0.620 tail=1.460 0.731 0.845
+camp30 spread mb           k= 8 n=2 rmse=0.723 mae=0.563 warm=0.624 tail=1.383 0.656 0.790
+camp30 spread mb           k=16 n=2 rmse=0.694 mae=0.541 warm=0.619 tail=1.338 0.634 0.754
+camp1 spread mb            k= 2 n=2 rmse=1.106 mae=0.879 warm=0.508 tail=2.015 0.994 1.217
+camp1 spread mb            k= 4 n=2 rmse=0.941 mae=0.747 warm=0.521 tail=1.686 0.904 0.977
+camp1 spread mb            k= 8 n=2 rmse=0.891 mae=0.711 warm=0.521 tail=1.591 0.857 0.926
+camp1 spread mb            k=16 n=2 rmse=0.866 mae=0.691 warm=0.516 tail=1.562 0.823 0.909
+partial20 spread mb        k= 2 n=2 rmse=1.151 mae=0.914 warm=0.538 tail=1.994 1.036 1.265
+partial20 spread mb        k= 4 n=2 rmse=0.986 mae=0.786 warm=0.551 tail=1.704 0.919 1.054
+partial20 spread mb        k= 8 n=2 rmse=0.906 mae=0.723 warm=0.552 tail=1.580 0.849 0.964
+partial20 spread mb        k=16 n=2 rmse=0.869 mae=0.693 warm=0.556 tail=1.513 0.815 0.922
+fused spread mb            k= 2 n=2 rmse=1.125 mae=0.880 warm=0.608 tail=2.109 0.961 1.289
+fused spread mb            k= 4 n=2 rmse=0.951 mae=0.747 warm=0.626 tail=1.656 0.863 1.038
+fused spread mb            k= 8 n=2 rmse=0.814 mae=0.636 warm=0.626 tail=1.408 0.726 0.901
+fused spread mb            k=16 n=2 rmse=0.779 mae=0.615 warm=0.626 tail=1.346 0.680 0.879
+fused random mb            k= 2 n=2 rmse=4.271 mae=2.873 warm=0.513 tail=4.329 1.872 6.671
+fused random mb            k= 4 n=2 rmse=0.956 mae=0.748 warm=0.578 tail=1.670 0.828 1.084
+fused random mb            k= 8 n=2 rmse=0.837 mae=0.657 warm=0.611 tail=1.467 0.738 0.935
+fused random mb            k=16 n=2 rmse=0.776 mae=0.609 warm=0.623 tail=1.361 0.698 0.855
+fused strata IDW           k= 2 n=2 rmse=1.223 mae=0.988 warm=0.343 tail=1.942 1.178 1.268
+fused strata IDW           k= 4 n=2 rmse=1.055 mae=0.855 warm=0.366 tail=1.796 1.113 0.997
+fused strata IDW           k= 8 n=2 rmse=0.947 mae=0.750 warm=0.650 tail=1.847 0.893 1.001
+fused strata IDW           k=16 n=2 rmse=0.843 mae=0.668 warm=0.685 tail=1.702 0.859 0.826
+lcreg strata IDW           k= 2 n=2 rmse=1.228 mae=1.004 warm=0.151 tail=2.155 1.222 1.234
+lcreg strata IDW           k= 4 n=2 rmse=1.009 mae=0.807 warm=0.531 tail=1.880 1.023 0.996
+lcreg strata IDW           k= 8 n=2 rmse=0.967 mae=0.777 warm=0.542 tail=1.776 1.023 0.911
+lcreg strata IDW           k=16 n=2 rmse=0.870 mae=0.689 warm=0.662 tail=1.660 0.825 0.916
+landsat strata IDW         k= 2 n=2 rmse=1.171 mae=0.944 warm=0.227 tail=2.121 1.286 1.056
+landsat strata IDW         k= 4 n=2 rmse=1.041 mae=0.843 warm=0.534 tail=1.817 1.094 0.988
+landsat strata IDW         k= 8 n=2 rmse=0.957 mae=0.774 warm=0.586 tail=1.829 0.924 0.990
+landsat strata IDW         k=16 n=2 rmse=0.824 mae=0.655 warm=0.661 tail=1.552 0.803 0.846
+modis strata IDW           k= 2 n=2 rmse=1.206 mae=0.979 warm=0.511 tail=2.057 1.313 1.099
+modis strata IDW           k= 4 n=2 rmse=1.077 mae=0.866 warm=0.624 tail=1.967 1.150 1.005
+modis strata IDW           k= 8 n=2 rmse=1.054 mae=0.853 warm=0.430 tail=1.849 1.064 1.043
+modis strata IDW           k=16 n=2 rmse=0.856 mae=0.683 warm=0.649 tail=1.685 0.848 0.864
+random IDW (warm50)        k= 2 warm=0.364 tail=2.275
+random IDW (warm50)        k= 4 warm=0.473 tail=2.028
+random IDW (warm50)        k= 8 warm=0.572 tail=1.832
+random IDW (warm50)        k=16 warm=0.637 tail=1.701
+== C5 sensors needed (tol 0.1/0.2/0.3)
+Amsterdam 0.1 12.0 4 2 5.0
+Amsterdam 0.2 7.0 2 2 2.0
+Amsterdam 0.3 4.0 2 2 2.0
+Basel 0.1 28.0 7 2 9.0
+Basel 0.2 12.0 3 2 3.0
+Basel 0.3 7.0 2 2 2.0
+Bern 0.1 16.0 4 2 3.0
+Bern 0.2 7.0 3 2 3.0
+Bern 0.3 4.0 2 2 2.0
+Biel 0.1 14.0 6 2 9.0
+Biel 0.2 8.0 4 2 6.0
+Biel 0.3 6.0 3 2 5.0
+Birmingham 0.1 10.0 3 2 6.0
+Birmingham 0.2 5.0 2 2 5.0
+Birmingham 0.3 3.0 2 2 4.0
+Freiburg 0.1 11.0 5 2 4.0
+Freiburg 0.2 6.0 3 2 3.0
+Freiburg 0.3 4.0 2 2 2.0
+Madison 0.1 nan 11 5 5.0
+Madison 0.2 23.0 7 4 3.0
+Madison 0.3 14.0 5 3 3.0
+NoviSad 0.1 13.0 7 2 5.0
+NoviSad 0.2 8.0 4 2 3.0
+NoviSad 0.3 5.0 2 2 3.0
+Turku 0.1 22.0 6 3 nan
+Turku 0.2 11.0 4 2 nan
+Turku 0.3 7.0 3 2 nan
+TwinCities 0.1 nan 11 4 nan
+TwinCities 0.2 16.0 6 3 10.0
+TwinCities 0.3 9.0 4 2 7.0
+Zurich 0.1 nan 9 2 nan
+Zurich 0.2 20.0 3 2 nan
+Zurich 0.3 10.0 2 2 nan
+== F1 (better/worse, ratio) by source x rule
+ecostress_night  pattern_greedy_idw   k2 4/4 0.96 p1.000 | k4 4/4 0.99 p1.000 | k8 5/3 0.96 p0.727 | k16 6/2 0.97 p0.289
+ecostress_night  pattern_spread       k2 6/2 0.98 p0.289 | k4 5/3 0.99 p0.727 | k8 5/3 0.96 p0.727 | k16 2/6 1.02 p0.289
+ecostress_night  pattern_strata       k2 6/2 0.94 p0.289 | k4 5/3 0.94 p0.727 | k8 6/2 0.97 p0.289 | k16 4/4 1.01 p1.000
+free_regression  pattern_greedy_idw   k2 8/1 0.86 p0.039 | k4 6/3 0.94 p0.508 | k8 4/5 1.03 p1.000 | k16 4/5 1.02 p1.000
+free_regression  pattern_spread       k2 4/5 1.12 p1.000 | k4 5/4 0.98 p1.000 | k8 4/5 1.04 p1.000 | k16 5/4 0.99 p1.000
+free_regression  pattern_strata       k2 7/2 0.89 p0.180 | k4 7/2 0.95 p0.180 | k8 7/2 0.92 p0.180 | k16 5/4 1.00 p1.000
+fused            pattern_greedy_idw   k2 8/1 0.86 p0.039 | k4 7/2 0.90 p0.180 | k8 8/1 0.95 p0.039 | k16 5/4 0.99 p1.000
+fused            pattern_spread       k2 2/7 1.10 p0.180 | k4 6/3 0.98 p0.508 | k8 8/1 0.95 p0.039 | k16 5/4 0.98 p1.000
+fused            pattern_strata       k2 9/0 0.83 p0.004 | k4 5/4 0.95 p1.000 | k8 4/5 1.00 p1.000 | k16 5/4 0.98 p1.000
+landsat_day      pattern_greedy_idw   k2 8/1 0.89 p0.039 | k4 5/4 0.95 p1.000 | k8 5/4 0.99 p1.000 | k16 7/2 0.97 p0.180
+landsat_day      pattern_spread       k2 7/2 0.92 p0.180 | k4 5/4 0.99 p1.000 | k8 8/1 0.95 p0.039 | k16 9/0 0.97 p0.004
+landsat_day      pattern_strata       k2 6/3 0.94 p0.508 | k4 6/3 0.93 p0.508 | k8 7/2 0.98 p0.180 | k16 4/5 1.02 p1.000
+lc_regression    pattern_greedy_idw   k2 7/2 0.85 p0.180 | k4 5/4 0.91 p1.000 | k8 5/4 0.99 p1.000 | k16 6/3 0.97 p0.508
+lc_regression    pattern_spread       k2 4/5 1.00 p1.000 | k4 5/4 0.97 p1.000 | k8 5/4 0.96 p1.000 | k16 5/4 0.96 p1.000
+lc_regression    pattern_strata       k2 8/1 0.91 p0.039 | k4 7/2 0.93 p0.180 | k8 3/6 1.03 p0.508 | k16 6/3 0.99 p0.508
+modis_night      pattern_greedy_idw   k2 6/3 0.93 p0.508 | k4 5/4 1.00 p1.000 | k8 5/4 0.99 p1.000 | k16 6/3 0.99 p0.508
+modis_night      pattern_spread       k2 7/2 0.96 p0.180 | k4 6/3 0.99 p0.508 | k8 6/3 0.97 p0.508 | k16 5/4 0.98 p1.000
+modis_night      pattern_strata       k2 7/2 0.91 p0.180 | k4 5/4 0.98 p1.000 | k8 8/1 0.95 p0.039 | k16 6/3 0.98 p0.508
+== F2
+campaign_1           pattern_spread           vs 7-night camp k2 0/9 1.43 | k4 0/9 1.20 | k8 0/9 1.23 | k16 1/8 1.23
+campaign_1           pattern_spread           vs random, plai k2 7/2 0.90 | k4 8/1 0.79 | k8 9/0 0.85 | k16 9/0 0.89
+campaign_30          pattern_spread           vs 7-night camp k2 0/9 1.23 | k4 6/3 0.97 | k8 6/3 0.95 | k16 5/4 0.98
+campaign_30          pattern_spread           vs random, plai k2 8/1 0.80 | k4 9/0 0.65 | k8 9/0 0.65 | k16 9/0 0.69
+campaign_7           pattern_spread           vs 7-night camp k2 0/9 1.36 | k4 3/6 1.05 | k8 2/7 1.03 | k16 2/7 1.03
+campaign_7           pattern_spread           vs random, plai k2 7/2 0.84 | k4 9/0 0.72 | k8 9/0 0.75 | k16 9/0 0.80
+ecostress_night      pattern_spread           vs 7-night camp k2 0/8 1.53 | k4 0/8 1.53 | k8 0/8 1.54 | k16 0/8 1.56
+ecostress_night      pattern_spread           vs random, plai k2 5/3 0.98 | k4 5/3 0.97 | k8 3/5 1.02 | k16 1/7 1.05
+free_regression      pattern_spread           vs 7-night camp k2 0/9 1.45 | k4 1/8 1.37 | k8 0/9 1.37 | k16 1/8 1.44
+free_regression      pattern_spread           vs random, plai k2 6/3 0.93 | k4 7/2 0.86 | k8 6/3 0.95 | k16 6/3 0.96
+fused                pattern_spread           vs 7-night camp k2 0/9 1.49 | k4 0/9 1.28 | k8 0/9 1.34 | k16 1/8 1.31
+fused                pattern_spread           vs random, plai k2 6/3 0.86 | k4 6/3 0.85 | k8 6/3 0.93 | k16 6/3 0.98
+landsat_day          pattern_spread           vs 7-night camp k2 0/9 1.57 | k4 1/8 1.48 | k8 1/8 1.58 | k16 1/8 1.55
+landsat_day          pattern_spread           vs random, plai k2 7/2 0.96 | k4 5/4 0.96 | k8 3/6 1.06 | k16 2/7 1.09
+lc_regression        pattern_spread           vs 7-night camp k2 0/9 1.50 | k4 1/8 1.31 | k8 1/8 1.47 | k16 1/8 1.46
+lc_regression        pattern_spread           vs random, plai k2 5/4 0.97 | k4 7/2 0.86 | k8 5/4 0.98 | k16 5/4 0.99
+modis_night          pattern_spread           vs 7-night camp k2 0/9 1.60 | k4 1/8 1.46 | k8 1/8 1.51 | k16 1/8 1.55
+modis_night          pattern_spread           vs random, plai k2 6/3 0.94 | k4 5/4 0.97 | k8 4/5 1.02 | k16 2/7 1.07
+partial_campaign_10  pattern_spread           vs 7-night camp k2 0/9 1.55 | k4 1/8 1.39 | k8 1/8 1.41 | k16 1/8 1.42
+partial_campaign_10  pattern_spread           vs random, plai k2 4/5 1.02 | k4 7/2 0.95 | k8 6/3 0.97 | k16 4/5 1.00
+partial_campaign_20  pattern_spread           vs 7-night camp k2 0/9 1.43 | k4 1/8 1.27 | k8 1/8 1.28 | k16 1/8 1.32
+partial_campaign_20  pattern_spread           vs random, plai k2 6/3 0.93 | k4 8/1 0.87 | k8 7/2 0.87 | k16 7/2 0.91
+partial_campaign_40  pattern_spread           vs 7-night camp k2 0/4 1.53 | k4 0/4 1.39 | k8 0/4 1.38 | k16 0/4 1.41
+partial_campaign_40  pattern_spread           vs random, plai k2 4/0 0.92 | k4 4/0 0.87 | k8 4/0 0.91 | k16 4/0 0.95
+== F3
+campaign_greedy_idw      campaign_7           vs random       k2 9/0 0.91 | k4 9/0 0.92 | k8 9/0 0.94 | k16 8/1 0.95
+map_based                campaign_7_extended  vs campaign_gre k2 5/4 0.98 | k4 7/2 0.92 | k8 7/2 0.94 | k16 6/3 0.90
+map_based                campaign_7_extended  vs random       k2 7/2 0.87 | k4 8/1 0.83 | k8 8/1 0.88 | k16 8/1 0.89
+map_based                ecostress_night      vs campaign_gre k2 4/4 0.98 | k4 5/3 0.96 | k8 5/3 0.96 | k16 6/2 0.92
+map_based                ecostress_night      vs random       k2 8/0 0.88 | k4 7/1 0.90 | k8 6/2 0.89 | k16 6/2 0.86
+map_based                free_regression      vs campaign_gre k2 6/3 0.87 | k4 7/2 0.88 | k8 7/2 0.88 | k16 8/1 0.82
+map_based                free_regression      vs random       k2 7/2 0.79 | k4 7/2 0.84 | k8 8/1 0.85 | k16 9/0 0.84
+map_based                fused                vs campaign_gre k2 5/4 0.92 | k4 8/1 0.90 | k8 7/2 0.93 | k16 7/2 0.85
+map_based                fused                vs random       k2 7/2 0.82 | k4 8/1 0.84 | k8 8/1 0.87 | k16 8/1 0.80
+map_based                landsat_day          vs campaign_gre k2 5/4 0.99 | k4 3/6 1.04 | k8 4/5 1.00 | k16 5/4 0.99
+map_based                landsat_day          vs random       k2 7/2 0.90 | k4 6/3 0.96 | k8 6/3 0.95 | k16 6/3 0.94
+map_based                lc_regression        vs campaign_gre k2 6/3 0.89 | k4 6/3 0.88 | k8 7/2 0.89 | k16 6/3 0.90
+map_based                lc_regression        vs random       k2 6/3 0.80 | k4 7/2 0.84 | k8 7/2 0.87 | k16 8/1 0.92
+map_based                modis_night          vs campaign_gre k2 6/3 0.92 | k4 3/6 1.03 | k8 5/4 0.98 | k16 5/4 0.98
+map_based                modis_night          vs random       k2 8/1 0.87 | k4 7/2 0.97 | k8 8/1 0.91 | k16 7/2 0.91
+map_based                partial_campaign_10  vs campaign_gre k2 3/6 1.05 | k4 5/4 0.99 | k8 5/4 0.97 | k16 5/4 0.95
+map_based                partial_campaign_10  vs random       k2 5/4 0.92 | k4 7/2 0.91 | k8 7/2 0.95 | k16 7/2 0.93
+map_based                partial_campaign_20  vs campaign_gre k2 3/6 1.02 | k4 5/4 0.97 | k8 5/4 0.95 | k16 5/4 0.92
+map_based                partial_campaign_20  vs random       k2 5/4 0.93 | k4 7/2 0.90 | k8 8/1 0.92 | k16 8/1 0.89
+map_based                partial_campaign_40  vs campaign_gre k2 1/3 1.08 | k4 1/3 1.06 | k8 1/3 1.01 | k16 1/3 1.02
+map_based                partial_campaign_40  vs random       k2 1/3 1.01 | k4 4/0 0.96 | k8 4/0 0.95 | k16 4/0 0.95
+== P1_P2
+contrast  k                                                  design              comparator  n_cities  n_better  n_worse  mean_a  mean_b  mean_diff_K  median_ratio  p_sign  p_wilcoxon
+      P1  2 map-based, nested LOCO best free source, pattern_spread       random, plain IDW         9         5        4   1.131   1.122        0.010         0.992   1.000       1.000
+      P2  2 map-based, nested LOCO best free source, pattern_spread 7-night campaign design         9         0        9   1.131   0.709        0.422         1.631   0.004       0.004
+      P1  4 map-based, nested LOCO best free source, pattern_spread       random, plain IDW         9         6        3   1.043   0.977        0.066         0.957   0.508       0.910
+      P2  4 map-based, nested LOCO best free source, pattern_spread 7-night campaign design         9         1        8   1.043   0.652        0.391         1.524   0.039       0.008
+      P1  8 map-based, nested LOCO best free source, pattern_spread       random, plain IDW         9         6        3   0.873   0.877       -0.004         0.930   0.508       0.570
+      P2  8 map-based, nested LOCO best free source, pattern_spread 7-night campaign design         9         0        9   0.873   0.605        0.268         1.338   0.004       0.004
+      P1 16 map-based, nested LOCO best free source, pattern_spread       random, plain IDW         9         5        4   0.796   0.805       -0.009         0.997   1.000       0.820
+      P2 16 map-based, nested LOCO best free source, pattern_spread 7-night campaign design         9         1        8   0.796   0.569        0.227         1.450   0.039       0.008
+== P3
+contrast  k  n_cities  n_better  n_worse  mean_a  mean_b  mean_diff_K  median_ratio  p_sign  p_wilcoxon
+      P3  2         9         9        0   0.755   0.921       -0.166         0.802   0.004       0.004
+      P3  4         9         8        1   0.700   0.832       -0.132         0.801   0.039       0.020
+      P3  8         9         8        1   0.647   0.759       -0.112         0.827   0.039       0.020
+      P3 16         9         8        1   0.613   0.711       -0.099         0.820   0.039       0.020
+== P4
+contrast  k  n_cities  n_better  n_worse  mean_a  mean_b  mean_diff_K  median_ratio  p_sign  p_wilcoxon
+      P4  2         9         3        6   1.198   1.156        0.042         1.063   0.508       0.301
+      P4  4         9         6        3   1.063   1.089       -0.026         0.941   0.508       0.359
+      P4  8         9         7        2   0.935   1.058       -0.123         0.930   0.180       0.164
+      P4 16         9         8        1   0.872   1.034       -0.162         0.846   0.039       0.012
+== G4
+      city  k  gain_clean  gain_ref  below_half
+ Amsterdam  2       0.102     0.057       False
+ Amsterdam  4       0.088     0.043        True
+ Amsterdam  8       0.076     0.024        True
+ Amsterdam 16       0.074     0.022        True
+     Basel  2       0.306     0.270       False
+     Basel  4       0.290     0.256       False
+     Basel  8       0.271     0.230       False
+     Basel 16       0.249     0.211       False
+      Bern  2       0.227     0.201       False
+      Bern  4       0.214     0.181       False
+      Bern  8       0.214     0.169       False
+      Bern 16       0.205     0.163       False
+      Biel  2       0.151     0.119       False
+      Biel  4       0.140     0.102       False
+      Biel  8       0.143     0.102       False
+      Biel 16       0.147     0.104       False
+Birmingham  2       0.102     0.070       False
+Birmingham  4      -0.044    -0.082        True
+Birmingham  8      -0.058    -0.093        True
+Birmingham 16      -0.063    -0.101        True
+  Freiburg  2       0.256     0.226       False
+  Freiburg  4       0.228     0.209       False
+  Freiburg  8       0.186     0.163       False
+  Freiburg 16       0.170     0.141       False
+   NoviSad  2       0.271     0.245       False
+   NoviSad  4       0.264     0.226       False
+   NoviSad  8       0.228     0.197       False
+   NoviSad 16       0.203     0.174       False
+     Turku  2       0.119     0.072       False
+     Turku  4       0.074     0.042       False
+     Turku  8       0.072     0.035        True
+     Turku 16       0.062     0.027        True
+    Zurich  2       0.277     0.235       False
+    Zurich  4       0.251     0.215       False
+    Zurich  8       0.214     0.181       False
+    Zurich 16       0.182     0.145       False
+== C3
+      city  nights  rho_wind  rho_cloud  calm_minus_even_k2  calm_minus_even_k4  calm_minus_even_k8  calm_minus_even_k16  calm_beats_even_k2  calm_beats_even_k4  calm_beats_even_k8  calm_beats_even_k16
+ Amsterdam     109    -0.483     -0.504               0.097               0.105               0.078                0.070                   2                   1                   2                    1
+     Basel     109     0.030     -0.671              -0.016              -0.027              -0.019               -0.012                   6                   7                   6                    7
+      Bern     109     0.107     -0.731              -0.041              -0.063              -0.062               -0.055                   5                   7                   7                    7
+      Biel     109    -0.128     -0.738               0.060               0.038               0.038                0.038                   1                   1                   1                    1
+Birmingham     109    -0.583     -0.574               0.046              -0.072              -0.085               -0.090                   3                   2                   2                    1
+  Freiburg     109    -0.106     -0.667              -0.031              -0.011              -0.022               -0.011                   5                   5                   5                    5
+   NoviSad     109    -0.166     -0.633              -0.047              -0.046              -0.033               -0.010                   6                   4                   5                    3
+     Turku     109    -0.634     -0.554               0.058               0.049               0.058                0.053                   1                   1                   1                    1
+    Zurich     109    -0.197     -0.484               0.122               0.090               0.046                0.138                   0                   1                   2                    0
+== C1
+      city                 source  spearman    r2  rmse_K
+ Amsterdam             campaign_1     0.685 0.478   0.383
+ Amsterdam            campaign_30     0.939 0.761   0.291
+ Amsterdam             campaign_7     0.802 0.668   0.286
+ Amsterdam         earlier_summer     0.986 0.971   0.106
+ Amsterdam earlier_summers_pooled     0.985 0.993   0.057
+     Basel             campaign_1     0.897 0.818   0.444
+     Basel            campaign_30     0.974 0.967   0.191
+     Basel             campaign_7     0.959 0.941   0.273
+     Basel         earlier_summer     0.894 0.824   0.430
+     Basel earlier_summers_pooled     0.908 0.837   0.411
+      Bern             campaign_1     0.842 0.712   0.546
+      Bern            campaign_30     0.978 0.967   0.223
+      Bern             campaign_7     0.953 0.918   0.341
+      Bern         earlier_summer     0.933 0.907   0.279
+      Bern earlier_summers_pooled     0.933 0.907   0.279
+      Biel             campaign_1     0.852 0.778   0.547
+      Biel            campaign_30     0.960 0.931   0.318
+      Biel             campaign_7     0.950 0.902   0.361
+Birmingham             campaign_1     0.785 0.591   0.920
+Birmingham            campaign_30     0.954 0.923   0.204
+Birmingham             campaign_7     0.930 0.817   0.676
+  Freiburg             campaign_1     0.882 0.814   0.710
+  Freiburg            campaign_30     0.964 0.931   0.439
+  Freiburg             campaign_7     0.943 0.904   0.458
+  Freiburg         earlier_summer     0.973 0.943   0.331
+  Freiburg earlier_summers_pooled     0.973 0.943   0.331
+   NoviSad             campaign_1     0.771 0.727   0.620
+   NoviSad            campaign_30     0.995 0.986   0.262
+   NoviSad             campaign_7     0.875 0.858   0.475
+   NoviSad         earlier_summer     0.878 0.536   0.786
+   NoviSad earlier_summers_pooled     0.878 0.536   0.786
+     Turku             campaign_1     0.709 0.537   0.521
+     Turku            campaign_30     0.932 0.845   0.274
+     Turku             campaign_7     0.876 0.767   0.364
+     Turku         earlier_summer     0.985 0.971   0.122
+     Turku earlier_summers_pooled     0.989 0.976   0.108
+    Zurich             campaign_1     0.883 0.742   0.530
+    Zurich            campaign_30     0.916 0.809   0.430
+    Zurich             campaign_7     0.902 0.784   0.469
+    Zurich         earlier_summer     0.865 0.637   0.760
+    Zurich earlier_summers_pooled     0.878 0.724   0.599
+== P1 choices
+k   chosen         
+2   ecostress_night    1
+    free_regression    1
+    landsat_day        7
+4   ecostress_night    1
+    free_regression    4
+    fused              2
+    landsat_day        1
+    modis_night        1
+8   free_regression    1
+    fused              8
+16  free_regression    3
+    fused              6
+== C4
+      city  k                               free_design                                  original  changed  free_error  campaign_error  diff_K  diff_rel_full  tol10  tol20  tol30
+ Amsterdam  2           A3|fused|pattern_strata|pattern           A3|fused|pattern_strata|pattern    False       0.736           0.544   0.192          0.347  False  False  False
+ Amsterdam  4 A3|free_regression|pattern_strata|pattern       A1|lc_regression|pattern_strata|idw     True       0.624           0.501   0.122          0.221  False  False   True
+ Amsterdam  8         A1|landsat_day|pattern_spread|idw A3|free_regression|pattern_strata|pattern     True       0.610           0.448   0.163          0.294  False  False   True
+ Amsterdam 16         A1|landsat_day|pattern_spread|idw         A1|landsat_day|pattern_spread|idw    False       0.570           0.438   0.132          0.238  False  False   True
+     Basel  2         A1|modis_night|pattern_strata|idw           A3|fused|pattern_strata|pattern     True       1.379           0.609   0.770          1.031  False  False  False
+     Basel  4 A3|free_regression|pattern_spread|pattern       A1|lc_regression|pattern_strata|idw     True       0.877           0.569   0.308          0.412  False  False  False
+     Basel  8         A1|modis_night|pattern_strata|idw         A1|modis_night|pattern_strata|idw    False       1.014           0.526   0.488          0.654  False  False  False
+     Basel 16           A1|fused|pattern_greedy_idw|idw         A1|landsat_day|pattern_spread|idw     True       0.806           0.496   0.310          0.415  False  False  False
+      Bern  2           A3|fused|pattern_strata|pattern               A1|fused|pattern_strata|idw     True       0.793           0.816  -0.023         -0.029   True   True   True
+      Bern  4     A1|free_regression|pattern_strata|idw       A1|lc_regression|pattern_strata|idw     True       1.011           0.656   0.355          0.436  False  False  False
+      Bern  8         A1|landsat_day|pattern_spread|idw A3|free_regression|pattern_strata|pattern     True       0.870           0.597   0.273          0.335  False  False  False
+      Bern 16         A1|landsat_day|pattern_spread|idw         A1|landsat_day|pattern_spread|idw    False       0.858           0.557   0.301          0.371  False  False  False
+      Biel  2           A3|fused|pattern_strata|pattern           A3|fused|pattern_strata|pattern    False       1.060           0.620   0.440          0.744  False  False  False
+      Biel  4     A1|ecostress_night|pattern_strata|idw   A3|lc_regression|pattern_strata|pattern     True       0.816           0.550   0.266          0.450  False  False  False
+      Biel  8           A3|fused|pattern_spread|pattern A3|free_regression|pattern_strata|pattern     True       0.683           0.480   0.203          0.344  False  False  False
+      Biel 16         A1|landsat_day|pattern_spread|idw         A1|landsat_day|pattern_spread|idw    False       0.628           0.430   0.198          0.335  False  False  False
+Birmingham  2               A1|fused|pattern_strata|idw           A3|fused|pattern_strata|pattern     True       0.801           0.650   0.150          0.228  False  False   True
+Birmingham  4 A3|free_regression|pattern_strata|pattern       A1|lc_regression|pattern_strata|idw     True       0.766           0.735   0.031          0.047   True   True   True
+Birmingham  8           A1|fused|pattern_greedy_idw|idw A3|free_regression|pattern_strata|pattern     True       0.686           0.706  -0.020         -0.031   True   True   True
+Birmingham 16           A1|fused|pattern_greedy_idw|idw         A1|landsat_day|pattern_spread|idw     True       0.700           0.702  -0.002         -0.004   True   True   True
+  Freiburg  2           A1|fused|pattern_greedy_idw|idw           A3|fused|pattern_strata|pattern     True       1.201           0.873   0.328          0.350  False  False  False
+  Freiburg  4 A3|free_regression|pattern_spread|pattern   A3|lc_regression|pattern_strata|pattern     True       1.101           0.806   0.296          0.315  False  False  False
+  Freiburg  8           A3|fused|pattern_strata|pattern A3|free_regression|pattern_strata|pattern     True       0.984           0.744   0.240          0.256  False  False   True
+  Freiburg 16         A1|modis_night|pattern_strata|idw   A1|lc_regression|pattern_greedy_idw|idw     True       1.002           0.705   0.298          0.317  False  False  False
+   NoviSad  2           A3|fused|pattern_strata|pattern               A1|fused|pattern_strata|idw     True       0.993           0.880   0.113          0.126  False   True   True
+   NoviSad  4     A1|free_regression|pattern_strata|idw           A1|fused|pattern_greedy_idw|idw     True       1.155           0.787   0.368          0.409  False  False  False
+   NoviSad  8           A3|fused|pattern_strata|pattern A3|free_regression|pattern_strata|pattern     True       0.925           0.710   0.215          0.239  False  False   True
+   NoviSad 16         A1|modis_night|pattern_spread|idw   A1|lc_regression|pattern_greedy_idw|idw     True       0.991           0.650   0.342          0.380  False  False  False
+     Turku  2               A1|fused|pattern_strata|idw           A3|fused|pattern_strata|pattern     True       0.882           0.737   0.145          0.227  False  False   True
+     Turku  4           A3|fused|pattern_strata|pattern           A3|fused|pattern_spread|pattern     True       1.039           0.653   0.386          0.605  False  False  False
+     Turku  8         A3|fused|pattern_extremes|pattern A3|free_regression|pattern_strata|pattern     True       1.011           0.604   0.407          0.638  False  False  False
+     Turku 16           A3|fused|pattern_strata|pattern           A3|fused|pattern_spread|pattern     True       0.845           0.555   0.289          0.453  False  False  False
+    Zurich  2 A3|free_regression|pattern_strata|pattern           A3|fused|pattern_strata|pattern     True       1.649           0.656   0.993          1.339  False  False  False
+    Zurich  4           A3|fused|pattern_strata|pattern   A3|lc_regression|pattern_spread|pattern     True       1.356           0.611   0.745          1.005  False  False  False
+    Zurich  8           A3|fused|pattern_strata|pattern           A3|fused|pattern_strata|pattern    False       1.345           0.627   0.719          0.969  False  False  False
+    Zurich 16           A3|fused|pattern_strata|pattern           A3|fused|pattern_spread|pattern     True       1.005           0.590   0.414          0.559  False  False  False
+== breakeven sd_e 0.1
+k             2                  4                  8                  16
+city                                                                     
+Amsterdam   0.32               0.30               0.26               0.25
+Basel       >0.5               >0.5               >0.5               >0.5
+Bern        >0.5               >0.5               >0.5               >0.5
+Biel        >0.5               0.44               0.42               0.42
+Birmingham  0.38  <=0 (never helps)  <=0 (never helps)  <=0 (never helps)
+Freiburg    >0.5               >0.5               >0.5               >0.5
+NoviSad     >0.5               >0.5               >0.5               >0.5
+Turku       0.40               0.32               0.30               0.28
+Zurich      >0.5               >0.5               >0.5               >0.5
+== B3 cand minus domain (SD) and span
+variable    built_share_500m  ecostress_night  elevation_rel_city_m  landsat_day  modis_night  tree_share_500m
+city                                                                                                          
+Amsterdam               0.86             0.32                  0.61         0.55         0.48            -0.37
+Basel                   0.89             0.54                 -0.55         0.78         1.00            -0.55
+Bern                    1.21             0.92                 -0.41         0.94         1.16            -0.31
+Biel                    1.57             0.95                 -0.38         1.21         0.99            -0.06
+Birmingham              0.10            -0.16                 -0.13         0.09         0.17             0.12
+Freiburg                1.08             0.55                 -0.42         0.87         0.68            -0.67
+NoviSad                 1.34             0.79                 -0.07         0.80         0.63             0.30
+Turku                   0.34              NaN                 -0.08         0.23         0.40             0.15
+Zurich                  0.89             0.58                 -0.48         0.79         0.90            -0.26
+variable    built_share_500m  ecostress_night  elevation_rel_city_m  landsat_day  modis_night  tree_share_500m
+city                                                                                                          
+Amsterdam               1.00             0.92                  1.00         1.00         0.77             0.83
+Basel                   0.94             0.99                  0.70         0.78         0.96             0.99
+Bern                    0.94             0.81                  0.59         0.66         1.00             0.87
+Biel                    0.83             0.97                  0.56         0.75         1.00             0.82
+Birmingham              1.00             1.00                  0.85         1.00         1.00             1.00
+Freiburg                1.00             1.00                  0.99         1.00         1.00             0.96
+NoviSad                 0.97             0.99                  1.00         0.80         1.00             0.90
+Turku                   1.00              NaN                  1.00         1.00         0.89             1.00
+Zurich                  0.92             0.98                  1.00         0.89         0.85             0.97
+== B5 mean over EU at k=8
+        site_choice                             calibrated                            
+nights           1      3      7      14     30         1      3      7      14     30
+loggers                                                                               
+10            0.865  0.863  0.861  0.860  0.860      0.844  0.829  0.821  0.814  0.809
+20            0.833  0.819  0.808  0.805  0.802      0.801  0.761  0.743  0.726  0.713
+40            0.852  0.827  0.817  0.813  0.811      0.796  0.756  0.733  0.723  0.712
+all           0.806  0.778  0.754  0.742  0.733      0.722  0.648  0.605  0.570  0.546
+== B5 US k=8
+Empty DataFrame
+Columns: []
+Index: []
+== noise floor
+  city                            pair  metres  hours  rmsd_K  mean_diff_K  sd_diff_K
+ Basel CH_BSL_034099A8|CH_BSL_034099B9     8.7    368    0.66        -0.28       0.60
+ Basel  CH_BSL_034003A0|CH_BSL_3400397    26.3    395    0.64        -0.59       0.25
+ Basel CH_BSL_03409FFC|CH_BSL_0340AD73     8.0    380    0.69         0.55       0.41
+ Basel CH_BSL_03409FFC|CH_BSL_0340AD9F    17.0    380    0.93         0.84       0.39
+ Basel CH_BSL_0340AD73|CH_BSL_0340AD9F     9.0    431    0.38         0.30       0.23
+ Basel   CH_BSL_3400170|CH_BSL_3400188     0.0    190    0.25        -0.19       0.17
+Zurich         CHE-ZRH-124|CHE-ZRH-123     0.0    410    0.89        -0.51       0.73
+Zurich         CHE-ZRH-165|CHE-ZRH-164     0.0    434    0.29         0.18       0.22
+Zurich         CHE-ZRH-178|CHE-ZRH-179     0.0    315    0.36        -0.18       0.31
+Zurich         CHE-ZRH-275|CHE-ZRH-277     0.0    411    0.76         0.42       0.63
+Zurich         CHE-ZRH-275|CHE-ZRH-274     0.0    430    0.39        -0.02       0.39
+Zurich         CHE-ZRH-275|CHE-ZRH-276     0.0    434    2.11        -1.92       0.87
+Zurich         CHE-ZRH-277|CHE-ZRH-274     0.0    408    0.98        -0.45       0.87
+Zurich         CHE-ZRH-277|CHE-ZRH-276     0.0    411    2.70        -2.31       1.40
+Zurich         CHE-ZRH-274|CHE-ZRH-276     0.0    430    2.02        -1.90       0.69
+Zurich         CHE-ZRH-267|CHE-ZRH-268     0.0    434    1.03         0.62       0.82
+Zurich         CHE-ZRH-269|CHE-ZRH-270     0.0     42    1.93        -1.82       0.63
+Zurich         CHE-ZRH-271|CHE-ZRH-272     0.0    434    0.41         0.09       0.40
+== C1 variance
+Amsterdam {'city': 'Amsterdam', 'hours_used': 428, 'hours_test': 434, 'static_pattern_share': 0.507}
+Basel {'city': 'Basel', 'hours_used': 434, 'hours_test': 434, 'static_pattern_share': 0.782}
+Bern {'city': 'Bern', 'hours_used': 434, 'hours_test': 434, 'static_pattern_share': 0.678}
+Biel {'city': 'Biel', 'hours_used': 434, 'hours_test': 434, 'static_pattern_share': 0.656}
+Birmingham {'city': 'Birmingham', 'hours_used': 434, 'hours_test': 434, 'static_pattern_share': 0.433}
+Freiburg {'city': 'Freiburg', 'hours_used': 424, 'hours_test': 434, 'static_pattern_share': 0.631}
+NoviSad {'city': 'NoviSad', 'hours_used': 434, 'hours_test': 434, 'static_pattern_share': 0.663}
+Turku {'city': 'Turku', 'hours_used': 434, 'hours_test': 434, 'static_pattern_share': 0.481}
+Zurich {'city': 'Zurich', 'hours_used': 434, 'hours_test': 434, 'static_pattern_share': 0.601}
+Madison {'city': 'Madison', 'hours_used': 434, 'hours_test': 434, 'static_pattern_share': 0.632}
+TwinCities {'city': 'TwinCities', 'hours_used': 434, 'hours_test': 434, 'static_pattern_share': 0.514}
+== replication
+      city                                                 headline    holds_at_k  n_k_holding  replicates             k2             k4             k8            k16
+   Madison                            H1 campaign beats free design [2, 4, 8, 16]            4        True 0.924 vs 1.599 0.780 vs 0.863 0.691 vs 0.726 0.627 vs 0.680
+   Madison            H2 calibration pays at realistic logger error [2, 4, 8, 16]            4        True 0.955 vs 1.116 0.823 vs 0.935 0.729 vs 0.806 0.669 vs 0.726
+   Madison H3 pattern_spread beats random siting (map-based, fused)    [2, 8, 16]            3        True 0.961 vs 1.872 0.863 vs 0.828 0.726 vs 0.738 0.680 vs 0.698
+   Madison     H4 all sites x 7 nights beats 20 loggers x 30 nights [2, 4, 8, 16]            4        True 0.924 vs 1.111 0.780 vs 1.024 0.691 vs 0.904 0.627 vs 0.830
+TwinCities                            H1 campaign beats free design [2, 4, 8, 16]            4        True 0.946 vs 1.350 0.813 vs 1.038 0.737 vs 0.901 0.679 vs 0.879
+TwinCities            H2 calibration pays at realistic logger error [2, 4, 8, 16]            4        True 0.962 vs 1.069 0.854 vs 0.954 0.780 vs 0.866 0.721 vs 0.795
+TwinCities H3 pattern_spread beats random siting (map-based, fused)     [2, 4, 8]            3        True 1.289 vs 6.671 1.038 vs 1.084 0.901 vs 0.935 0.879 vs 0.855
+TwinCities     H4 all sites x 7 nights beats 20 loggers x 30 nights [2, 4, 8, 16]            4        True 0.946 vs 1.047 0.813 vs 0.963 0.737 vs 0.904 0.679 vs 0.840
+== bootstrap excludes zero counts
+             better          worse         
+k                2  4  8  16    2  4  8  16
+contrast grp                               
+P1       EU       3  6  5  3     3  3  2  3
+         US       0  2  2  1     2  0  0  0
+P2       EU       0  1  0  1     9  8  8  8
+         US       0  0  0  0     2  2  2  2
+P3       EU       9  8  8  7     0  1  1  1
+         US       2  2  2  2     0  0  0  0
+P4       EU       2  6  5  4     6  3  2  1
+         US       0  2  2  2     2  0  0  0
+== bootstrap P2/P3 ranges EU
+P2       min    max
+k               
+2   0.170  0.568
+4  -0.060  0.930
+8   0.057  0.858
+16 -0.052  0.426
+P3       min    max
+k               
+2  -0.270 -0.057
+4  -0.256  0.082
+8  -0.230  0.093
+16 -0.211  0.101
+== source sensitivity
+                       mean    min    max  size
+source                                         
+landsat_day_prior     0.014 -0.233  0.455   120
+modis_night_prior    -0.003 -0.356  0.249   132
+modis_night_produced -0.013 -0.300  0.261   132
+modis_night_strict    0.014 -0.334  0.522   132
+abs mean diff overall 0.061 share |d|<0.1 0.802
+== external descriptive keys ['Madison', 'TwinCities']
+audit_Madison.json {'city': 'Madison', 'settings': 'v13 gate G3 and settings v6 summer design (availability only, no temperatures analysed)', 'made': '2026-12-18T13:23:59', 'package': 'EDI knb-lter-ntl.324.26, doi:10.6073/pasta/c081cf30530984ef2a96c3202655ab9f', 'licence': 'CC BY 4.0 (EML intellectualRights of knb-lter-ntl.324.26)', 'stations_with_data': 151, 'dropped_colocated': 0, 'test_year': 2018, 'n_candidates': 146, 'candidate_coordinate_decimals_min': 5, 'passes_G3': True}
+audit_TwinCities.json {'city': 'TwinCities', 'settings': 'v13 gate G3 and settings v6 summer design (availability only, no temperatures analysed)', 'made': '2026-12-18T14:29:44', 'package': 'DRUM doi:10.13020/r4pc-4x10 (Smoliak et al. 2024), Instrument.zip, HOBO Level2', 'licence': 'CC BY-NC-ND 3.0 US (DRUM README): analysis and publication of derived results with citation; no altered data redistributed', 'stations_with_data': 194, 'dropped_colocated': 20, 'test_year': 2013, 'n_candidates': 135, 'candidate_coordinate_decimals_min': 4, 'passes_G3': True}
