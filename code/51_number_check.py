@@ -35,7 +35,13 @@ chk('abs: P2 counts', '0,1,0,1 free better', ','.join(str(int(P((P12, 'P2'), k, 
 chk('abs: P2 median ratio %', '34-63', f"{pct(100 * (min(P12[P12.contrast == 'P2'].median_ratio) - 1))}-{pct(100 * (max(P12[P12.contrast == 'P2'].median_ratio) - 1))}")
 chk('abs: P3 lower %', '17-20', f"{pct(100 * (1 - max(P3.median_ratio)))}-{pct(100 * (1 - min(P3.median_ratio)))}")
 B5 = ST('B5'); B5['loggers'] = B5.loggers.astype(str); b8 = B5[(B5.k == 8) & B5.city.isin(EU)].groupby(['loggers', 'nights'])[['site_choice', 'calibrated']].mean()
-chk('abs/4.5: all x7 vs 20x30, 40x30', '0.60 vs 0.71, 0.71', f"{r2(b8.loc[('all', 7), 'calibrated'])} vs {r2(b8.loc[('20', 30), 'calibrated'])}, {r2(b8.loc[('40', 30), 'calibrated'])}")
+# 23 Dec 2026: 40-logger runs exist only in the four cities with >= 40 candidates, so the 40x30 comparison uses those four cities only
+FOUR = sorted(B5[(B5.k == 8) & (B5.loggers == '40')].city.unique()); b8f = B5[(B5.k == 8) & B5.city.isin(FOUR)].groupby(['loggers', 'nights'])[['site_choice', 'calibrated']].mean()
+chk('4.5: 40-logger cities', 'Basel,Bern,Turku,Zurich', ','.join(FOUR))
+chk('abs/4.5: nine cities, all x7 vs 20x30', '0.60 vs 0.71', f"{r2(b8.loc[('all', 7), 'calibrated'])} vs {r2(b8.loc[('20', 30), 'calibrated'])}")
+chk('4.5: four cities, all x7 vs 40x30', '0.59 vs 0.71', f"{r2(b8f.loc[('all', 7), 'calibrated'])} vs {r2(b8f.loc[('40', 30), 'calibrated'])}")
+chk('4.5: cities where all x7 uses fewer logger-nights than 20x30; than 40x30', '7; 3', f"{sum(7 * N[c] < 600 for c in EU)}; {sum(7 * N[c] < 1200 for c in FOUR)}")
+chk('4.5: 1 to 30 nights, 10 loggers; all candidates (nine cities)', '0.84-0.81; 0.72-0.55', f"{r2(b8.loc[('10', 1), 'calibrated'])}-{r2(b8.loc[('10', 30), 'calibrated'])}; {r2(b8.loc[('all', 1), 'calibrated'])}-{r2(b8.loc[('all', 30), 'calibrated'])}")
 chk('abs: P4 free better k8 (of 9)', '7', f"{int(P(P4, 8, 'n_better'))}")
 rep = pd.read_csv(f'{R}/external/replication.csv'); chk('abs: replicates', 'all True', 'all True' if rep.replicates.all() else 'not all')
 # ======================= 2 Data
@@ -321,7 +327,10 @@ chk('4.4: lag-2 retained Basel; Turku', '74-80; 117-130', f"{rng(dv2[dv2.city ==
 chk('4.4: only Madison has lags > 2', 'True', str(set(DV[DV.lag > 2].city) == {'Madison'}))
 chk('4.4: Madison per-lag retained lags 1-6', '71-123', rng(md.retained_pct, pct))
 chk('4.4: mean transfer gain > 0 every row', 'True', str(bool((DV.G_transfer_mean > 0).all())))
-chk('4.4: positive campaign transfers; exceptions in Madison', '663 of 672; True', f"{int(DV.transfer_positive_campaigns.sum())} of {int(DV.campaigns.sum())}; {bool((DV[DV.city != 'Madison'].transfer_positive_campaigns == DV[DV.city != 'Madison'].campaigns).all())}")
+# 23 Dec 2026: count the main (per-lag) analysis only; the Madison fixed-candidate rows reuse the same campaigns and are reported separately (Table S18)
+DVp = DV[DV.universe == 'per lag']; DVf = DV[DV.universe != 'per lag']
+chk('4.4: positive campaign transfers, main analysis; exceptions; all in Madison', '476 of 480; 4; True', f"{int(DVp.transfer_positive_campaigns.sum())} of {int(DVp.campaigns.sum())}; {int(DVp.campaigns.sum() - DVp.transfer_positive_campaigns.sum())}; {bool((DVp[DVp.city != 'Madison'].transfer_positive_campaigns == DVp[DVp.city != 'Madison'].campaigns).all())}")
+chk('S18: Madison fixed-candidate check', '187 of 192; Madison', f"{int(DVf.transfer_positive_campaigns.sum())} of {int(DVf.campaigns.sum())}; {','.join(sorted(DVf.city.unique()))}")
 QH1 = pd.read_csv(f'{R}/qr_modal/qrm_hyperparameters.csv') if os.path.exists(f'{R}/qr_modal/qrm_hyperparameters.csv') else None
 Q2 = pd.read_csv(f'{R}/qr_modal2/q2_summary.csv'); Q2H = pd.read_csv(f'{R}/qr_modal2/q2_hyperparameters.csv')
 qw = Q2[(Q2.group == 'Europe') & (Q2.placement == 'QR (native POD)')]

@@ -85,5 +85,7 @@ python3 code/49_numbers_sheet.py
 python3 code/50_supplement_tables.py
 python3 code/59_supplement_addendum8.py
 python3 code/63_supplement_addendum9.py
+python3 code/66_fig6_city_subsets.py                      # Fig. 6 with every line over the same cities (replaces the Fig. 6 of 47)
+python3 code/67_tabS7_city_subsets.py                     # Table S7 split the same way (replaces the S7 of 50)
 python3 code/51_number_check.py                           # must end with '0 mismatches'
 echo "ALL DONE"

@@ -4,7 +4,11 @@ OK  abs: P1 not better                 claim [5,6,6,5 better]  data [5,6,6,5 bet
 OK  abs: P2 counts                     claim [0,1,0,1 free better]  data [0,1,0,1 free better]
 OK  abs: P2 median ratio %             claim [34-63]  data [34-63]
 OK  abs: P3 lower %                    claim [17-20]  data [17-20]
-OK  abs/4.5: all x7 vs 20x30, 40x30    claim [0.60 vs 0.71, 0.71]  data [0.60 vs 0.71, 0.71]
+OK  4.5: 40-logger cities              claim [Basel,Bern,Turku,Zurich]  data [Basel,Bern,Turku,Zurich]
+OK  abs/4.5: nine cities, all x7 vs 20x30 claim [0.60 vs 0.71]  data [0.60 vs 0.71]
+OK  4.5: four cities, all x7 vs 40x30  claim [0.59 vs 0.71]  data [0.59 vs 0.71]
+OK  4.5: cities where all x7 uses fewer logger-nights than 20x30; than 40x30 claim [7; 3]  data [7; 3]
+OK  4.5: 1 to 30 nights, 10 loggers; all candidates (nine cities) claim [0.84-0.81; 0.72-0.55]  data [0.84-0.81; 0.72-0.55]
 OK  abs: P4 free better k8 (of 9)      claim [7]  data [7]
 OK  abs: replicates                    claim [all True]  data [all True]
 OK  2.1: flagged <1% networks          claim [10]  data [10]
@@ -201,12 +205,13 @@ OK  4.4: lag-2 retained Basel; Turku   claim [74-80; 117-130]  data [74-80; 117-
 OK  4.4: only Madison has lags > 2     claim [True]  data [True]
 OK  4.4: Madison per-lag retained lags 1-6 claim [71-123]  data [71-123]
 OK  4.4: mean transfer gain > 0 every row claim [True]  data [True]
-OK  4.4: positive campaign transfers; exceptions in Madison claim [663 of 672; True]  data [663 of 672; True]
+OK  4.4: positive campaign transfers, main analysis; exceptions; all in Madison claim [476 of 480; 4; True]  data [476 of 480; 4; True]
+OK  S18: Madison fixed-candidate check claim [187 of 192; Madison]  data [187 of 192; Madison]
 OK  4.3: QR worse than random, wide; rank k-1 claim [6-8; 7-9]  data [6-8; 7-9]
 OK  4.3/S19: largest lambda share, wide grid (max %) claim [1.1]  data [1.1]
 OK  4.3: largest lambda share, addendum 8 grid (min-max %) claim [33-85]  data [33-85]
 OK  4.9/S20: proper flagged 0, leaky flagged 100 claim [True]  data [True]
 OK  4.9/S20: cold start all passed, leaky detected (9 cities x 3) claim [True; 27]  data [True; 27]
 
-0 mismatches of 192 checks
+0 mismatches of 197 checks
 

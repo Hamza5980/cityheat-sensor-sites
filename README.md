@@ -3,11 +3,24 @@
 This package reproduces every number, table and figure of the manuscript
 
 > **A pre-specified, leakage-tested protocol for evaluating urban air-temperature sensor siting, applied in eleven cities**<br>
-> Hamza Chaudhary, Mohsin Ghaffar Ghouri and Ali Abdullah. Submitted to *Building and Environment*.
+> Hamza Chaudhary, Mohsin Ghaffar Ghouri and Ali Abdullah. Manuscript under review.
 
 It is prepared for an independent reproduction: start from the raw public data, run the scripts in order, and
 compare your outputs with the reference tables in `expected/`. No temperature data and no station coordinates are
 included (see `DATA_ACCESS.md` for why and how to obtain them).
+
+## Changes in version 1.0.1 (23 December 2026)
+
+Reporting corrections only; no setting, analysis or result table changed.
+
+- Fig. 6 and Supplementary Table S7 now average the same cities in every line and row: (a) the nine European
+  cities with 10 or 20 loggers or all candidates, and (b) the four cities with at least 40 candidates (Basel, Bern,
+  Turku, Zurich), the only ones with 40-logger campaigns. New scripts `code/66_fig6_city_subsets.py` and
+  `code/67_tabS7_city_subsets.py`, run by `RUN_V13.sh` after `47_figures_v13.py` and `50_supplement_tables.py`.
+- The Table S18 note (`code/59_supplement_addendum8.py`) separates the main analysis (476 of 480 campaign transfers
+  lowered the error) from the Madison fixed-candidate check (187 of 192), which reuses the same campaigns.
+- `code/51_number_check.py` follows the revised manuscript (197 checks); `expected/figures/fig6_loggers_nights.pdf`
+  and `expected/paper/number_check.txt` are updated to match.
 
 ## What the study does
 
