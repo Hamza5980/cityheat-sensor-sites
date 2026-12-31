@@ -1,0 +1,9 @@
+{
+ "version": "v13 addendum 11",
+ "written_utc": "2026-12-31T16:26:48",
+ "status": "POST HOC RECORD, not a prior specification. Written on 31 Dec 2026 after an outside reviewer computed the summaries below from our saved addendum 10 outputs and reported their values to the authors; the authors had checked them against those outputs before writing this file. They are reported in the manuscript as post hoc and change no earlier analysis or result.",
+ "H1_climate_zone_strata_calibrated": "from results/v13/addendum10/E1_<City>.csv (errors pre-specified in addendum 10 E1, 'IDW plus offsets reported as errors only'): per city and k = 2, 4, 8, 16, climate-zone strata with IDW plus 7-night campaign offsets (Z_offsets) against the 7-night campaign design (the Z3 comparator, same reconstruction); count of cities with the lower error; no test",
+ "H2_wind_leave_one_out": "from results/v13/addendum10/E4_weather.csv: Spearman correlation of offset_gain_k8 and of static_share with wind_test over the eleven cities leaving out one city at a time (range) and without Birmingham; no test",
+ "also_reported": "sensors needed at t = 0.1 and 0.3 against the calibrated network (addendum 10 E2, pre-specified; only t = 0.2 had been printed) and the climate-zone errors with offsets: these are addendum 10 outputs, not post hoc",
+ "code": "code/70_addendum11.py; outputs results/v13/addendum11/"
+}
