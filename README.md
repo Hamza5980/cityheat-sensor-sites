@@ -20,7 +20,7 @@ New analyses of settings addendum 10, written before they were run; nothing earl
   and `code/51_number_check.py` follows the revised manuscript. Reference outputs are in `expected/addendum10/`
   (city, design or sensor-type level; the chosen station identifiers and the Zurich pair table stay out).
 - `config/settings_v13_addendum11_2026-12-31.json` (16:26 UTC) is a post hoc record, not a prior specification: two summaries of the
-  addendum 10 outputs first computed by an outside reviewer (climate-zone strata against campaign sites under the same calibration;
+  addendum 10 outputs first computed in an outside pre-submission check (climate-zone strata against campaign sites under the same calibration;
   the wind correlations leaving out one city at a time). `code/70_addendum11.py` writes them to `results/v13/addendum11/`
   (reference copies in `expected/addendum11/`); Supplementary Table S26 and the 10% and 30% tolerances of Table S23 are added.
   `code/51_number_check.py` now has 221 checks.
@@ -72,10 +72,10 @@ cd config && sha256sum -c SHA256SUMS_settings.txt
 | addendum audit (7) | 19 Dec, 15:46 | nested source selection (fixes an indirect held-out-city leak); exploratory diagnostics |
 | addendum8 (8) | 19 Dec, 16:37 | retrospective checks: leakage tests, QR with modal reconstruction, historical maps, equal logger-night budgets, calibration durability |
 | addendum9 (9) | 19 Dec, 17:27 | final sensitivity checks: wider penalty grid and rank limit for the modal reconstruction, leakage tests with site-specific, time-varying perturbations and leaky variants, intervals for calibration durability |
-| addendum10 (10) | 31 Dec, 15:45 | outside-review analyses: climate-zone strata, calibrated full-network benchmark, contrasts without Zurich and Turku, sensor-type and weather diagnostics |
+| addendum10 (10) | 31 Dec, 15:45 | analyses requested in pre-submission checks: climate-zone strata, calibrated full-network benchmark, contrasts without Zurich and Turku, sensor-type and weather diagnostics |
 | addendum11 (11) | 31 Dec, 16:26 | post hoc record: climate-zone strata vs campaign sites under the same calibration; wind correlations leaving out one city |
 
-Addenda 7 to 11 were written after the main results (addendum 11 records post hoc summaries, labelled as such); their analyses are labelled as corrections, exploratory or
+Addenda 7 to 11 were written after the main results (addendum 11 records post hoc summaries, labelled as such; in addenda 10 and 11, "outside review" and "outside reviewer" mean pre-submission checks of the manuscript and outputs, not journal peer review); their analyses are labelled as corrections, exploratory or
 retrospective in the manuscript, and all of their results are reported.
 
 ## Installation

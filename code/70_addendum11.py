@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """70_addendum11.py - settings v13 addendum 11 (config/settings_v13_addendum11_2026-12-31.json): a POST HOC record of two
-summaries of the saved addendum 10 outputs, first computed by an outside reviewer. No new run of any design.
+summaries of the saved addendum 10 outputs, first computed in an outside pre-submission check (not journal peer review). No new run of any design.
 H1  climate-zone strata with IDW plus 7-night offsets against the 7-night campaign design (same reconstruction), per city and k
 H2  Spearman of offset gain at k = 8 and of static share with test-period wind, leaving out one city at a time and without Birmingham
 Output: results/v13/addendum11/H1_lcz_calibrated.csv, H1_summary.csv, H2_wind_loo.csv

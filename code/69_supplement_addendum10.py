@@ -126,9 +126,9 @@ L = [r'\begin{table}[!htbp]', r'\caption{Climate-zone strata and campaign-chosen
 for c in EU + US:
     if c == 'Madison': L.append(r'\midrule')
     h = H[H.city == c].set_index('k')
-    L.append(nm(c) + ' & ' + ' & '.join(f'{h.lcz_offsets[k]:.2f} / {h.campaign_design[k]:.2f}' if k in h.index else '--' for k in (2, 4, 8, 16)) + r' \\')
+    L.append(nm(c) + ' & ' + ' & '.join(f'{h.lcz_offsets[k]:.3f} / {h.campaign_design[k]:.3f}' if k in h.index else '--' for k in (2, 4, 8, 16)) + r' \\')
 L.append(r'\midrule')
 for g, lab, n in (('Europe', 'Europe: campaign sites better', 9), ('US', 'US: campaign sites better', 2)):
     L.append(lab + ' & ' + ' & '.join(f"{int(HS[(HS.group == g) & (HS.k == k)].campaign_better.iloc[0])} of {n}" for k in (2, 4, 8, 16)) + r' \\')
-L += [r'\bottomrule', r'\end{tabular}', '', r'\smallskip\parbox{\textwidth}{\footnotesize Both designs use the same reconstruction (IDW plus offsets from the same 7-night campaigns, mean over the eight), so the comparison isolates the choice of sites. The campaign design chooses its sites by greedy selection on the same campaign. Descriptive; no test.}', r'\end{table}', '']
+L += [r'\bottomrule', r'\end{tabular}', '', r'\smallskip\parbox{\textwidth}{\footnotesize Both designs use the same reconstruction (IDW plus offsets from the same 7-night campaigns, mean over the eight), so the comparison isolates the choice of sites. The campaign design chooses its sites by greedy selection on the same campaign. Counts use unrounded errors. Descriptive; no test.}', r'\end{table}', '']
 write('tab_S26.tex', '\n'.join(L))
