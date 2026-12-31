@@ -1,0 +1,48 @@
+{
+ "version": "v13 addendum 10",
+ "written_utc": "2026-12-31T15:45:14",
+ "status": "written on 31 Dec 2026, after an outside pre-submission review asked for these analyses and before any of them was run; reported in full whatever their direction. Nothing here changes the candidates, the designs, the primary contrasts P1-P4, the headline results H1-H4 or any earlier result.",
+ "disclosure": "the climate-zone strata rule (cityheat.rule_lcz_strata, settings v4) and a Zurich split by sensor type (CITYHEAT_SENSOR, settings v6) were run in the earlier stage of the study (results/multicity*, November 2026 manuscript), scored with plain IDW, so those earlier results are known to the authors. E1 applies the rule unchanged within the settings v13 designs; E4 does not repeat the earlier campaign-by-sensor-type runs.",
+ "E1_climate_zone_strata": {
+  "rule": "cityheat.rule_lcz_strata unchanged: k sites shared across the candidates' local climate zones (lcz_class of the map-feature tables, Global LCZ map v3 at the site) in proportion to the number of candidates in each zone, largest-remainder rounding; inside a zone the most central site first, then the site farthest from those already chosen. No temperature reading enters the choice.",
+  "cities": "the nine European test cities, Madison and the Twin Cities",
+  "k": "2, 4, 8, 16 (k <= N - 2)",
+  "reconstructions": "plain IDW; IDW plus 7-night campaign offsets (mean over the eight campaigns, as A1); map-based (v13lib.pattern_resid) with the free-design source of the city at that k (Europe: results/v13/stats/P1_choices.csv; US: landsat_day at k = 2, fused at k >= 4)",
+  "contrasts": {
+   "Z1": "climate-zone strata with plain IDW minus random sites with plain IDW (the 200 draws of 45_bootstrap_primary.py)",
+   "Z2": "climate-zone strata with map-based mapping minus the free-map design (same source, pattern_spread sites, map-based)",
+   "Z3": "climate-zone strata with map-based mapping minus the 7-night campaign design (greedy IDW sites plus own offsets, eight campaigns)"
+  },
+  "statistics": "per city and k: the error of each design and a day-block bootstrap 95% interval of the difference (settings v2: 1000 resamples of test nights, seed 20261112, as 45_bootstrap_primary.py); over the nine European cities: counts, two-sided sign test and Wilcoxon signed-rank test, unadjusted and reported descriptively; US cities per city; IDW plus offsets reported as errors only",
+  "outputs": "results/v13/addendum10/E1_<City>.csv, E1_summary.csv"
+ },
+ "E2_calibrated_full_network": {
+  "benchmark": "E_full_cal: every candidate predicted from all other candidates by IDW plus offsets learned from each 7-night campaign with the same full network (cityheat.offsets of the campaign IDW residuals), scored over the test period, mean over the eight campaigns",
+  "uses": "sensors needed: the smallest k from 2 to kmax whose error is at most (1 + t) times the benchmark, t = 0.1, 0.2, 0.3, for the curves of results/v13/stats/C5_sensors_<City>.json unchanged (random, campaign7_idw, campaign7_offsets, free_fused_mapbased); reported next to the existing benchmark E_full (plain IDW), which stays in the paper",
+  "cities": "all eleven",
+  "outputs": "results/v13/addendum10/E2_<City>.json, E2_summary.csv"
+ },
+ "E3_without_zurich_turku": {
+  "what": "P1, P2, P3 and P4 recounted over the seven European cities other than Zurich and Turku, from results/v13/stats/bootstrap_all.csv unchanged; P4 at k = 16 over those of the seven with all five blocks feasible",
+  "statistics": "counts, two-sided sign test and Wilcoxon signed-rank test, unadjusted; with seven cities seven wins give p = 0.016",
+  "reason": "in Zurich no free source agreed with the pattern, and Turku's coordinates are rounded to about 100 m",
+  "outputs": "results/v13/addendum10/E3_summary.csv"
+ },
+ "E4_physical_diagnostics": {
+  "zurich": {
+   "a": "the twelve Zurich pairs of results/v13/logger/noise_floor.csv: sensor type of each member (data/interim/measurement_metadata_all.csv); night RMSD and absolute mean difference of same-type and mixed-type pairs (medians and ranges)",
+   "b": "test-period static pattern of the Zurich candidates by sensor type: number, mean and median per type; difference of means; two-sided Mann-Whitney U test",
+   "c": "Spearman correlation of each free source of results/v13/patterns/patterns_Zurich.csv with the test-period pattern: over all candidates; within each sensor type; and over all candidates after the mean pattern of each type is removed",
+   "note": "the test-period pattern is used for diagnosis only, as in C1; nothing enters any choice"
+  },
+  "weather": {
+   "a": "for each of the eleven cities: medians of the ERA5 night means of 10 m wind and total cloud (data/weather, as 41_explanation.py) over the campaign window and over the test period, and the change from campaign window to test period",
+   "b": "over the eleven cities: Spearman correlation of the static share (results/v13/explanation/c1_variance_<City>.json) and of the offset gain of the 7-night campaign design at k = 8 (1 - campaign7_offsets / campaign7_idw, results/v13/stats/C5_sensors_<City>.json) with test-period median cloud, median wind, and the change of each",
+   "c": "Birmingham's rank among the eleven cities on each measure",
+   "note": "descriptive; n = 11; unadjusted"
+  },
+  "outputs": "results/v13/addendum10/E4_zurich.json, E4_weather.csv, E4_weather_corr.csv"
+ },
+ "not_run": "a free-map baseline with residual interpolation (regression-kriging-like) and offsets scaled by the nightly amplitude: each changes the mapping method of every design, so both are left to a revision",
+ "code": "code/68_addendum10.py"
+}
