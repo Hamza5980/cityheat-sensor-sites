@@ -378,6 +378,22 @@ E3 = pd.read_csv(f'{A10}/E3_summary.csv'); e7 = lambda con: E3[(E3.set == 'seven
 chk('4.9: without Zurich/Turku, free beat random; min sign p; Wilcoxon k=8', '4, 6, 6, 5; 0.125; 0.047', f"{', '.join(str(int(v)) for v in e7('P1').n_better)}; {r3(e7('P1').p_sign.min())}; {r3(e7('P1').set_index('k').p_wilcoxon[8])}")
 chk('4.9: without Zurich/Turku, campaign beat free; calibration paid', '7, 6, 7, 6; 7, 6, 6, 6', f"{', '.join(str(int(v)) for v in e7('P2').n_worse)}; {', '.join(str(int(v)) for v in e7('P3').n_better)}")
 chk('4.9/5.4: without Zurich/Turku, P4 free beat campaign; k=16 cities; p at k=8', '2, 6, 7, 4; 4; 0.016', f"{', '.join(str(int(v)) for v in e7('P4').n_better)}; {int(e7('P4').set_index('k').n_cities[16])}; {r3(e7('P4').set_index('k').p_sign[8])}")
+# 31 Dec 2026: settings addendum 11 (post hoc record) and the remaining addendum 10 outputs
+A11 = f'{R}/addendum11'
+H1 = pd.read_csv(f'{A11}/H1_summary.csv'); h1 = lambda g: H1[H1.group == g].sort_values('k')
+chk('4.2: same offsets, campaign sites beat climate-zone strata, Europe; US; Europe median ratio range', '7, 8, 8, 9; 2, 2, 2, 2; 1.07-1.11',
+    f"{', '.join(str(int(v)) for v in h1('Europe').campaign_better)}; {', '.join(str(int(v)) for v in h1('US').campaign_better)}; {rng(h1('Europe').median_ratio_lcz_to_campaign)}")
+H2 = pd.read_csv(f'{A11}/H2_wind_loo.csv')
+def loo(y):
+    r = H2[(H2.y == y) & (H2.left_out != 'none')]; return f"{r2(r[r.left_out == 'Birmingham'].spearman.iloc[0])}; {r2(r.spearman.min())} to {r2(r.spearman.max())}"
+chk('4.5: offset gain vs wind, without Birmingham; leave-one-out range', '-0.78; -0.93 to -0.78', loo('offset_gain_k8'))
+chk('4.5: static share vs wind, without Birmingham; leave-one-out range', '-0.64; -0.83 to -0.64', loo('static_share'))
+T2c = pd.read_csv(f'{A10}/E2_summary.csv'); tc = {t: T2c[T2c.tol == t].cal_k_campaign7_offsets for t in (0.1, 0.2, 0.3)}
+chk('4.8/S23: campaign+offsets vs calibrated network, medians at 10/20/30%; ranges', '9, 4, 3; 2-17, 2-9, 2-5',
+    f"{', '.join(f'{tc[t].median():.0f}' for t in (0.1, 0.2, 0.3))}; {', '.join(f'{tc[t].min():.0f}-{tc[t].max():.0f}' for t in (0.1, 0.2, 0.3))}")
+chk('4.9: without Zurich/Turku, campaign beat free in comparisons', '26 of 28', f"{int(e7('P2').n_worse.sum())} of {int(e7('P2').n_cities.sum())}")
+pp = ST('P1_P2'); pp2 = pp[pp.contrast == 'P2'].set_index('k')
+chk('abs/CL: P2 sign test p at 2 and 8; at 4 and 16 (nine cities)', '0.004; 0.039', f"{r3(max(pp2.p_sign[2], pp2.p_sign[8]))}; {r3(max(pp2.p_sign[4], pp2.p_sign[16]))}")
 os.makedirs(f'{R}/paper', exist_ok=True)
 open(f'{R}/paper/number_check.txt', 'w').write('\n'.join(OUT) + f'\n\n{len(BAD)} mismatches of {sum(1 for o in OUT if o.startswith(("OK", "XX")))} checks\n' + '\n'.join(BAD) + '\n')
 print('\n'.join(BAD) if BAD else 'no mismatches'); print(len(BAD), 'mismatches of', sum(1 for o in OUT if o.startswith(('OK', 'XX'))), 'checks')

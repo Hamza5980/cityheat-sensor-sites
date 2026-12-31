@@ -22,7 +22,7 @@ From the repository root:
 
 ```bash
 # earlier stage (settings v1-v12): README.md, step 2
-bash code/RUN_V13.sh            # settings v13 and addenda 1-10, ends with the number check
+bash code/RUN_V13.sh            # settings v13 and addenda 1-11, ends with the number check
 python3 code/64_verify_reproduction.py            # or add --skip-city Amsterdam, see section 4
 ```
 
@@ -43,8 +43,9 @@ the cache changes nothing but run time. Send back `results/v13/verification_repo
 | Addendum 8 results | `55`-`58` | `expected/qr_modal/`, `historical/`, `equal_budget/`, `durability/dur_city_means.csv` |
 | Addendum 9 results | `60`, `61`, `62` | `expected/qr_modal2/`, `leakage2/`, `durability/dur_variability.csv` |
 | Addendum 10 results | `68_addendum10.py` | `expected/addendum10/` |
+| Addendum 11 (post hoc summaries) | `70_addendum11.py` | `expected/addendum11/` |
 | Principal figures | `47_figures_v13.py` | `expected/figures/*.pdf` (compare by eye) |
-| Supplementary tables S2-S25 | `50`, `59`, `63`, `69` | the submitted supplement |
+| Supplementary tables S2-S26 | `50`, `59`, `63`, `69` | the submitted supplement |
 | Every number in the manuscript | `51_number_check.py` | `0 mismatches` |
 
 The leakage checks are pass/fail by construction: every proper method must leave predictions, free maps, site

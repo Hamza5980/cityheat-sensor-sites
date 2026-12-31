@@ -51,6 +51,8 @@ for f in ['nested/P1_choices_nested.csv', 'nested/P1_P2_nested.csv', 'nested/P4_
 for f in (['addendum10/E1_summary.csv', 'addendum10/E2_summary.csv', 'addendum10/E3_summary.csv', 'addendum10/E4_weather.csv', 'addendum10/E4_weather_corr.csv',
            'addendum10/E4_zurich_pairs_summary.csv', 'addendum10/E4_zurich_types.csv', 'addendum10/E4_zurich_agreement.csv'] + [f'addendum10/E1_{c}.csv' for c in EU + US]):
     if os.path.exists(f'{R}/{f}'): put(f'{R}/{f}', f)
+for f in ['addendum11/H1_lcz_calibrated.csv', 'addendum11/H1_summary.csv', 'addendum11/H2_wind_loo.csv']:   # addendum 11 (post hoc)
+    if os.path.exists(f'{R}/{f}'): put(f'{R}/{f}', f)
 
 # 4. Principal figures as built for the manuscript
 for p in sorted(glob.glob('Paper - Building and Environment/figures/fig*.pdf')):

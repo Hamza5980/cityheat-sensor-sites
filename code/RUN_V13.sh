@@ -84,6 +84,7 @@ for c in $ALL; do python3 code/68_addendum10.py E1 $c; python3 code/68_addendum1
 python3 code/68_addendum10.py E3                          # also checks that the nine-city counts reproduce stats/P1_P2.csv
 python3 code/68_addendum10.py E4
 python3 code/68_addendum10.py summary
+python3 code/70_addendum11.py                            # addendum 11: post hoc record of two summaries of the addendum 10 outputs
 
 echo "== H. Figures, tables, numbers"
 python3 code/47_figures_v13.py

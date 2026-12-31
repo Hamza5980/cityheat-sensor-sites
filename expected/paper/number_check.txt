@@ -230,6 +230,12 @@ OK  6: calibrated-network range, all cities; S23 Birmingham calibrated > IDW cla
 OK  4.9: without Zurich/Turku, free beat random; min sign p; Wilcoxon k=8 claim [4, 6, 6, 5; 0.125; 0.047]  data [4, 6, 6, 5; 0.125; 0.047]
 OK  4.9: without Zurich/Turku, campaign beat free; calibration paid claim [7, 6, 7, 6; 7, 6, 6, 6]  data [7, 6, 7, 6; 7, 6, 6, 6]
 OK  4.9/5.4: without Zurich/Turku, P4 free beat campaign; k=16 cities; p at k=8 claim [2, 6, 7, 4; 4; 0.016]  data [2, 6, 7, 4; 4; 0.016]
+OK  4.2: same offsets, campaign sites beat climate-zone strata, Europe; US; Europe median ratio range claim [7, 8, 8, 9; 2, 2, 2, 2; 1.07-1.11]  data [7, 8, 8, 9; 2, 2, 2, 2; 1.07-1.11]
+OK  4.5: offset gain vs wind, without Birmingham; leave-one-out range claim [-0.78; -0.93 to -0.78]  data [-0.78; -0.93 to -0.78]
+OK  4.5: static share vs wind, without Birmingham; leave-one-out range claim [-0.64; -0.83 to -0.64]  data [-0.64; -0.83 to -0.64]
+OK  4.8/S23: campaign+offsets vs calibrated network, medians at 10/20/30%; ranges claim [9, 4, 3; 2-17, 2-9, 2-5]  data [9, 4, 3; 2-17, 2-9, 2-5]
+OK  4.9: without Zurich/Turku, campaign beat free in comparisons claim [26 of 28]  data [26 of 28]
+OK  abs/CL: P2 sign test p at 2 and 8; at 4 and 16 (nine cities) claim [0.004; 0.039]  data [0.004; 0.039]
 
-0 mismatches of 215 checks
+0 mismatches of 221 checks
 

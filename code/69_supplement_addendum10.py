@@ -44,7 +44,7 @@ for con in ('Z1', 'Z2', 'Z3'):
         r = S1[(S1.set == 'Europe') & (S1.contrast == con) & (S1.k == k)].iloc[0]; row.append(f'{r.median_ratio:.2f}')
 L.append(r'\quad median error ratio & ' + ' & '.join(row) + r' \\')
 L += [r'\bottomrule', r'\end{tabular}', '',
-      r'\smallskip\parbox{\textwidth}{\footnotesize Climate-zone strata: $k$ sites shared across the candidates\textquotesingle{} local climate zones (Global LCZ map v3 at each site) in proportion to the number of candidates in each zone; within a zone, the most central site first, then the site farthest from those already chosen. Z1 uses plain IDW for both designs; Z2 and Z3 map the climate-zone sites with the map-based reconstruction and the free source of the free-map design at that size. The rule was run in an earlier stage of the study with plain IDW and was rerun unchanged here; the sign tests are unadjusted and descriptive.}',
+      r'\smallskip\parbox{\textwidth}{\footnotesize Climate-zone strata: $k$ sites shared across the candidates\textquotesingle{} local climate zones (Global LCZ map v3 at each site) in proportion to the number of candidates in each zone; zones are filled in order of their quota; the first site of all is the most central candidate of the first zone, and every later site is the candidate of its zone farthest from the sites already chosen. Z1 uses plain IDW for both designs; Z2 and Z3 map the climate-zone sites with the map-based reconstruction and the free source of the free-map design at that size. The rule was run in an earlier stage of the study with plain IDW and was rerun unchanged here; the sign tests are unadjusted and descriptive.}',
       r'\end{table}', '']
 write('tab_S21.tex', '\n'.join(L))
 
@@ -66,16 +66,24 @@ L += [r'\bottomrule', r'\end{tabular}', '', r'\smallskip\parbox{\textwidth}{\foo
 write('tab_S22.tex', '\n'.join(L))
 
 # ---------------------------------------------------------------- S23 calibrated full-network benchmark
-L = [r'\begin{table}[!htbp]', r'\caption{Sensors needed to stay within 20\% of the full network\textquotesingle s error, against the full network mapped by plain IDW (main text, Table 2) and against the full network calibrated with the same 7-night campaign (settings addendum 10).}',
+L = [r'\begin{table}[!htbp]', r'\caption{Sensors needed to stay within a tolerance of the full network\textquotesingle s error, against the full network mapped by plain IDW (main text, Table 2) and against the full network calibrated with the same 7-night campaign (settings addendum 10). (a) Both benchmarks at 20\%; (b) the calibrated network at 10\% and 30\%.}',
      r'\label{tab:S23}', r'\centering\footnotesize\setlength{\tabcolsep}{3.5pt}', r'\begin{tabular}{@{}lcc' + 'cccc' * 2 + '@{}}', r'\toprule',
-     r' & \multicolumn{2}{c}{Full network (K)} & \multicolumn{4}{c}{Against plain IDW} & \multicolumn{4}{c}{Against calibrated network} \\', r'\cmidrule(lr){2-3}\cmidrule(lr){4-7}\cmidrule(l){8-11}',
+     r'\multicolumn{11}{@{}l}{(a) At a tolerance of 20\%} \\', r' & \multicolumn{2}{c}{Full network (K)} & \multicolumn{4}{c}{Against plain IDW} & \multicolumn{4}{c}{Against calibrated network} \\', r'\cmidrule(lr){2-3}\cmidrule(lr){4-7}\cmidrule(l){8-11}',
      r'City & IDW & Calibrated & Random & Campaign & \hd{Campaign\\+ offsets} & \hd{Free\\maps} & Random & Campaign & \hd{Campaign\\+ offsets} & \hd{Free\\maps} \\', r'\midrule']
 C = ['random', 'campaign7_idw', 'campaign7_offsets', 'free_fused_mapbased']
 for c in EU + US:
     if c == 'Madison': L.append(r'\midrule')
     r = json.load(open(os.path.join(A, f'E2_{c}.json')))
     L.append(f"{nm(c)} & {r['full_idw']:.2f} & {r['full_cal']:.2f} & " + ' & '.join(kk(r['need_idw'][x]['0.2']) for x in C) + ' & ' + ' & '.join(kk(r['need_cal'][x]['0.2']) for x in C) + r' \\')
-L += [r'\bottomrule', r'\end{tabular}', '', r'\smallskip\parbox{\textwidth}{\footnotesize Calibrated network: every candidate reconstructed from all others by IDW plus the offsets learned with the same full network on each 7-night campaign, mean over the eight campaigns. --: not reached within the networks tested (up to 32 sensors, or $N - 1$). The design curves are those of Table 2. In Birmingham, where early-summer offsets did not carry over, the calibrated network has the higher error.}', r'\end{table}', '']
+L += [r'\midrule', r'\multicolumn{11}{@{}l}{(b) Against the calibrated network at a tolerance of 10\% and 30\%} \\', r' & \multicolumn{2}{c}{} & \multicolumn{4}{c}{10\%} & \multicolumn{4}{c}{30\%} \\', r'\cmidrule(lr){4-7}\cmidrule(l){8-11}', r'City & & & Random & Campaign & \hd{Campaign\\+ offsets} & \hd{Free\\maps} & Random & Campaign & \hd{Campaign\\+ offsets} & \hd{Free\\maps} \\', r'\midrule']
+for c in EU + US:
+    if c == 'Madison': L.append(r'\midrule')
+    r = json.load(open(os.path.join(A, f'E2_{c}.json')))
+    L.append(f"{nm(c)} & & & " + ' & '.join(kk(r['need_cal'][x]['0.1']) for x in C) + ' & ' + ' & '.join(kk(r['need_cal'][x]['0.3']) for x in C) + r' \\')
+T2 = pd.read_csv(os.path.join(A, 'E2_summary.csv'))
+med = {t: T2[T2.tol == t].cal_k_campaign7_offsets for t in (0.1, 0.2, 0.3)}
+L.append(r'\midrule'); L.append(r'\multicolumn{11}{@{}l}{Campaign + offsets, median (range) over the 11 cities: ' + '; '.join(f"{int(100 * t)}\\%: {med[t].median():.0f} ({med[t].min():.0f}--{med[t].max():.0f})" for t in (0.1, 0.2, 0.3)) + r'} \\')
+L += [r'\bottomrule', r'\end{tabular}', '', r'\smallskip\parbox{\textwidth}{\footnotesize (a) At a tolerance of 20\%. Calibrated network: every candidate reconstructed from all others by IDW plus the offsets learned with the same full network on each 7-night campaign, mean over the eight campaigns. --: not reached within the networks tested (up to 32 sensors, or $N - 1$). The design curves are those of Table 2. In Birmingham, where early-summer offsets did not carry over, the calibrated network has the higher error.}', r'\end{table}', '']
 write('tab_S23.tex', '\n'.join(L))
 
 # ---------------------------------------------------------------- S24 Zurich sensor types
@@ -110,3 +118,17 @@ corr = ('Spearman correlation over the 11 cities (unadjusted): static share with
         f"{R[(R.x.isin(['wind_change', 'cloud_change'])) & R.y.isin(['static_share', 'offset_gain_k8'])].spearman.abs().max():.2f}" + '$. ')
 L += [r'\bottomrule', r'\end{tabular}', '', r'\smallskip\parbox{\textwidth}{\footnotesize ' + corr + r'Night: 22:00--05:00 local. Weather from ERA5 through Open-Meteo at the mean of the public station coordinates. Static share: share of the variance of the hourly night anomalies carried by the test-period static pattern. Offset gain: 1 minus the ratio of the 7-night campaign design\textquotesingle s error with and without offsets at 8 sensors. Descriptive; 11 cities.}', r'\end{table}', '']
 write('tab_S25.tex', '\n'.join(L))
+
+# ---------------------------------------------------------------- S26 climate-zone strata with offsets (addendum 10 errors; counts post hoc, addendum 11)
+A11 = os.path.join(ROOT, 'results', 'v13', 'addendum11'); H = pd.read_csv(os.path.join(A11, 'H1_lcz_calibrated.csv')); HS = pd.read_csv(os.path.join(A11, 'H1_summary.csv'))
+L = [r'\begin{table}[!htbp]', r'\caption{Climate-zone strata and campaign-chosen sites under the same calibration: night-time error (K) with IDW plus the 7-night campaign offsets, climate-zone strata / campaign design (settings addendum 10; the counts are a post hoc summary, addendum 11).}',
+     r'\label{tab:S26}', r'\centering\footnotesize', r'\begin{tabular}{@{}lcccc@{}}', r'\toprule', r'City & $k = 2$ & $k = 4$ & $k = 8$ & $k = 16$ \\', r'\midrule']
+for c in EU + US:
+    if c == 'Madison': L.append(r'\midrule')
+    h = H[H.city == c].set_index('k')
+    L.append(nm(c) + ' & ' + ' & '.join(f'{h.lcz_offsets[k]:.2f} / {h.campaign_design[k]:.2f}' if k in h.index else '--' for k in (2, 4, 8, 16)) + r' \\')
+L.append(r'\midrule')
+for g, lab, n in (('Europe', 'Europe: campaign sites better', 9), ('US', 'US: campaign sites better', 2)):
+    L.append(lab + ' & ' + ' & '.join(f"{int(HS[(HS.group == g) & (HS.k == k)].campaign_better.iloc[0])} of {n}" for k in (2, 4, 8, 16)) + r' \\')
+L += [r'\bottomrule', r'\end{tabular}', '', r'\smallskip\parbox{\textwidth}{\footnotesize Both designs use the same reconstruction (IDW plus offsets from the same 7-night campaigns, mean over the eight), so the comparison isolates the choice of sites. The campaign design chooses its sites by greedy selection on the same campaign. Descriptive; no test.}', r'\end{table}', '']
+write('tab_S26.tex', '\n'.join(L))
