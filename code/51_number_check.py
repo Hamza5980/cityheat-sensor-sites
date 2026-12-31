@@ -204,6 +204,12 @@ NB = LDr[LDr.design == 'campaign_greedy_idw'].groupby(['city', 'k']).block.nuniq
 a6 = np.array([LDm[(c, 'map_based', chs[(chs.city == c) & (chs.k == 16)].chosen.iloc[0], 16)] for c in ok6]); b6 = np.array([LDm[(c, 'campaign_greedy_idw', 'campaign_7', 16)] for c in ok6]); d6 = a6 - b6
 chk('4.6/Tab4: P4 k16 six cities', '6: 5/1 0.95 vs 1.05 0.90 0.22 0.094', f"{len(ok6)}: {int((d6 < 0).sum())}/{int((d6 > 0).sum())} {r2(a6.mean())} vs {r2(b6.mean())} {r2(np.median(a6 / b6))} {binomtest(int((d6 < 0).sum()), len(d6)).pvalue:.2f} {_wil(d6).pvalue:.3f}")
 chk('Tab4 note: P4 k16 nine cities; p', '8/1; 0.039', f"{int(P(P4, 16, 'n_better'))}/{int(P(P4, 16, 'n_worse'))}; {P(P4, 16, 'p_sign'):.3f}")
+# 31 Dec 2026: campaign vs free-map design at the candidates (P2) and inside the left-out block (P4), per city and k, Europe and US (exploratory, descriptive)
+_b = ST('bootstrap_all'); _p2 = _b[_b.contrast == 'P2'].set_index(['city', 'k']); _p4 = _b[_b.contrast == 'P4'].set_index(['city', 'k'])
+_keys = [x for x in _p4.index if x in _p2.index]
+_won_all = sum(_p2.loc[x, 'diff'] > 0 for x in _keys); _won_blk = sum(_p4.loc[x, 'diff'] > 0 for x in _keys)
+_dec = sum(_p4.loc[x, 'comparator'] / _p4.loc[x, 'design'] > _p2.loc[x, 'comparator'] / _p2.loc[x, 'design'] for x in _keys)
+chk('abs/4.6: campaign wins at candidates; in block; advantage smaller in block (of n)', '40; 14; 41 (41)', f"{_won_all}; {_won_blk}; {_dec} ({len(_keys)})")
 chk('3.6: cities with <5 blocks at k16', 'Amsterdam,Birmingham,NoviSad', ','.join(c for c in EU if NB.get((c, 16), 0) < 5))
 f3 = ST('F3')
 def f3r(src): g = f3[(f3.source == src) & (f3.comparator == 'random') & (f3.design != 'campaign_greedy_idw')].set_index('k'); return g

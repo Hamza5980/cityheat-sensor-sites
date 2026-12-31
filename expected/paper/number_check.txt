@@ -118,6 +118,7 @@ OK  4.6: P4 counts k2-8 (free better)  claim [3,6,7]  data [3,6,7]
 OK  4.6: P4 k8 means; p; Wilcoxon      claim [0.94 vs 1.06; 0.18; 0.16]  data [0.94 vs 1.06; 0.18; 0.16]
 OK  4.6/Tab4: P4 k16 six cities        claim [6: 5/1 0.95 vs 1.05 0.90 0.22 0.094]  data [6: 5/1 0.95 vs 1.05 0.90 0.22 0.094]
 OK  Tab4 note: P4 k16 nine cities; p   claim [8/1; 0.039]  data [8/1; 0.039]
+OK  abs/4.6: campaign wins at candidates; in block; advantage smaller in block (of n) claim [40; 14; 41 (41)]  data [40; 14; 41 (41)]
 OK  3.6: cities with <5 blocks at k16  claim [Amsterdam,Birmingham,NoviSad]  data [Amsterdam,Birmingham,NoviSad]
 OK  4.6: free_regression vs random     claim [7-9; 0.79-0.85]  data [7-9; 0.79-0.85]
 OK  4.6: fused vs random               claim [7-8; 0.80-0.87]  data [7-8; 0.80-0.87]
@@ -213,5 +214,5 @@ OK  4.3: largest lambda share, addendum 8 grid (min-max %) claim [33-85]  data [
 OK  4.9/S20: proper flagged 0, leaky flagged 100 claim [True]  data [True]
 OK  4.9/S20: cold start all passed, leaky detected (9 cities x 3) claim [True; 27]  data [True; 27]
 
-0 mismatches of 197 checks
+0 mismatches of 198 checks
 
