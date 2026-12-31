@@ -1,0 +1,15 @@
+y,x,n,spearman,p
+static_share,cloud_test,11,-0.4000000000000001,0.22286835013352002
+static_share,wind_test,11,-0.7272727272727273,0.011204967253592057
+static_share,cloud_change,11,0.009090909090909092,0.9788365001441937
+static_share,wind_change,11,0.06363636363636364,0.8525390725425217
+offset_gain_k8,cloud_test,11,-0.09090909090909091,0.7903727377532903
+offset_gain_k8,wind_test,11,-0.8363636363636365,0.0013331850799508562
+offset_gain_k8,cloud_change,11,0.09090909090909091,0.7903727377532903
+offset_gain_k8,wind_change,11,0.3090909090909091,0.3550284397015071
+Birmingham_rank_ascending,static_share,11,1.0,
+Birmingham_rank_ascending,offset_gain_k8,11,1.0,
+Birmingham_rank_ascending,cloud_test,11,11.0,
+Birmingham_rank_ascending,wind_test,11,11.0,
+Birmingham_rank_ascending,cloud_change,11,9.0,
+Birmingham_rank_ascending,wind_change,11,7.0,

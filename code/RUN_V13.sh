@@ -79,6 +79,12 @@ for c in $EU; do python3 code/61_leakage_extended.py cold $c; done
 python3 code/61_leakage_extended.py summary               # every proper method must pass and every leaky variant must fail
 python3 code/62_durability_variability.py                 # must run before 59 (Table S18 reads its output)
 
+echo "== G3a. Analyses of addendum 10 (climate-zone strata, calibrated benchmark, without Zurich and Turku, diagnostics)"
+for c in $ALL; do python3 code/68_addendum10.py E1 $c; python3 code/68_addendum10.py E2 $c; done
+python3 code/68_addendum10.py E3                          # also checks that the nine-city counts reproduce stats/P1_P2.csv
+python3 code/68_addendum10.py E4
+python3 code/68_addendum10.py summary
+
 echo "== H. Figures, tables, numbers"
 python3 code/47_figures_v13.py
 python3 code/49_numbers_sheet.py
@@ -87,5 +93,6 @@ python3 code/59_supplement_addendum8.py
 python3 code/63_supplement_addendum9.py
 python3 code/66_fig6_city_subsets.py                      # Fig. 6 with every line over the same cities (replaces the Fig. 6 of 47)
 python3 code/67_tabS7_city_subsets.py                     # Table S7 split the same way (replaces the S7 of 50)
+python3 code/69_supplement_addendum10.py                  # Tables S21 to S25
 python3 code/51_number_check.py                           # must end with '0 mismatches'
 echo "ALL DONE"

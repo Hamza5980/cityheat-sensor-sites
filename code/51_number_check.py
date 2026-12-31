@@ -347,6 +347,37 @@ if QH1 is not None:
 TS = pd.read_csv(f'{R}/leakage2/target_summary.csv'); CA = pd.read_csv(f'{R}/leakage2/cold_all.csv')
 chk('4.9/S20: proper flagged 0, leaky flagged 100', 'True', str(bool((TS[~TS.leaky_control].flagged_share == 0).all() and (TS[TS.leaky_control].flagged_share == 1).all() and (TS.configurations == 44).all())))
 chk('4.9/S20: cold start all passed, leaky detected (9 cities x 3)', 'True; 27', f"{bool(CA.passed.all() and CA.control_detects.all())}; {len(CA)}")
+# 31 Dec 2026: settings addendum 10 (results/v13/addendum10, code/68_addendum10.py)
+A10 = f'{R}/addendum10'
+Z1 = pd.read_csv(f'{A10}/E1_summary.csv'); ze = lambda con: Z1[(Z1.set == 'Europe') & (Z1.contrast == con)].sort_values('k')
+chk('4.2/abs: climate-zone strata beat random, Europe (k=2..16)', '7, 6, 5, 6', ', '.join(str(int(v)) for v in ze('Z1').n_better))
+chk('4.2: climate-zone strata vs random, median ratios; min sign p', '0.89-0.99; 0.18', f"{rng(ze('Z1').median_ratio)}; {r2(ze('Z1').p_sign.min())}")
+chk('4.2: climate-zone strata beat free-map design (map-based)', '3, 2, 4, 5', ', '.join(str(int(v)) for v in ze('Z2').n_better))
+chk('4.2: campaign beat climate-zone strata; max sign p', '9, 9, 9, 8; 0.039', f"{', '.join(str(int(v)) for v in ze('Z3').n_worse)}; {r3(ze('Z3').p_sign.max())}")
+zu3 = Z1[(Z1.set.isin(['Madison', 'TwinCities'])) & (Z1.contrast == 'Z3')]
+chk('4.2: campaign beat climate-zone strata in both US cities at every size', 'True; 8', f"{bool((zu3.n_worse == 1).all())}; {len(zu3)}")
+ZJ = json.load(open(f'{A10}/E4_zurich.json')); big = [q for q in ZJ['colocated_pairs'] if abs(q['mean_diff_K']) >= 1.5]
+shared = pd.Series([x for q in big for x in q['pair'].split('|')]).value_counts()
+chk('4.4: Zurich pairs >= 1.5 K; of them sharing one station; those pairs all same type', '4; 3; True', f"{len(big)}; {int(shared.iloc[0])}; {all(q['same_type'] for q in big if shared.index[0] in q['pair'])}")
+wt = [v[f'within_{t}']['spearman'] for v in ZJ['agreement'].values() for t in ZJ['types_order']]
+chk('5.2: type mean difference; MW p; type share %; within-type Spearman range', '0.19; 0.18; 1; -0.27-0.29', f"{r2(abs(ZJ['mean_difference_K']))}; {r2(ZJ['mannwhitney_p'])}; {pct(100 * ZJ['type_share_of_pattern_variance'])}; {rng(wt)}")
+WC = pd.read_csv(f'{A10}/E4_weather_corr.csv'); wc = lambda y, x, col='spearman': WC[(WC.y == y) & (WC.x == x)][col].iloc[0]
+chk('4.5/abs: static share, offset gain vs test wind (rho; p)', '-0.73, -0.84; 0.011, 0.001', f"{r2(wc('static_share', 'wind_test'))}, {r2(wc('offset_gain_k8', 'wind_test'))}; {r3(wc('static_share', 'wind_test', 'p'))}, {r3(wc('offset_gain_k8', 'wind_test', 'p'))}")
+chk('4.5: static share, offset gain vs test cloud (rho)', '-0.40, -0.09', f"{r2(wc('static_share', 'cloud_test'))}, {r2(wc('offset_gain_k8', 'cloud_test'))}")
+WW = pd.read_csv(f'{A10}/E4_weather.csv').set_index('city')
+chk('4.5: Birmingham windiest, cloudiest test; smallest static share; only negative offset gain', 'True; True; True; True',
+    f"{WW.wind_test.idxmax() == 'Birmingham'}; {WW.cloud_test.idxmax() == 'Birmingham'}; {WW.static_share.idxmin() == 'Birmingham'}; {list(WW[WW.offset_gain_k8 < 0].index) == ['Birmingham']}")
+E2 = {c: json.load(open(f'{A10}/E2_{c}.json')) for c in EU + ['Madison', 'TwinCities']}
+nc = lambda c, x: E2[c]['need_cal'][x]['0.2']
+chk('4.8/5.5: campaign+offsets vs calibrated network, Europe; Madison; Twin Cities', '2-6; 9; 7', f"{min(nc(c, 'campaign7_offsets') for c in EU)}-{max(nc(c, 'campaign7_offsets') for c in EU)}; {nc('Madison', 'campaign7_offsets')}; {nc('TwinCities', 'campaign7_offsets')}")
+chk('4.8: random reaches calibrated tolerance; free design reaches it', 'Birmingham; Amsterdam, Birmingham, Madison', f"{', '.join(c for c in E2 if nc(c, 'random') is not None)}; {', '.join(c for c in E2 if nc(c, 'free_fused_mapbased') is not None)}")
+chk('Tab2: calibrated column (Zurich, Basel, Turku, Bern, Freiburg, Biel, Novi Sad, Amsterdam, Birmingham, Madison, Twin Cities)', '3, 6, 4, 4, 3, 5, 5, 2, 2, 9, 7',
+    ', '.join(str(nc(c, 'campaign7_offsets')) for c in ['Zurich', 'Basel', 'Turku', 'Bern', 'Freiburg', 'Biel', 'NoviSad', 'Amsterdam', 'Birmingham', 'Madison', 'TwinCities']))
+chk('6: calibrated-network range, all cities; S23 Birmingham calibrated > IDW', '2-9; True', f"{min(nc(c, 'campaign7_offsets') for c in E2)}-{max(nc(c, 'campaign7_offsets') for c in E2)}; {E2['Birmingham']['full_cal'] > E2['Birmingham']['full_idw']}")
+E3 = pd.read_csv(f'{A10}/E3_summary.csv'); e7 = lambda con: E3[(E3.set == 'seven') & (E3.contrast == con)].sort_values('k')
+chk('4.9: without Zurich/Turku, free beat random; min sign p; Wilcoxon k=8', '4, 6, 6, 5; 0.125; 0.047', f"{', '.join(str(int(v)) for v in e7('P1').n_better)}; {r3(e7('P1').p_sign.min())}; {r3(e7('P1').set_index('k').p_wilcoxon[8])}")
+chk('4.9: without Zurich/Turku, campaign beat free; calibration paid', '7, 6, 7, 6; 7, 6, 6, 6', f"{', '.join(str(int(v)) for v in e7('P2').n_worse)}; {', '.join(str(int(v)) for v in e7('P3').n_better)}")
+chk('4.9/5.4: without Zurich/Turku, P4 free beat campaign; k=16 cities; p at k=8', '2, 6, 7, 4; 4; 0.016', f"{', '.join(str(int(v)) for v in e7('P4').n_better)}; {int(e7('P4').set_index('k').n_cities[16])}; {r3(e7('P4').set_index('k').p_sign[8])}")
 os.makedirs(f'{R}/paper', exist_ok=True)
 open(f'{R}/paper/number_check.txt', 'w').write('\n'.join(OUT) + f'\n\n{len(BAD)} mismatches of {sum(1 for o in OUT if o.startswith(("OK", "XX")))} checks\n' + '\n'.join(BAD) + '\n')
 print('\n'.join(BAD) if BAD else 'no mismatches'); print(len(BAD), 'mismatches of', sum(1 for o in OUT if o.startswith(('OK', 'XX'))), 'checks')

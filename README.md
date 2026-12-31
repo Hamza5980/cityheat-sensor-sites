@@ -2,12 +2,24 @@
 
 This package reproduces every number, table and figure of the manuscript
 
-> **A pre-specified, leakage-tested protocol for evaluating urban air-temperature sensor siting, applied in eleven cities**<br>
+> **A leakage-tested protocol for evaluating urban air-temperature sensor siting, applied in eleven cities**<br>
 > Hamza Chaudhary, Mohsin Ghaffar Ghouri and Ali Abdullah. Manuscript under review.
 
 It is prepared for an independent reproduction: start from the raw public data, run the scripts in order, and
 compare your outputs with the reference tables in `expected/`. No temperature data and no station coordinates are
 included (see `DATA_ACCESS.md` for why and how to obtain them).
+
+## Changes in version 1.0.2 (31 December 2026)
+
+New analyses of settings addendum 10, written before they were run; nothing earlier changed.
+
+- `config/settings_v13_addendum10_2026-12-31.json` (written 31 Dec 2026, 15:45 UTC): climate-zone strata (the earlier-stage rule, rerun
+  unchanged within the v13 designs), a full-network benchmark calibrated with the 7-night campaign, the primary contrasts without
+  Zurich and Turku, and diagnostics of Zurich's two sensor types and of ERA5 night weather.
+- `code/68_addendum10.py` runs them (`RUN_V13.sh`, step G3a), `code/69_supplement_addendum10.py` writes Supplementary Tables S21-S25,
+  and `code/51_number_check.py` follows the revised manuscript (215 checks). Reference outputs are in `expected/addendum10/`
+  (city, design or sensor-type level; the chosen station identifiers and the Zurich pair table stay out).
+- The manuscript title no longer contains "pre-specified"; the dated settings are unchanged.
 
 ## Changes in version 1.0.1 (23 December 2026)
 
@@ -33,7 +45,7 @@ on other cities; Landsat, MODIS and ECOSTRESS surface temperature; their combina
 July and August. The study proposes no prediction model; reconstructions are inverse-distance weighting (IDW), IDW
 with campaign offsets, a map-based reconstruction, ridge regression and, in one check, a modal reconstruction.
 
-## Pre-specified settings
+## Dated settings
 
 Every rule, threshold, test and decision gate is in a dated settings file in `config/`, written before the analyses
 it governs. Checksums are in `config/SHA256SUMS_settings.txt`; verify with
@@ -55,8 +67,9 @@ cd config && sha256sum -c SHA256SUMS_settings.txt
 | addendum audit (7) | 19 Dec, 15:46 | nested source selection (fixes an indirect held-out-city leak); exploratory diagnostics |
 | addendum8 (8) | 19 Dec, 16:37 | retrospective checks: leakage tests, QR with modal reconstruction, historical maps, equal logger-night budgets, calibration durability |
 | addendum9 (9) | 19 Dec, 17:27 | final sensitivity checks: wider penalty grid and rank limit for the modal reconstruction, leakage tests with site-specific, time-varying perturbations and leaky variants, intervals for calibration durability |
+| addendum10 (10) | 31 Dec, 15:45 | outside-review analyses: climate-zone strata, calibrated full-network benchmark, contrasts without Zurich and Turku, sensor-type and weather diagnostics |
 
-Addenda 7, 8 and 9 were written after the main results; their analyses are labelled as corrections, exploratory or
+Addenda 7 to 10 were written after the main results; their analyses are labelled as corrections, exploratory or
 retrospective in the manuscript, and all of their results are reported.
 
 ## Installation
@@ -98,7 +111,7 @@ Run everything from the repository root.
    python3 code/18_ridge_selection_summary.py $R $OUT
    ```
 
-3. **This manuscript (settings v13 and addenda 1-9).** `bash code/RUN_V13.sh` runs every remaining step in order
+3. **This manuscript (settings v13 and addenda 1-10).** `bash code/RUN_V13.sh` runs every remaining step in order
    (external data, free maps, designs, statistics, supporting experiments, external test, nested selection,
    exploratory diagnostics, retrospective checks, figures, supplementary tables and the number check). The
    per-city scripts can also be run one at a time; each call takes seconds to a few minutes on one core.

@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code or these results, please cite the article."
-title: "A pre-specified, leakage-tested protocol for evaluating urban air-temperature sensor siting, applied in eleven cities: code and settings"
+title: "A leakage-tested protocol for evaluating urban air-temperature sensor siting, applied in eleven cities: code and settings"
 authors:
   - family-names: Chaudhary
     given-names: Hamza
@@ -11,8 +11,8 @@ authors:
   - family-names: Abdullah
     given-names: Ali
     affiliation: "National University of Computer and Emerging Sciences (FAST-NUCES), Islamabad"
-version: "1.0.1"
-date-released: "2026-12-23"
+version: "1.0.2"
+date-released: "2026-12-31"
 license: MIT
 repository-code: "https://github.com/Hamza5980/cityheat-sensor-sites"
 keywords:
